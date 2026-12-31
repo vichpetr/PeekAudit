@@ -80,7 +80,7 @@ Used when a connected client runs the integrity and inventory tools, to get offi
 
 = WPScan =
 
-Optional and off by default. Used to look up known vulnerabilities only after an administrator enters their own WPScan API key. It sends the key and the slugs of installed plugins and themes. [Terms of service](https://wpscan.com/terms/), [privacy policy](https://automattic.com/privacy/).
+Optional and off by default. The [WPScan](https://wpscan.com/) API is used to look up known vulnerabilities only after an administrator enters their own WPScan API key. It sends the key and the slugs of installed plugins and themes. [Terms of service](https://wpscan.com/terms), [privacy policy](https://automattic.com/privacy/).
 
 == Changelog ==
 
