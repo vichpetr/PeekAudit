@@ -4,6 +4,9 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 
 ## [Unreleased]
 
+### Added
+- Setting **Other applications allowed to sign in with OAuth**: host names of further applications, such as your own monitoring service, that may connect with OAuth. Empty by default.
+
 ## [0.2.0] - 2026-12-31
 
 ### Changed

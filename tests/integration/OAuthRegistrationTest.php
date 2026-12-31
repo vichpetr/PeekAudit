@@ -5,6 +5,7 @@
  * @package WpAuditReader
  */
 
+use WpAuditReader\OAuth\AuthorizationRequest;
 use WpAuditReader\OAuth\ClientStore;
 use WpAuditReader\OAuth\Gate;
 use WpAuditReader\OAuth\Metadata;
@@ -110,6 +111,48 @@ final class OAuthRegistrationTest extends WP_UnitTestCase {
 	 */
 	public function test_redirect_uri_policy( $uri, bool $expected ): void {
 		$this->assertSame( $expected, Policy::valid_redirect_uri( $uri ) );
+	}
+
+	/**
+	 * A host added in the settings may register over HTTPS only, and loses consent once it is removed.
+	 */
+	public function test_host_added_by_the_administrator(): void {
+		$uri  = 'https://hub.example.org/back';
+		$body = array(
+			'client_name'   => 'Hub',
+			'redirect_uris' => array( $uri ),
+		);
+		$this->assertSame( 400, $this->register( $body )->get_status() );
+
+		$settings = array(
+			'enabled'       => true,
+			'oauth_enabled' => true,
+			'oauth_hosts'   => "Hub.example.org\nhttps://other.example/x\n*.example.net",
+		);
+		update_option( Settings::OPTION, $settings );
+		$this->assertSame( array( 'hub.example.org' ), Settings::all()['oauth_hosts'] );
+
+		foreach ( array( 'http://hub.example.org/back', 'https://hub.example.org.evil.example/back', 'https://a.hub.example.org/back', 'https://hub.example.org:8443/back' ) as $other ) {
+			$this->assertSame( 400, $this->register( array( 'redirect_uris' => array( $other ) ) )->get_status(), $other );
+		}
+
+		$response = $this->register( $body );
+		$this->assertSame( 201, $response->get_status() );
+
+		$params = array(
+			'client_id'             => $response->get_data()['client_id'],
+			'redirect_uri'          => $uri,
+			'response_type'         => 'code',
+			'code_challenge'        => str_repeat( 'a', 43 ),
+			'code_challenge_method' => 'S256',
+		);
+		$this->assertTrue( AuthorizationRequest::parse( $params, new ClientStore() )['ok'] );
+
+		unset( $settings['oauth_hosts'] );
+		update_option( Settings::OPTION, $settings );
+		$refused = AuthorizationRequest::parse( $params, new ClientStore() );
+		$this->assertFalse( $refused['ok'] );
+		$this->assertTrue( $refused['fatal'] );
 	}
 
 	/**

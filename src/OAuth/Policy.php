@@ -27,11 +27,13 @@ final class Policy {
 	private const LOOPBACK = array( 'localhost', '127.0.0.1', '[::1]' );
 
 	/**
-	 * Whether a redirect URI may be registered: HTTPS on a known host, or an HTTP loopback address for local clients.
+	 * Whether a redirect URI may be used: HTTPS on a known host or one the administrator added, or an HTTP loopback
+	 * address for local clients.
 	 *
-	 * @param mixed $uri Candidate URI.
+	 * @param mixed    $uri         Candidate URI.
+	 * @param string[] $extra_hosts Hosts allowed in the settings, lowercase.
 	 */
-	public static function valid_redirect_uri( $uri ): bool {
+	public static function valid_redirect_uri( $uri, array $extra_hosts = array() ): bool {
 		if ( ! is_string( $uri ) || '' === $uri || strlen( $uri ) > self::MAX_URI_LENGTH || 1 === preg_match( '/[\x00-\x20\x7f\\\\]/', $uri ) || false !== strpbrk( $uri, '?#' ) ) {
 			return false;
 		}
@@ -51,7 +53,7 @@ final class Policy {
 		$host = strtolower( $parts['host'] );
 
 		if ( 'https' === $parts['scheme'] ) {
-			return in_array( $host, self::REDIRECT_HOSTS, true ) && ( ! isset( $parts['port'] ) || 443 === $parts['port'] );
+			return in_array( $host, array_merge( self::REDIRECT_HOSTS, $extra_hosts ), true ) && ( ! isset( $parts['port'] ) || 443 === $parts['port'] );
 		}
 
 		return 'http' === $parts['scheme'] && in_array( $host, self::LOOPBACK, true );
