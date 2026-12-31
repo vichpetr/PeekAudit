@@ -7,6 +7,7 @@
 #
 # Output in dist/: wp-audit-reader-<version>.zip, .zip.sha256, checksums.txt (one "sha256  path" line per file,
 # sorted bytewise) and tree-hash.txt (sha256 of checksums.txt, the value self_check reports from the live site).
+# dist/wporg/wp-audit-reader.zip and tree-hash-wporg.txt are the same for the WordPress.org directory.
 set -euo pipefail
 
 cd "$(git rev-parse --show-toplevel)"
@@ -41,16 +42,31 @@ if grep -rIlE 'BEGIN [A-Z ]*PRIVATE KEY' dist/stage >/dev/null 2>&1; then
 	exit 1
 fi
 
-(cd dist/stage/wp-audit-reader && find . -type f | LC_ALL=C sort | sed 's|^\./||' | while IFS= read -r file; do
-	printf '%s  %s\n' "$(sha256 "$file")" "$file"
-done) > dist/checksums.txt
+checksums() {
+	(cd dist/stage/wp-audit-reader && find . -type f | LC_ALL=C sort | sed 's|^\./||' | while IFS= read -r file; do
+		printf '%s  %s\n' "$(sha256 "$file")" "$file"
+	done)
+}
+
+STABLE_TAG=$(sed -n 's/^Stable tag: *//p' readme.txt)
+[ "$STABLE_TAG" = "$VERSION" ] || { echo "readme.txt stable tag '$STABLE_TAG' != '$VERSION'" >&2; exit 1; }
+
+checksums > dist/checksums.txt
 sha256 dist/checksums.txt > dist/tree-hash.txt
 
 ZIP="wp-audit-reader-$VERSION.zip"
 (cd dist/stage && zip -X -q -r "../$ZIP" wp-audit-reader)
 printf '%s  %s\n' "$(sha256 "dist/$ZIP")" "$ZIP" > "dist/$ZIP.sha256"
+
+# The WordPress.org package has no updater of its own; the directory forbids one.
+rm -r dist/stage/wp-audit-reader/src/Updater
+mkdir dist/wporg
+checksums > dist/wporg/checksums.txt
+sha256 dist/wporg/checksums.txt > dist/tree-hash-wporg.txt
+(cd dist/stage && zip -X -q -r ../wporg/wp-audit-reader.zip wp-audit-reader)
 rm -rf dist/stage
 
 echo "Built dist/$ZIP"
 cat "dist/$ZIP.sha256"
 echo "tree-hash $(cat dist/tree-hash.txt)"
+echo "wporg tree-hash $(cat dist/tree-hash-wporg.txt)"

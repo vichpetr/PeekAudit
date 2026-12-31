@@ -246,7 +246,12 @@ final class SuspiciousFilesService implements Service {
 
 		$matches = array();
 		if ( $is_code && SafeFs::OK === $meta['status'] && ! empty( $meta['readable'] ) ) {
-			$scan = $fs->match_lines( $path, $patterns->regexes(), 20 );
+			$regexes = $patterns->regexes();
+			// WordPress writes each translation file as one long line; without code in it the length says nothing.
+			if ( '.l10n.php' === substr( $base, -9 ) && $fs->is_literal_data( $path ) ) {
+				unset( $regexes['obfuscated-line'] );
+			}
+			$scan = $fs->match_lines( $path, $regexes, 20 );
 			if ( SafeFs::OK === $scan['status'] ) {
 				foreach ( $scan['matches'] as $match ) {
 					$matches[] = array(

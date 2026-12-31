@@ -302,6 +302,30 @@ final class SuspiciousFilesServiceTest extends TestCase {
 	}
 
 	/**
+	 * Generated translations are one long line; the length is reported only when the file holds more than data.
+	 */
+	public function test_generated_translations(): void {
+		$long = str_repeat( 'a', 4000 );
+		mkdir( $this->root . '/wp-content/languages' );
+		$this->put( 'wp-content/languages/cs_CZ.l10n.php', "<?php\nreturn ['domain'=>'default','messages'=>['Post' . \"\\0\" . 'x'=>'$long']];" );
+		$this->put( 'wp-content/languages/evil.l10n.php', "<?php\nreturn ['messages'=>[\$f('$long')]];" );
+		$this->put( 'wp-content/languages/tail.l10n.php', "<?php\nreturn ['$long'];?><b>x</b>" );
+		$this->put( 'wp-content/languages/data.php', "<?php\nreturn ['$long'];" );
+
+		$findings = array_keys( $this->run_all()['findings'] );
+		sort( $findings );
+		$expected = array_map(
+			static function ( string $file ): string {
+				return 'files/obfuscated-line-' . Finding::slug( "wp-content/languages/$file" ) . '-l2';
+			},
+			array( 'data.php', 'evil.l10n.php', 'tail.l10n.php' )
+		);
+		sort( $expected );
+
+		$this->assertSame( $expected, $findings );
+	}
+
+	/**
 	 * Tool settings are information only, and method calls named system are not shell execution.
 	 */
 	public function test_developer_files_and_system_methods(): void {

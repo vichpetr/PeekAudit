@@ -4,6 +4,12 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 
 ## [Unreleased]
 
+### Fixed
+- `suspicious-files` no longer reports the generated translation files of WordPress (`*.l10n.php`) as a very long compact line when they hold nothing but data. Every other pattern still applies to them.
+
+### Added
+- `readme.txt` and a build for the WordPress.org directory (`dist/wporg/`), without the updates from GitHub.
+
 ## [0.3.0] - 2026-12-31
 
 ### Added
