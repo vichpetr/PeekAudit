@@ -10,7 +10,7 @@ Plugin dává AI nástroji **pouze čtecí** přístup k informacím o webu (ver
 ## Instalace (5 minut)
 
 1. Pluginy → Přidat nový → Nahrát plugin → vyberte ZIP **WP Audit Reader** → Aktivovat. Žádný další plugin není potřeba. Před nahráním můžete ověřit kontrolní součet souboru: `shasum -a 256 wp-audit-reader-X.Y.Z.zip` musí souhlasit s obsahem `.zip.sha256`.
-2. Nástroje → **Audit Reader** (nebo odkaz **Settings** u pluginu v seznamu pluginů) → tlačítko **Zapnout přístup**. (Ve výchozím stavu je vypnuto.)
+2. Nástroje → **Audit Reader** (nebo odkaz **Nastavení** u pluginu v seznamu pluginů) → tlačítko **Zapnout přístup**. (Ve výchozím stavu je vypnuto.)
 
 Přecházíte z verze 0.1.0? Po aktualizaci můžete plugin MCP Adapter odebrat, pokud ho nepoužíváte k něčemu jinému. Účet, heslo aplikace i nastavení klienta zůstávají stejné.
 

@@ -67,6 +67,18 @@ composer check
 | `bin/build-release.sh` | build the release ZIP and checksums into `dist/` |
 | `php bin/generate-signing-key.php` | new release signing key pair (secret into the `RELEASE_SIGNING_KEY` Actions secret, public into `Updater\Verifier::PUBLIC_KEY`) |
 
+### Translations
+
+The administration page, the OAuth approval page and the messages are translated to Czech, Slovak, German, Polish, Spanish, French, Italian, Brazilian Portuguese and Dutch; WordPress picks the language of the signed-in user and falls back to English. Tool descriptions and results for the agent stay in English.
+
+After changing a text, update `languages/` with [WP-CLI](https://wp-cli.org/) (`composer test` fails until every language is complete):
+
+```bash
+wp i18n make-pot . languages/wp-audit-reader.pot --exclude=vendor,tests,dist
+wp i18n update-po languages/wp-audit-reader.pot languages
+wp i18n make-mo languages
+```
+
 See `AGENTS.md` for principles and workflow. Releases: tag `vX.Y.Z` on `main` after updating the plugin header, `WPAR_VERSION` and `CHANGELOG.md`.
 
 ## License

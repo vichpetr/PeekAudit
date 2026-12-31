@@ -153,7 +153,7 @@ final class Admin {
 				<?php foreach ( Abilities::services() as $service ) : ?>
 					<tr>
 						<td><code><?php echo esc_html( Abilities::NAMESPACE_SLUG . '/' . $service->name() ); ?></code></td>
-						<td><?php echo esc_html( $service->description() ); ?></td>
+						<td><?php echo esc_html( self::summary( $service->name() ) ?? $service->description() ); ?></td>
 					</tr>
 				<?php endforeach; ?>
 			</table>
@@ -208,6 +208,30 @@ final class Admin {
 			</table>
 		</div>
 		<?php
+	}
+
+	/**
+	 * Short translated description of a tool for the administrator. The longer one sent to the agent stays in English.
+	 *
+	 * @param string $name Tool name.
+	 */
+	private static function summary( string $name ): ?string {
+		$summaries = array(
+			'self-check'       => __( 'Plugin version, hash of its files and state of the audit role', 'wp-audit-reader' ),
+			'environment'      => __( 'WordPress, PHP and server versions and basic security settings', 'wp-audit-reader' ),
+			'plugins-themes'   => __( 'Installed plugins and themes, their versions and updates', 'wp-audit-reader' ),
+			'core-integrity'   => __( 'WordPress core files compared with the official checksums', 'wp-audit-reader' ),
+			'plugin-integrity' => __( 'Files of WordPress.org plugins compared with the official checksums', 'wp-audit-reader' ),
+			'suspicious-files' => __( 'Suspicious files and code patterns; only the path, line and pattern name, never the code', 'wp-audit-reader' ),
+			'content-scan'     => __( 'Hidden links, foreign scripts and spam words in the content', 'wp-audit-reader' ),
+			'users-access'     => __( 'Accounts, roles and Application Passwords (never the passwords themselves)', 'wp-audit-reader' ),
+			'configuration'    => __( 'Redacted .htaccess and robots.txt, permissions of wp-config.php, publicly readable files and Site Health results', 'wp-audit-reader' ),
+			'cron'             => __( 'Scheduled tasks', 'wp-audit-reader' ),
+			'database'         => __( 'Table sizes, revisions and autoloaded options, never their content', 'wp-audit-reader' ),
+			'debug-log'        => __( 'Errors from the debug log, with addresses and secrets removed', 'wp-audit-reader' ),
+		);
+
+		return $summaries[ $name ] ?? null;
 	}
 
 	/**
