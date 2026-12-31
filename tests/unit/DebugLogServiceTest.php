@@ -74,6 +74,23 @@ final class DebugLogServiceTest extends TestCase {
 	}
 
 	/**
+	 * E-mail and IP addresses are masked; times, class names and versions stay readable.
+	 */
+	public function test_personal_data_is_masked(): void {
+		$text = "[18-Nov-2026 10:00:00 UTC] order failed for jana.novakova@example.cz from 203.0.113.7:443, 192.0.2.44. and 2001:db8::1f\n"
+			. "[18-Nov-2026 10:00:01 UTC] GET /?email=jan%40example.cz client ::ffff:198.51.100.9\n"
+			. "[18-Nov-2026 10:00:02 UTC] PHP Warning: Foo\\Bar::baz() in version 7.2.1 at 10:00:02\n";
+
+		$lines   = DebugLogService::analyze( $this->facts( $text ), 50, $this->redactor() )['data']['lines'];
+		$encoded = implode( "\n", $lines );
+
+		foreach ( array( 'novakova', 'jan%40', '203.0.113.7', '192.0.2.44', '2001:db8', '198.51.100.9' ) as $personal ) {
+			$this->assertStringNotContainsString( $personal, $encoded );
+		}
+		$this->assertSame( '[18-Nov-2026 10:00:02 UTC] PHP Warning: Foo\\Bar::baz() in version 7.2.1 at 10:00:02', $lines[2] );
+	}
+
+	/**
 	 * Only the last lines are returned, and a partial first line of a truncated tail is dropped.
 	 */
 	public function test_tail_lines(): void {

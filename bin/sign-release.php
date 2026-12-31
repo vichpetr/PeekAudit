@@ -28,6 +28,13 @@ $manifest = json_encode(
 	JSON_UNESCAPED_SLASHES
 );
 
+// A release signed with another key would never be offered by installed plugins, without any visible error.
+require __DIR__ . '/../src/Updater/Verifier.php';
+if ( ! hash_equals( WpAuditReader\Updater\Verifier::PUBLIC_KEY, base64_encode( sodium_crypto_sign_publickey_from_secretkey( $secret ) ) ) ) {
+	fwrite( STDERR, "RELEASE_SIGNING_KEY does not belong to Updater\\Verifier::PUBLIC_KEY.\n" );
+	exit( 1 );
+}
+
 $dir = dirname( $zip );
 file_put_contents( $dir . '/release.json', $manifest );
 file_put_contents( $dir . '/release.json.sig', base64_encode( sodium_crypto_sign_detached( $manifest, $secret ) ) );

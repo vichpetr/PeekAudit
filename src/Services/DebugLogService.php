@@ -50,7 +50,7 @@ final class DebugLogService implements Service {
 	 * {@inheritDoc}
 	 */
 	public function description(): string {
-		return 'Reports whether wp-content/debug.log (or the file named by WP_DEBUG_LOG) exists and is readable, its size and modification time, and returns its last lines with secrets and absolute paths masked. Findings: log inside the web-accessible tree, very large log, recent fatal errors. Use `lines` (1-200, default 50) to choose how many.';
+		return 'Reports whether wp-content/debug.log (or the file named by WP_DEBUG_LOG) exists and is readable, its size and modification time, and returns its last lines with secrets, e-mail addresses, IP addresses and absolute paths masked. Findings: log inside the web-accessible tree, very large log, recent fatal errors. Use `lines` (1-200, default 50) to choose how many.';
 	}
 
 	/**
@@ -129,6 +129,25 @@ final class DebugLogService implements Service {
 	}
 
 	/**
+	 * Masks e-mail and IP addresses, which plugins commonly write into the log.
+	 *
+	 * @param string $line Log line after redaction.
+	 */
+	private static function mask_personal( string $line ): string {
+		$masked = preg_replace( '/[A-Z0-9._%+\-]+(?:@|%40)[A-Z0-9\-]+(?:\.[A-Z0-9\-]+)+/i', '[e-mail]', $line );
+		$masked = null === $masked ? null : preg_replace_callback(
+			'/(?<![0-9A-Za-z:.])[0-9A-Fa-f]{0,4}(?::[0-9A-Fa-f]{0,4}){2,7}(?:\.\d{1,3}){0,3}(?![0-9A-Za-z:])/',
+			static function ( array $candidate ): string {
+				return false === filter_var( $candidate[0], FILTER_VALIDATE_IP, FILTER_FLAG_IPV6 ) ? $candidate[0] : '[ip]';
+			},
+			$masked
+		);
+		$masked = null === $masked ? null : preg_replace( '/(?<![0-9.])\d{1,3}(?:\.\d{1,3}){3}(?!\.?\d)/', '[ip]', $masked );
+
+		return null === $masked ? '[line could not be processed]' : $masked;
+	}
+
+	/**
 	 * Turns the tail of the log into data and findings.
 	 *
 	 * @param array{path:?string,status:string,text:string,size:int,modified:int,truncated:bool} $facts    Facts from collect().
@@ -172,7 +191,7 @@ final class DebugLogService implements Service {
 			}
 
 			foreach ( array_slice( $all, -$max_lines ) as $line ) {
-				$masked  = $redactor->redact_text( $line );
+				$masked  = self::mask_personal( $redactor->redact_text( $line ) );
 				$lines[] = strlen( $masked ) > self::LINE_LIMIT ? substr( $masked, 0, self::LINE_LIMIT - 3 ) . '...' : $masked;
 			}
 

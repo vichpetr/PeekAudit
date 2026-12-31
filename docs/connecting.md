@@ -13,6 +13,9 @@ The plugin serves its own MCP server at `https://<site>/wp-json/audit-reader/mcp
 | `wp-audit-reader-content-scan` | injected links, embeds and hidden spam in content (batched) |
 | `wp-audit-reader-configuration` | .htaccess and robots.txt (redacted), permissions, exposed leftovers, REST/XML-RPC, Site Health, consent managers |
 | `wp-audit-reader-users-access` | users, roles, last logins, sessions, access risks (no hashes, e-mail only if enabled) |
+| `wp-audit-reader-cron` | WP-Cron events: orphaned hooks, very short intervals, overdue events (no arguments) |
+| `wp-audit-reader-database` | table sizes, foreign tables, revisions, transients, autoload size (names and sizes only) |
+| `wp-audit-reader-debug-log` | existence, size and last lines of `debug.log`, redacted |
 
 Every tool is annotated read-only and non-destructive. The adapter's default server (`mcp-adapter-default-server`, with its generic discover and execute tools) is switched off by this plugin.
 
