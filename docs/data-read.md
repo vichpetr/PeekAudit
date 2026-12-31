@@ -15,7 +15,7 @@ Everything below passes through the `Redactor` before it is returned. "Never" me
 | configuration | `.htaccess` and `robots.txt` (first 4 KB), permissions, root listing, REST routes, selected Site Health tests, registered scripts | the two files redacted, permission numbers, leftovers, namespaces, test labels | `wp-config.php` content |
 | cron | scheduled events from `cron` option, whether a callback is registered | hook name, next run, schedule, interval, number of arguments, source (core, registered, none) | event arguments |
 | database | `information_schema` table statistics, counts of revisions and transients, autoloaded option names and lengths | sizes, table names, counts, the ten largest autoloaded option names with their size | option values, row content |
-| debug-log | the last 64 KB of `debug.log` (or the file named by `WP_DEBUG_LOG`) inside the WordPress tree | up to 200 redacted lines of at most 300 characters, size, modification time | anything outside the WordPress tree, unredacted lines |
+| debug-log | the last 64 KB of `debug.log` (or the file named by `WP_DEBUG_LOG`) inside the WordPress tree | up to 200 redacted lines of at most 300 characters with e-mail and IP addresses masked, size, modification time | anything outside the WordPress tree, unredacted lines |
 
 ## Redaction
 

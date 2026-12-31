@@ -10,6 +10,7 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 }
 
 delete_option( 'wpar_settings' );
+delete_option( 'wpar_settings_changed' );
 delete_option( 'wpar_query_log' );
 
 global $wpdb;

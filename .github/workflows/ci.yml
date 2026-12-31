@@ -115,6 +115,30 @@ jobs:
           grep -q 'wp-audit-reader/schemas/envelope.schema.json' /tmp/listing.txt
           grep -q 'wp-audit-reader/data/suspicious-patterns.json' /tmp/listing.txt
           ! grep -qE 'tests/|vendor/|\.github|composer\.|AGENTS\.md|CLAUDE\.md' /tmp/listing.txt
+      - name: Install the ZIP on a clean WordPress and call every tool
+        run: |
+          site=$(mktemp -d)
+          cat > "$site/.wp-env.json" <<JSON
+          {
+            "core": null,
+            "phpVersion": "8.3",
+            "plugins": ["https://github.com/WordPress/mcp-adapter/releases/latest/download/mcp-adapter.zip"],
+            "mappings": {"wp-content/wpar-release": "$PWD/dist"}
+          }
+          JSON
+          tree_hash=$(cat dist/tree-hash.txt)
+          e2e="$PWD/bin/e2e-http.py"
+          cd "$site"
+          wpenv() { npx --yes @wordpress/env@12.2.0 "$@"; }
+          wpenv start
+          wpenv run cli bash -c 'wp plugin install wp-content/wpar-release/wp-audit-reader-*.zip --activate'
+          wpenv run cli wp plugin list
+          wpenv run cli wp option update wpar_settings '{"enabled":true,"rate_limit":600}' --format=json
+          wpenv run cli wp user create audit-agent audit-agent@example.invalid --role=audit_reader --user_pass="$(openssl rand -base64 24)" --porcelain
+          password=$(wpenv run cli wp user application-password create audit-agent audit-reader --porcelain | grep -E '^[A-Za-z0-9]{24}$')
+          python3 "$e2e" audit-agent "$password" http://localhost:8888 "$tree_hash"
+          wpenv run cli wp plugin deactivate wp-audit-reader
+          wpenv run cli wp plugin uninstall wp-audit-reader
 
   composer-audit:
     name: Composer audit

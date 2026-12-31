@@ -6,7 +6,7 @@ Plugin dává AI nástroji **pouze čtecí** přístup k informacím o webu (ver
 
 - WordPress 6.9 nebo novější, přístup do administrace jako Administrátor
 - plugin **MCP Adapter** (ZIP z https://github.com/WordPress/mcp-adapter/releases)
-- ZIP **wp-audit-reader-X.Y.Z.zip** z GitHub Release (dostanete od Petra) a soubor `.zip.sha256`
+- ZIP **wp-audit-reader-X.Y.Z.zip** a soubor `.zip.sha256` z https://github.com/vichpetr/wp-audit-reader/releases
 
 ## Instalace (5 minut)
 
@@ -39,7 +39,7 @@ Pošlete uživatelské jméno a heslo aplikace Petrovi přes správce hesel nebo
 
 ## Co plugin vidí a co ne
 
-Vidí verze, seznam pluginů a motivů, kontrolní součty souborů, podezřelé vzory v kódu (jen cesta a číslo řádku), odkazy a vložené prvky v obsahu, seznam uživatelů a rolí. **Nikdy** nevidí ani nevrací hesla, otisky hesel, klíče, obsah `wp-config.php` ani kód souborů. Posledních 200 dotazů vidíte na stránce Nástroje → Audit Reader.
+Vidí verze, seznam pluginů a motivů, kontrolní součty souborů, podezřelé vzory v kódu (jen cesta a číslo řádku), odkazy a vložené prvky v obsahu, seznam uživatelů a rolí. Vrací také krátké výňatky z obsahu kolem podezřelých odkazů, obsah `.htaccess` a `robots.txt` a poslední řádky ladicího logu `debug.log`, pokud na webu existuje. Hesla, klíče, e-maily a IP adresy se v logu skrývají, jiné osobní údaje (například jméno, které tam zapsal některý plugin) v něm ale zůstat mohou. Pokud log nepotřebujete, před zapnutím přístupu ho vypněte a smažte. **Nikdy** nevrací hesla, otisky hesel, klíče, obsah `wp-config.php` ani kód souborů. Posledních 200 dotazů vidíte na stránce Nástroje → Audit Reader.
 
 ## Když něco nesedí
 

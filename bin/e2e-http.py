@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """End-to-end check over real HTTP, as an MCP client would use the plugin.
 
-Usage: bin/e2e-http.py <user> <application-password> [base-url]
+Usage: bin/e2e-http.py <user> <application-password> [base-url] [tree-hash]
 
 Initializes an MCP session, checks that exactly the expected tools are listed and read-only, then calls every tool
 (following next_cursor to the end) and fails on any HTTP or tool error. Critical findings are printed, not failed on:
-a development installation may legitimately differ from WordPress.org checksums.
+a development installation may legitimately differ from WordPress.org checksums. With a tree-hash (dist/tree-hash.txt),
+self-check must report the same value, so the installed files are exactly those of the package.
 """
 import base64
 import json
@@ -32,6 +33,7 @@ BATCHED = ('core-integrity', 'suspicious-files', 'content-scan', 'users-access')
 
 user, password = sys.argv[1], sys.argv[2]
 base = sys.argv[3] if len(sys.argv) > 3 else 'http://localhost:8888'
+expected_tree_hash = sys.argv[4].strip() if len(sys.argv) > 4 else None
 url = base + '/wp-json/audit-reader/mcp'
 auth = 'Basic ' + base64.b64encode(f'{user}:{password}'.encode()).decode()
 failures = []
@@ -87,6 +89,8 @@ for index, name in enumerate(sorted(names)):
         if payload.get('schema_version') != '1.0' or 'findings' not in payload:
             failures.append(f'{name}: response is not an envelope')
             break
+        if short == 'self-check' and expected_tree_hash and payload['data'].get('tree_hash') != expected_tree_hash:
+            failures.append(f"tree_hash {payload['data'].get('tree_hash')} differs from the package ({expected_tree_hash})")
         for finding in payload['findings']:
             counts[finding['severity_hint']] += 1
             if finding['severity_hint'] == 'critical':
