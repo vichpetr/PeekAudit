@@ -6,6 +6,7 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 
 ### Fixed
 - `suspicious-files` no longer reports the generated translation files of WordPress (`*.l10n.php`) as a very long compact line when they hold nothing but data. Every other pattern still applies to them.
+- `core-integrity` no longer reports an updated translation (`wp-content/languages/`) as a modified core file.
 
 ### Added
 - `readme.txt` and a build for the WordPress.org directory (`dist/wporg/`), without the updates from GitHub.

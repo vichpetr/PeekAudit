@@ -153,7 +153,15 @@ final class CoreIntegrityService implements Service {
 	 * @return array{data:array<string,mixed>,findings:array<int,array<string,string>>,warnings:string[],next_cursor:?string}
 	 */
 	private function checksum_batch( SafeFs $fs, array $sums, int $offset, int $limit, array $result ): array {
-		$paths = array_keys( $sums );
+		// Translations update on their own, so the checksums of the core release soon stop describing them.
+		$paths = array_values(
+			array_filter(
+				array_keys( $sums ),
+				static function ( string $path ): bool {
+					return 0 !== strpos( $path, 'wp-content/languages/' );
+				}
+			)
+		);
 		sort( $paths, SORT_STRING );
 		$slice = array_slice( $paths, $offset, $limit );
 

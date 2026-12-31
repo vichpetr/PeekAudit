@@ -184,6 +184,17 @@ final class CoreIntegrityServiceTest extends TestCase {
 	}
 
 	/**
+	 * Translations are updated apart from core, so a newer one is not a modified core file.
+	 */
+	public function test_updated_translations_are_not_modified_core_files(): void {
+		mkdir( $this->root . '/wp-content/languages/plugins', 0777, true );
+		file_put_contents( $this->root . '/wp-content/languages/plugins/akismet-cs_CZ.mo', 'newer' );
+		$this->sums['wp-content/languages/plugins/akismet-cs_CZ.mo'] = md5( 'older' );
+
+		$this->assertSame( array(), $this->run_all()['findings'] );
+	}
+
+	/**
 	 * Files in wp-content are never reported as extra or missing core files.
 	 */
 	public function test_wp_content_is_ignored(): void {
