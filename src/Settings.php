@@ -21,12 +21,13 @@ final class Settings {
 	/**
 	 * Default values.
 	 *
-	 * @return array{enabled:bool,oauth_enabled:bool,rest_enabled:bool,ip_allowlist:string[],trusted_proxies:string[],rate_limit:int,extra_patterns:string[],suspicious_words:string[],allowed_domains:string[],show_user_emails:bool,wpscan_api_key:string,github_updates:bool}
+	 * @return array{enabled:bool,oauth_enabled:bool,oauth_hosts:string[],rest_enabled:bool,ip_allowlist:string[],trusted_proxies:string[],rate_limit:int,extra_patterns:string[],suspicious_words:string[],allowed_domains:string[],show_user_emails:bool,wpscan_api_key:string,github_updates:bool}
 	 */
 	public static function defaults(): array {
 		return array(
 			'enabled'          => false,
 			'oauth_enabled'    => false,
+			'oauth_hosts'      => array(),
 			'rest_enabled'     => false,
 			'ip_allowlist'     => array(),
 			'trusted_proxies'  => array(),
@@ -43,7 +44,7 @@ final class Settings {
 	/**
 	 * Current settings with defaults filled in.
 	 *
-	 * @return array{enabled:bool,oauth_enabled:bool,rest_enabled:bool,ip_allowlist:string[],trusted_proxies:string[],rate_limit:int,extra_patterns:string[],suspicious_words:string[],allowed_domains:string[],show_user_emails:bool,wpscan_api_key:string,github_updates:bool}
+	 * @return array{enabled:bool,oauth_enabled:bool,oauth_hosts:string[],rest_enabled:bool,ip_allowlist:string[],trusted_proxies:string[],rate_limit:int,extra_patterns:string[],suspicious_words:string[],allowed_domains:string[],show_user_emails:bool,wpscan_api_key:string,github_updates:bool}
 	 */
 	public static function all(): array {
 		$stored = get_option( self::OPTION, array() );
@@ -55,7 +56,7 @@ final class Settings {
 	 * Normalizes untrusted input into a complete, valid settings array.
 	 *
 	 * @param array<string,mixed> $input Raw settings.
-	 * @return array{enabled:bool,oauth_enabled:bool,rest_enabled:bool,ip_allowlist:string[],trusted_proxies:string[],rate_limit:int,extra_patterns:string[],suspicious_words:string[],allowed_domains:string[],show_user_emails:bool,wpscan_api_key:string,github_updates:bool}
+	 * @return array{enabled:bool,oauth_enabled:bool,oauth_hosts:string[],rest_enabled:bool,ip_allowlist:string[],trusted_proxies:string[],rate_limit:int,extra_patterns:string[],suspicious_words:string[],allowed_domains:string[],show_user_emails:bool,wpscan_api_key:string,github_updates:bool}
 	 */
 	public static function sanitize( array $input ): array {
 		$defaults = self::defaults();
@@ -65,6 +66,7 @@ final class Settings {
 		return array(
 			'enabled'          => ! empty( $input['enabled'] ),
 			'oauth_enabled'    => ! empty( $input['oauth_enabled'] ),
+			'oauth_hosts'      => self::to_hosts( $input['oauth_hosts'] ?? array() ),
 			'rest_enabled'     => ! empty( $input['rest_enabled'] ),
 			'ip_allowlist'     => array_values(
 				array_filter(
@@ -90,16 +92,26 @@ final class Settings {
 			),
 			'suspicious_words' => self::to_list( $input['suspicious_words'] ?? array() ),
 			'show_user_emails' => ! empty( $input['show_user_emails'] ),
-			'allowed_domains'  => array_values(
-				array_filter(
-					array_map( 'strtolower', self::to_list( $input['allowed_domains'] ?? array() ) ),
-					static function ( string $domain ): bool {
-						return 1 === preg_match( '/^[a-z0-9]([a-z0-9.-]*[a-z0-9])?\.[a-z]{2,}$/', $domain );
-					}
-				)
-			),
+			'allowed_domains'  => self::to_hosts( $input['allowed_domains'] ?? array() ),
 			'wpscan_api_key'   => isset( $input['wpscan_api_key'] ) && is_string( $input['wpscan_api_key'] ) && 1 === preg_match( '/^[A-Za-z0-9_-]{16,128}$/', trim( $input['wpscan_api_key'] ) ) ? trim( $input['wpscan_api_key'] ) : '',
 			'github_updates'   => ! empty( $input['github_updates'] ),
+		);
+	}
+
+	/**
+	 * Lowercase host names of a list; anything else, such as an address with a scheme or a path, is dropped.
+	 *
+	 * @param mixed $value Raw list.
+	 * @return string[]
+	 */
+	private static function to_hosts( $value ): array {
+		return array_values(
+			array_filter(
+				array_map( 'strtolower', self::to_list( $value ) ),
+				static function ( string $host ): bool {
+					return 1 === preg_match( '/^[a-z0-9]([a-z0-9.-]*[a-z0-9])?\.[a-z]{2,}$/', $host );
+				}
+			)
 		);
 	}
 

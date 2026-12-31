@@ -41,7 +41,9 @@ Some AI services (ChatGPT) cannot send a fixed Authorization header and sign in 
 4. In the AI service, add a custom connector with the server URL shown on the page (`https://example.org/wp-json/audit-reader/mcp`) and choose OAuth. The service registers itself and opens a WordPress screen; sign in as an administrator, choose the audit reader account and press Allow.
 5. Authorizations are listed on the same page and can be revoked one by one or all at once. Switching OAuth or access off revokes all of them; deleting the account revokes its authorizations.
 
-What it does: access tokens last one hour, refresh tokens 30 days and work once (reusing one revokes the authorization). Only the hashes of tokens are stored. A token works on the MCP endpoint only and acts as the chosen audit reader account, with the same single capability, rate limits, IP allowlist and kill switch as an Application Password. Redirect addresses are limited to chatgpt.com, chat.openai.com, platform.openai.com, claude.ai, claude.com and loopback addresses for local clients.
+What it does: access tokens last one hour, refresh tokens 30 days and work once (reusing one revokes the authorization). Only the hashes of tokens are stored. A token works on the MCP endpoint only and acts as the chosen audit reader account, with the same single capability, rate limits, IP allowlist and kill switch as an Application Password. Redirect addresses are limited to chatgpt.com, chat.openai.com, platform.openai.com, claude.ai, claude.com, loopback addresses for local clients and the hosts you add.
+
+Another application, such as your own monitoring service, can connect the same way after you add its host name (`hub.example.org`, no `https://`) to **Other applications allowed to sign in with OAuth**. Add only hosts you trust: codes are sent there after you approve. Removing the host stops new approvals; revoke an existing authorization in the list.
 
 ## Cloud task
 
@@ -56,4 +58,4 @@ Tools that report `truncated: true` return a `next_cursor`. Call the same tool a
 - Only HTTPS is accepted (HTTP only when `WP_ENVIRONMENT_TYPE` is `local`).
 - Denials keep their status: 401 unauthenticated, 403 refused (disabled, wrong user, cookie session, address), 429 rate limited.
 - Protocol revisions 2024-11-05 to 2025-11-25 (with `initialize`) and 2026-07-28 (stateless) are supported. Batches and event streams are not; `GET` and `DELETE` answer 405.
-- A browser page may connect only from the site itself, a loopback address or the hosts allowed for OAuth; any other `Origin` gets 403.
+- A browser page may connect only from the site itself, a loopback address or the AI services listed above; any other `Origin` gets 403.

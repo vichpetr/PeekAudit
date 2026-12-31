@@ -7,6 +7,8 @@
 
 namespace WpAuditReader\OAuth;
 
+use WpAuditReader\Settings;
+
 /**
  * Turns raw query or form parameters into a vetted request, or an error that says where it may be reported.
  */
@@ -28,7 +30,8 @@ final class AuthorizationRequest {
 		$client = $clients->get( $params['client_id'] ?? null );
 		$uri    = $params['redirect_uri'] ?? null;
 
-		if ( null === $client || ! Policy::redirect_matches( $client['redirect_uris'], $uri ) ) {
+		// The host is checked again, so removing it from the settings also stops clients registered before.
+		if ( null === $client || ! Policy::redirect_matches( $client['redirect_uris'], $uri ) || ! Policy::valid_redirect_uri( $uri, Settings::all()['oauth_hosts'] ) ) {
 			return self::failure( true, 'invalid_request', 'The client or its redirect address is not recognised.', '', '' );
 		}
 

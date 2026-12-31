@@ -1,12 +1,16 @@
 msgid ""
 msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: pl_PL\n"
+"Language-Team: \n"
+"Last-Translator: \n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: 2026-12-31T17:10:23+00:00\n"
+"POT-Creation-Date: 2026-12-31T17:10:23+00:00\n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n%10>=2 && n%10<=4 && (n%100<12 || n%100>14)) ? 1 : 2;\n"
 "Project-Id-Version: WP Audit Reader\n"
 "Report-Msgid-Bugs-To: https://github.com/vichpetr/wp-audit-reader/issues\n"
-"Language: pl_PL\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n%10>=2 && n%10<=4 && (n%100<12 || n%100>14)) ? 1 : 2;\n"
 "X-Domain: wp-audit-reader\n"
 
 #. Plugin Name of the plugin
@@ -131,198 +135,202 @@ msgid "Allow AI connectors to sign in with OAuth (for example ChatGPT)"
 msgstr "Zezwól konektorom AI na logowanie przez OAuth (na przykład ChatGPT)"
 
 #: src/Admin.php:169
+msgid "Other applications allowed to sign in with OAuth (host names, one per line, for example hub.example.org; the known AI services are always allowed)"
+msgstr "Inne aplikacje, które mogą logować się przez OAuth (nazwy hostów, po jednej w wierszu, na przykład hub.example.org; znane usługi AI są zawsze dozwolone)"
+
+#: src/Admin.php:170
 msgid "Show user e-mail addresses in the users audit"
 msgstr "Pokazuj adresy e-mail w audycie użytkowników"
 
-#: src/Admin.php:171
+#: src/Admin.php:172
 msgid "Requests per minute"
 msgstr "Liczba żądań na minutę"
 
-#: src/Admin.php:174
+#: src/Admin.php:175
 msgid "Trusted proxies (addresses or ranges of reverse proxies whose X-Forwarded-For header may be believed; empty = none)"
 msgstr "Zaufane serwery proxy (adresy lub zakresy odwrotnych serwerów proxy, których nagłówkowi X-Forwarded-For można ufać; puste = żadne)"
 
-#: src/Admin.php:175
+#: src/Admin.php:176
 msgid "Allowed IP addresses or ranges (one per line, empty = any)"
 msgstr "Dozwolone adresy IP lub zakresy (po jednym w wierszu, puste = dowolne)"
 
-#: src/Admin.php:176
+#: src/Admin.php:177
 msgid "Extra suspicious words"
 msgstr "Dodatkowe podejrzane słowa"
 
-#: src/Admin.php:177
+#: src/Admin.php:178
 msgid "Allowed external domains"
 msgstr "Dozwolone domeny zewnętrzne"
 
-#: src/Admin.php:181
+#: src/Admin.php:182
 msgid "Offer updates from GitHub Releases (checked against a signed manifest; never installed automatically)"
 msgstr "Oferuj aktualizacje z GitHub Releases (sprawdzane z podpisanym manifestem; nigdy nie są instalowane automatycznie)"
 
-#: src/Admin.php:184
+#: src/Admin.php:185
 msgid "Extra redaction patterns (regular expressions with delimiters)"
 msgstr "Dodatkowe wzorce ukrywania danych (wyrażenia regularne z ogranicznikami)"
 
-#: src/Admin.php:193
+#: src/Admin.php:194
 msgid "Recent requests"
 msgstr "Ostatnie żądania"
 
-#: src/Admin.php:194
+#: src/Admin.php:195
 msgid "The last 200 requests of the past 30 days: time, ability, result and duration. No data and no addresses are logged."
 msgstr "Ostatnie 200 żądań z minionych 30 dni: czas, narzędzie, wynik i czas trwania. Dane ani adresy nie są zapisywane."
 
-#: src/Admin.php:196
+#: src/Admin.php:197
 msgid "Time (UTC)"
 msgstr "Czas (UTC)"
 
-#: src/Admin.php:196
+#: src/Admin.php:197
 msgid "Ability"
 msgstr "Narzędzie"
 
-#: src/Admin.php:196
+#: src/Admin.php:197
 msgid "Result"
 msgstr "Wynik"
 
-#: src/Admin.php:196
+#: src/Admin.php:197
 msgid "ms"
 msgstr "ms"
 
-#: src/Admin.php:219
+#: src/Admin.php:220
 msgid "Plugin version, hash of its files and state of the audit role"
 msgstr "Wersja wtyczki, skrót jej plików i stan roli audytu"
 
-#: src/Admin.php:220
+#: src/Admin.php:221
 msgid "WordPress, PHP and server versions and basic security settings"
 msgstr "Wersje WordPressa, PHP i serwera oraz podstawowe ustawienia bezpieczeństwa"
 
-#: src/Admin.php:221
+#: src/Admin.php:222
 msgid "Installed plugins and themes, their versions and updates"
 msgstr "Zainstalowane wtyczki i motywy, ich wersje i aktualizacje"
 
-#: src/Admin.php:222
+#: src/Admin.php:223
 msgid "WordPress core files compared with the official checksums"
 msgstr "Porównanie plików rdzenia WordPressa z oficjalnymi sumami kontrolnymi"
 
-#: src/Admin.php:223
+#: src/Admin.php:224
 msgid "Files of WordPress.org plugins compared with the official checksums"
 msgstr "Porównanie plików wtyczek z WordPress.org z oficjalnymi sumami kontrolnymi"
 
-#: src/Admin.php:224
+#: src/Admin.php:225
 msgid "Suspicious files and code patterns; only the path, line and pattern name, never the code"
 msgstr "Podejrzane pliki i wzorce kodu; tylko ścieżka, wiersz i nazwa wzorca, nigdy kod"
 
-#: src/Admin.php:225
+#: src/Admin.php:226
 msgid "Hidden links, foreign scripts and spam words in the content"
 msgstr "Ukryte odnośniki, obce skrypty i słowa spamowe w treści"
 
-#: src/Admin.php:226
+#: src/Admin.php:227
 msgid "Accounts, roles and Application Passwords (never the passwords themselves)"
 msgstr "Konta, role i hasła aplikacji (nigdy same hasła)"
 
-#: src/Admin.php:227
+#: src/Admin.php:228
 msgid "Redacted .htaccess and robots.txt, permissions of wp-config.php, publicly readable files and Site Health results"
 msgstr "Pliki .htaccess i robots.txt z ukrytymi danymi poufnymi, uprawnienia pliku wp-config.php, pliki dostępne publicznie i wyniki stanu witryny"
 
-#: src/Admin.php:228
+#: src/Admin.php:229
 msgid "Scheduled tasks"
 msgstr "Zaplanowane zadania"
 
-#: src/Admin.php:229
+#: src/Admin.php:230
 msgid "Table sizes, revisions and autoloaded options, never their content"
 msgstr "Rozmiary tabel, wersje wpisów i automatycznie ładowane opcje, nigdy ich zawartość"
 
-#: src/Admin.php:230
+#: src/Admin.php:231
 msgid "Errors from the debug log, with addresses and secrets removed"
 msgstr "Błędy z dziennika debugowania bez adresów i danych poufnych"
 
-#: src/Admin.php:241
+#: src/Admin.php:242
 msgid "Settings saved."
 msgstr "Ustawienia zostały zapisane."
 
-#: src/Admin.php:242
+#: src/Admin.php:243
 msgid "Access is on."
 msgstr "Dostęp jest włączony."
 
-#: src/Admin.php:243
+#: src/Admin.php:244
 msgid "Access is off."
 msgstr "Dostęp jest wyłączony."
 
-#: src/Admin.php:244
+#: src/Admin.php:245
 msgid "The authorization was revoked."
 msgstr "Autoryzacja została cofnięta."
 
-#: src/Admin.php:245
+#: src/Admin.php:246
 msgid "All authorizations were revoked."
 msgstr "Wszystkie autoryzacje zostały cofnięte."
 
-#: src/Admin.php:246
+#: src/Admin.php:247
 msgid "The discovery document is reachable."
 msgstr "Dokument discovery jest dostępny."
 
-#: src/Admin.php:247
+#: src/Admin.php:248
 msgid "The discovery document is not reachable. AI services fetch it from the root of the site (/.well-known/); check the web server rules and redirects for that path."
 msgstr "Dokument discovery nie jest dostępny. Usługi AI pobierają go z katalogu głównego witryny (/.well-known/); sprawdź reguły serwera WWW i przekierowania dla tej ścieżki."
 
-#: src/Admin.php:266
+#: src/Admin.php:267
 msgid "AI connectors (OAuth)"
 msgstr "Konektory AI (OAuth)"
 
-#: src/Admin.php:267
+#: src/Admin.php:268
 msgid "Give this address to the AI service as the server URL. The service registers itself and sends you here to approve it; no password is copied."
 msgstr "Podaj ten adres w usłudze AI jako adres URL serwera. Usługa sama się zarejestruje i skieruje cię tutaj, aby zatwierdzić dostęp; żadne hasło nie jest kopiowane."
 
-#: src/Admin.php:272
+#: src/Admin.php:273
 msgid "Check that the discovery document is reachable"
 msgstr "Sprawdź, czy dokument discovery jest dostępny"
 
-#: src/Admin.php:275
+#: src/Admin.php:276
 msgid "Active authorizations"
 msgstr "Aktywne autoryzacje"
 
-#: src/Admin.php:277
+#: src/Admin.php:278
 msgid "Application"
 msgstr "Aplikacja"
 
-#: src/Admin.php:277
+#: src/Admin.php:278
 msgid "Acts as"
 msgstr "Działa jako"
 
-#: src/Admin.php:277
+#: src/Admin.php:278
 msgid "Approved (UTC)"
 msgstr "Zatwierdzono (UTC)"
 
-#: src/Admin.php:280
+#: src/Admin.php:281
 msgid "None."
 msgstr "Brak."
 
-#: src/Admin.php:288
+#: src/Admin.php:289
 msgid "Unknown application"
 msgstr "Nieznana aplikacja"
 
-#: src/Admin.php:296
+#: src/Admin.php:297
 msgid "Revoke"
 msgstr "Cofnij"
 
-#: src/Admin.php:307
+#: src/Admin.php:308
 msgid "Revoke all"
 msgstr "Cofnij wszystkie"
 
-#: src/Admin.php:337
+#: src/Admin.php:338
 msgid "WPScan API key (known vulnerabilities of plugins and themes; only the plugin slug and version are sent to wpscan.com)"
 msgstr "Klucz API WPScan (znane luki we wtyczkach i motywach; do wpscan.com wysyłane są tylko uproszczona nazwa i wersja)"
 
-#: src/Admin.php:340
+#: src/Admin.php:341
 msgid "The key is set by the WPAR_WPSCAN_API_KEY constant in wp-config.php."
 msgstr "Klucz jest ustawiony przez stałą WPAR_WPSCAN_API_KEY w pliku wp-config.php."
 
-#: src/Admin.php:342
+#: src/Admin.php:343
 msgid "A key is stored; leave empty to keep it"
 msgstr "Klucz jest zapisany; pozostaw puste, aby go zachować"
 
-#: src/Admin.php:344
+#: src/Admin.php:345
 msgid "Remove the stored key"
 msgstr "Usuń zapisany klucz"
 
-#: src/Admin.php:375
+#: src/Admin.php:376
 msgid "You do not have permission to do this."
 msgstr "Nie masz uprawnień do wykonania tej czynności."
 

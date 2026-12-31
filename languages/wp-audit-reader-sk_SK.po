@@ -1,12 +1,16 @@
 msgid ""
 msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: sk_SK\n"
+"Language-Team: \n"
+"Last-Translator: \n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: 2026-12-31T17:10:23+00:00\n"
+"POT-Creation-Date: 2026-12-31T17:10:23+00:00\n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
 "Project-Id-Version: WP Audit Reader\n"
 "Report-Msgid-Bugs-To: https://github.com/vichpetr/wp-audit-reader/issues\n"
-"Language: sk_SK\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
 "X-Domain: wp-audit-reader\n"
 
 #. Plugin Name of the plugin
@@ -131,198 +135,202 @@ msgid "Allow AI connectors to sign in with OAuth (for example ChatGPT)"
 msgstr "Povoliť konektorom AI prihlásenie cez OAuth (napríklad ChatGPT)"
 
 #: src/Admin.php:169
+msgid "Other applications allowed to sign in with OAuth (host names, one per line, for example hub.example.org; the known AI services are always allowed)"
+msgstr "Ďalšie aplikácie, ktoré sa smú prihlásiť cez OAuth (názvy hostov, na každom riadku jeden, napríklad hub.example.org; známe služby AI sú povolené vždy)"
+
+#: src/Admin.php:170
 msgid "Show user e-mail addresses in the users audit"
 msgstr "Zobrazovať v audite používateľov ich e-mailové adresy"
 
-#: src/Admin.php:171
+#: src/Admin.php:172
 msgid "Requests per minute"
 msgstr "Počet požiadaviek za minútu"
 
-#: src/Admin.php:174
+#: src/Admin.php:175
 msgid "Trusted proxies (addresses or ranges of reverse proxies whose X-Forwarded-For header may be believed; empty = none)"
 msgstr "Dôveryhodné proxy (adresy alebo rozsahy reverzných proxy, ktorých hlavičke X-Forwarded-For možno veriť; prázdne = žiadne)"
 
-#: src/Admin.php:175
+#: src/Admin.php:176
 msgid "Allowed IP addresses or ranges (one per line, empty = any)"
 msgstr "Povolené IP adresy alebo rozsahy (na každom riadku jedna, prázdne = ľubovoľné)"
 
-#: src/Admin.php:176
+#: src/Admin.php:177
 msgid "Extra suspicious words"
 msgstr "Ďalšie podozrivé slová"
 
-#: src/Admin.php:177
+#: src/Admin.php:178
 msgid "Allowed external domains"
 msgstr "Povolené cudzie domény"
 
-#: src/Admin.php:181
+#: src/Admin.php:182
 msgid "Offer updates from GitHub Releases (checked against a signed manifest; never installed automatically)"
 msgstr "Ponúkať aktualizácie z GitHub Releases (overujú sa voči podpísanému manifestu, nikdy sa neinštalujú samy)"
 
-#: src/Admin.php:184
+#: src/Admin.php:185
 msgid "Extra redaction patterns (regular expressions with delimiters)"
 msgstr "Ďalšie vzory na skrývanie údajov (regulárne výrazy vrátane oddeľovačov)"
 
-#: src/Admin.php:193
+#: src/Admin.php:194
 msgid "Recent requests"
 msgstr "Posledné požiadavky"
 
-#: src/Admin.php:194
+#: src/Admin.php:195
 msgid "The last 200 requests of the past 30 days: time, ability, result and duration. No data and no addresses are logged."
 msgstr "Posledných 200 požiadaviek za uplynulých 30 dní: čas, nástroj, výsledok a trvanie. Údaje ani adresy sa nezaznamenávajú."
 
-#: src/Admin.php:196
+#: src/Admin.php:197
 msgid "Time (UTC)"
 msgstr "Čas (UTC)"
 
-#: src/Admin.php:196
+#: src/Admin.php:197
 msgid "Ability"
 msgstr "Nástroj"
 
-#: src/Admin.php:196
+#: src/Admin.php:197
 msgid "Result"
 msgstr "Výsledok"
 
-#: src/Admin.php:196
+#: src/Admin.php:197
 msgid "ms"
 msgstr "ms"
 
-#: src/Admin.php:219
+#: src/Admin.php:220
 msgid "Plugin version, hash of its files and state of the audit role"
 msgstr "Verzia pluginu, odtlačok jeho súborov a stav roly na audit"
 
-#: src/Admin.php:220
+#: src/Admin.php:221
 msgid "WordPress, PHP and server versions and basic security settings"
 msgstr "Verzie WordPressu, PHP a servera a základné nastavenia zabezpečenia"
 
-#: src/Admin.php:221
+#: src/Admin.php:222
 msgid "Installed plugins and themes, their versions and updates"
 msgstr "Nainštalované pluginy a témy, ich verzie a aktualizácie"
 
-#: src/Admin.php:222
+#: src/Admin.php:223
 msgid "WordPress core files compared with the official checksums"
 msgstr "Porovnanie súborov jadra WordPressu s oficiálnymi kontrolnými súčtami"
 
-#: src/Admin.php:223
+#: src/Admin.php:224
 msgid "Files of WordPress.org plugins compared with the official checksums"
 msgstr "Porovnanie súborov pluginov z WordPress.org s oficiálnymi kontrolnými súčtami"
 
-#: src/Admin.php:224
+#: src/Admin.php:225
 msgid "Suspicious files and code patterns; only the path, line and pattern name, never the code"
 msgstr "Podozrivé súbory a vzory v kóde; vracia len cestu, riadok a názov vzoru, nikdy kód"
 
-#: src/Admin.php:225
+#: src/Admin.php:226
 msgid "Hidden links, foreign scripts and spam words in the content"
 msgstr "Skryté odkazy, cudzie skripty a spamové slová v obsahu"
 
-#: src/Admin.php:226
+#: src/Admin.php:227
 msgid "Accounts, roles and Application Passwords (never the passwords themselves)"
 msgstr "Účty, roly a heslá aplikácií (nikdy samotné heslá)"
 
-#: src/Admin.php:227
+#: src/Admin.php:228
 msgid "Redacted .htaccess and robots.txt, permissions of wp-config.php, publicly readable files and Site Health results"
 msgstr "Súbory .htaccess a robots.txt so skrytými citlivými údajmi, práva súboru wp-config.php, verejne čitateľné súbory a výsledky Stavu webu"
 
-#: src/Admin.php:228
+#: src/Admin.php:229
 msgid "Scheduled tasks"
 msgstr "Naplánované úlohy"
 
-#: src/Admin.php:229
+#: src/Admin.php:230
 msgid "Table sizes, revisions and autoloaded options, never their content"
 msgstr "Veľkosti tabuliek, revízie a automaticky načítavané nastavenia, nikdy ich obsah"
 
-#: src/Admin.php:230
+#: src/Admin.php:231
 msgid "Errors from the debug log, with addresses and secrets removed"
 msgstr "Chyby z ladiaceho logu bez adries a citlivých údajov"
 
-#: src/Admin.php:241
+#: src/Admin.php:242
 msgid "Settings saved."
 msgstr "Nastavenia boli uložené."
 
-#: src/Admin.php:242
+#: src/Admin.php:243
 msgid "Access is on."
 msgstr "Prístup je zapnutý."
 
-#: src/Admin.php:243
+#: src/Admin.php:244
 msgid "Access is off."
 msgstr "Prístup je vypnutý."
 
-#: src/Admin.php:244
+#: src/Admin.php:245
 msgid "The authorization was revoked."
 msgstr "Oprávnenie bolo zrušené."
 
-#: src/Admin.php:245
+#: src/Admin.php:246
 msgid "All authorizations were revoked."
 msgstr "Všetky oprávnenia boli zrušené."
 
-#: src/Admin.php:246
+#: src/Admin.php:247
 msgid "The discovery document is reachable."
 msgstr "Dokument discovery je dostupný."
 
-#: src/Admin.php:247
+#: src/Admin.php:248
 msgid "The discovery document is not reachable. AI services fetch it from the root of the site (/.well-known/); check the web server rules and redirects for that path."
 msgstr "Dokument discovery nie je dostupný. Služby AI ho načítavajú z koreňa webu (/.well-known/); skontrolujte pre túto cestu pravidlá webového servera a presmerovania."
 
-#: src/Admin.php:266
+#: src/Admin.php:267
 msgid "AI connectors (OAuth)"
 msgstr "Konektory AI (OAuth)"
 
-#: src/Admin.php:267
+#: src/Admin.php:268
 msgid "Give this address to the AI service as the server URL. The service registers itself and sends you here to approve it; no password is copied."
 msgstr "Túto adresu zadajte v službe AI ako URL servera. Služba sa sama zaregistruje a pošle vás sem prístup schváliť; žiadne heslo sa nekopíruje."
 
-#: src/Admin.php:272
+#: src/Admin.php:273
 msgid "Check that the discovery document is reachable"
 msgstr "Overiť dostupnosť dokumentu discovery"
 
-#: src/Admin.php:275
+#: src/Admin.php:276
 msgid "Active authorizations"
 msgstr "Aktívne oprávnenia"
 
-#: src/Admin.php:277
+#: src/Admin.php:278
 msgid "Application"
 msgstr "Aplikácia"
 
-#: src/Admin.php:277
+#: src/Admin.php:278
 msgid "Acts as"
 msgstr "Vystupuje ako"
 
-#: src/Admin.php:277
+#: src/Admin.php:278
 msgid "Approved (UTC)"
 msgstr "Schválené (UTC)"
 
-#: src/Admin.php:280
+#: src/Admin.php:281
 msgid "None."
 msgstr "Žiadne."
 
-#: src/Admin.php:288
+#: src/Admin.php:289
 msgid "Unknown application"
 msgstr "Neznáma aplikácia"
 
-#: src/Admin.php:296
+#: src/Admin.php:297
 msgid "Revoke"
 msgstr "Zrušiť"
 
-#: src/Admin.php:307
+#: src/Admin.php:308
 msgid "Revoke all"
 msgstr "Zrušiť všetky"
 
-#: src/Admin.php:337
+#: src/Admin.php:338
 msgid "WPScan API key (known vulnerabilities of plugins and themes; only the plugin slug and version are sent to wpscan.com)"
 msgstr "Kľúč API služby WPScan (známe zraniteľnosti pluginov a tém; na wpscan.com sa posiela len skrátený názov a verzia)"
 
-#: src/Admin.php:340
+#: src/Admin.php:341
 msgid "The key is set by the WPAR_WPSCAN_API_KEY constant in wp-config.php."
 msgstr "Kľúč je nastavený konštantou WPAR_WPSCAN_API_KEY vo wp-config.php."
 
-#: src/Admin.php:342
+#: src/Admin.php:343
 msgid "A key is stored; leave empty to keep it"
 msgstr "Kľúč je uložený; ak ho chcete ponechať, nechajte pole prázdne"
 
-#: src/Admin.php:344
+#: src/Admin.php:345
 msgid "Remove the stored key"
 msgstr "Odstrániť uložený kľúč"
 
-#: src/Admin.php:375
+#: src/Admin.php:376
 msgid "You do not have permission to do this."
 msgstr "Na túto akciu nemáte oprávnenie."
 

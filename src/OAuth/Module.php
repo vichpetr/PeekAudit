@@ -151,8 +151,9 @@ final class Module {
 			return new \WP_Error( 'invalid_redirect_uri', 'redirect_uris must list between one and five addresses.', array( 'status' => 400 ) );
 		}
 
+		$hosts = Settings::all()['oauth_hosts'];
 		foreach ( $uris as $uri ) {
-			if ( ! Policy::valid_redirect_uri( $uri ) ) {
+			if ( ! Policy::valid_redirect_uri( $uri, $hosts ) ) {
 				return new \WP_Error( 'invalid_redirect_uri', 'A redirect address is not allowed.', array( 'status' => 400 ) );
 			}
 		}
