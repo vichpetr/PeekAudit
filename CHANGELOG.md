@@ -4,6 +4,16 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 
 ## [Unreleased]
 
+## [0.3.1] - 2027-01-01
+
+### Fixed
+- `suspicious-files` no longer takes the second argument of `preg_replace` for the `e` modifier (a false critical finding in mPDF and TCPDF), and recognizes the modifier with any pattern delimiter.
+- `suspicious-files` no longer reports the generated translation files of WordPress (`*.l10n.php`) as a very long compact line when they hold nothing but data. Every other pattern still applies to them.
+- `core-integrity` no longer reports an updated translation (`wp-content/languages/`) as a modified core file.
+
+### Added
+- `readme.txt` and a build for the WordPress.org directory (`dist/wporg/`), without the updates from GitHub.
+
 ## [0.3.0] - 2026-12-31
 
 ### Added

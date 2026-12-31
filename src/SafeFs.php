@@ -25,6 +25,7 @@ final class SafeFs {
 	private const MAX_LINE_BYTES = 65536;
 	private const SEAM_BYTES     = 256;
 	private const MAX_STUB_BYTES = 1024;
+	private const MAX_DATA_BYTES = 2097152;
 
 	// A status header whose text is fixed; anything else, a redirect included, makes the file not inert.
 	private const INERT_CODE = '~^(?:(?:header\((?:\$_server\[\'server_protocol\'\]\.)?\'(?:status: ?|http/\d(?:\.\d)? | )?[45]\d\d[a-z ]*\'\)|http_response_code\([45]\d\d\)|(?:exit|die)(?:\(\d*\))?);)*$~i';
@@ -388,6 +389,31 @@ final class SafeFs {
 
 		// A closing tag after a finished statement adds an empty one.
 		return 1 === preg_match( self::INERT_CODE, (string) preg_replace( '~;{2,}|^;~', ';', ltrim( $code, ';' ) ) );
+	}
+
+	/**
+	 * Whether a PHP file provably only returns literal data: strings, numbers and arrays, no variable, call or operator.
+	 *
+	 * @param string $path Path relative to the root.
+	 */
+	public function is_literal_data( string $path ): bool {
+		if ( ! function_exists( 'token_get_all' ) ) {
+			return false;
+		}
+
+		$file = $this->read_excerpt( $path, self::MAX_DATA_BYTES );
+		if ( self::OK !== $file['status'] || $file['truncated'] ) {
+			return false;
+		}
+
+		$allowed = array( T_OPEN_TAG, T_WHITESPACE, T_COMMENT, T_DOC_COMMENT, T_RETURN, T_ARRAY, T_DOUBLE_ARROW, T_CONSTANT_ENCAPSED_STRING, T_LNUMBER );
+		foreach ( token_get_all( $file['text'] ) as $token ) {
+			if ( is_array( $token ) ? ! in_array( $token[0], $allowed, true ) : ! in_array( $token, array( '[', ']', '(', ')', ',', '.', ';' ), true ) ) {
+				return false;
+			}
+		}
+
+		return true;
 	}
 
 	/**

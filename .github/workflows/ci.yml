@@ -95,17 +95,15 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Build release tree
         run: |
-          mkdir -p build/wp-audit-reader
-          git archive HEAD | tar -x -C build/wp-audit-reader
-          # The wordpress.org package carries no updater; Plugin Check forbids one there.
-          rm -rf build/wp-audit-reader/src/Updater
+          bin/build-release.sh
+          mkdir build
+          unzip -q dist/wporg/wp-audit-reader.zip -d build
       - uses: WordPress/plugin-check-action@10857da14b6c2246d15402b3e69f777edcf8c12e # v1.1.9
         with:
           build-dir: build/wp-audit-reader
           wp-version: latest
           # The workflow token is read-only, so the action cannot comment on the pull request.
           repo-token: ''
-          exclude-checks: plugin_readme
           # The CDN names in the content scan allowlist are data for detection, not offloaded assets.
           ignore-codes: PluginCheck.CodeAnalysis.Offloading.OffloadedContent
 

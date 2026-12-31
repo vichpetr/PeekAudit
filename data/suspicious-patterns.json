@@ -20,7 +20,7 @@
 		"description": "decompression of an encoded payload"
 	},
 	"preg-replace-e": {
-		"regex": "~\\bpreg_replace\\s*\\(\\s*(['\"]).{1,200}/[a-z]*e[a-z]*\\1~is",
+		"regex": "~\\bpreg_replace\\s*\\(\\s*(['\"])\\s*(?:([^\\w\\s\\\\({\\[<])(?:\\\\.|(?!\\1|\\2)[^\\\\])*+\\2|[({\\[<](?:\\\\.|(?!\\1)[^\\\\])*[)}\\]>])(?-i:[imsxADSUXJun]*e[imsxADSUXJune]*)\\1~is",
 		"severity": "critical",
 		"description": "preg_replace with the e modifier"
 	},

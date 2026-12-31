@@ -302,6 +302,58 @@ final class SuspiciousFilesServiceTest extends TestCase {
 	}
 
 	/**
+	 * The e modifier is found in the first argument only, whatever follows it.
+	 */
+	public function test_preg_replace_e_modifier(): void {
+		$call = 'preg_replace';
+		$bad  = array( "('/.*/e', \$x );", '( "/a\\/b/ie", $x );', "('#x#e', \$x );", "('{x}e', \$x );", "('/it\\'s/e', \$x );", '("/\\"x/e", $x );' );
+		$good = array( "('/<\\/pre/i', '</innerpre', \$x );", "('/\\/ColorSpace \\/[^\\s]+/si', '/ColorSpace /DeviceGray', \$x );", "('/x/i', '/the', \$x );", "('#a/some#i', 'x', \$x );", "('/a/', '', 'e' );" );
+		$this->put( 'wp-content/plugins/demo/bad.php', "<?php\n$call" . implode( "\n$call", $bad ) );
+		$this->put( 'wp-content/plugins/demo/good.php', "<?php\n$call" . implode( "\n$call", $good ) );
+
+		$findings = $this->run_all()['findings'];
+		$expected = array();
+		foreach ( array_keys( $bad ) as $index ) {
+			$expected[] = 'files/preg-replace-e-' . Finding::slug( 'wp-content/plugins/demo/bad.php' ) . '-l' . ( $index + 2 );
+		}
+
+		$this->assertSame( $expected, array_keys( $findings ) );
+	}
+
+	/**
+	 * An invalid pattern would be dropped without a word.
+	 */
+	public function test_every_shipped_pattern_is_valid(): void {
+		$file = dirname( __DIR__, 2 ) . '/data/suspicious-patterns.json';
+
+		$this->assertSame( count( json_decode( (string) file_get_contents( $file ), true ) ), PatternSet::from_file( $file )->count() );
+	}
+
+	/**
+	 * Generated translations are one long line; the length is reported only when the file holds more than data.
+	 */
+	public function test_generated_translations(): void {
+		$long = str_repeat( 'a', 4000 );
+		mkdir( $this->root . '/wp-content/languages' );
+		$this->put( 'wp-content/languages/cs_CZ.l10n.php', "<?php\nreturn ['domain'=>'default','messages'=>['Post' . \"\\0\" . 'x'=>'$long']];" );
+		$this->put( 'wp-content/languages/evil.l10n.php', "<?php\nreturn ['messages'=>[\$f('$long')]];" );
+		$this->put( 'wp-content/languages/tail.l10n.php', "<?php\nreturn ['$long'];?><b>x</b>" );
+		$this->put( 'wp-content/languages/data.php', "<?php\nreturn ['$long'];" );
+
+		$findings = array_keys( $this->run_all()['findings'] );
+		sort( $findings );
+		$expected = array_map(
+			static function ( string $file ): string {
+				return 'files/obfuscated-line-' . Finding::slug( "wp-content/languages/$file" ) . '-l2';
+			},
+			array( 'data.php', 'evil.l10n.php', 'tail.l10n.php' )
+		);
+		sort( $expected );
+
+		$this->assertSame( $expected, $findings );
+	}
+
+	/**
 	 * Tool settings are information only, and method calls named system are not shell execution.
 	 */
 	public function test_developer_files_and_system_methods(): void {
