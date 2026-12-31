@@ -89,8 +89,10 @@ for index, name in enumerate(sorted(names)):
         if payload.get('schema_version') != '1.0' or 'findings' not in payload:
             failures.append(f'{name}: response is not an envelope')
             break
-        if short == 'self-check' and expected_tree_hash and payload['data'].get('tree_hash') != expected_tree_hash:
-            failures.append(f"tree_hash {payload['data'].get('tree_hash')} differs from the package ({expected_tree_hash})")
+        if short == 'self-check' and expected_tree_hash:
+            tree_hash = payload['data']['integrity']['tree_hash']
+            if tree_hash != expected_tree_hash:
+                failures.append(f'tree_hash {tree_hash} differs from the package ({expected_tree_hash})')
         for finding in payload['findings']:
             counts[finding['severity_hint']] += 1
             if finding['severity_hint'] == 'critical':
