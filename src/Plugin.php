@@ -33,7 +33,7 @@ final class Plugin {
 	}
 
 	/**
-	 * Boots the plugin; stays idle and warns when required components are missing.
+	 * Boots the plugin; stays idle and warns when the Abilities API is missing.
 	 */
 	public static function boot(): void {
 		Role::hooks();
@@ -50,31 +50,23 @@ final class Plugin {
 			Admin::hooks();
 		}
 
-		$missing = Requirements::missing_components(
-			function_exists( 'wp_register_ability' ),
-			class_exists( 'WP\MCP\Core\McpAdapter' )
-		);
-
-		if ( array() === $missing ) {
+		if ( function_exists( 'wp_register_ability' ) ) {
 			Abilities::hooks();
+			Mcp\Endpoint::hooks();
+			return;
 		}
 
-		if ( array() !== $missing ) {
-			add_action(
-				'admin_notices',
-				static function () use ( $missing ): void {
-					if ( ! current_user_can( 'activate_plugins' ) ) {
-						return;
-					}
-					foreach ( $missing as $code ) {
-						printf(
-							'<div class="notice notice-warning"><p>%s</p></div>',
-							esc_html( self::message( $code ) )
-						);
-					}
+		add_action(
+			'admin_notices',
+			static function (): void {
+				if ( current_user_can( 'activate_plugins' ) ) {
+					printf(
+						'<div class="notice notice-warning"><p>%s</p></div>',
+						esc_html( self::message( Requirements::NO_ABILITIES ) )
+					);
 				}
-			);
-		}
+			}
+		);
 	}
 
 	/**
@@ -106,8 +98,6 @@ final class Plugin {
 				return sprintf( __( 'WP Audit Reader requires WordPress %s or newer.', 'wp-audit-reader' ), Requirements::MIN_WP );
 			case Requirements::NO_ABILITIES:
 				return __( 'WP Audit Reader is inactive: the WordPress Abilities API is not available.', 'wp-audit-reader' );
-			case Requirements::NO_MCP_ADAPTER:
-				return __( 'WP Audit Reader is inactive: the MCP Adapter plugin is not active.', 'wp-audit-reader' );
 			default:
 				return '';
 		}

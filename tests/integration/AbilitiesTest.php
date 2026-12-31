@@ -1,6 +1,6 @@
 <?php
 /**
- * Abilities and the dedicated MCP server against a real WordPress with the MCP Adapter.
+ * Abilities and the plugin's own MCP server against a real WordPress; no other plugin is loaded.
  *
  * @package WpAuditReader
  */
@@ -44,25 +44,8 @@ final class AbilitiesTest extends WP_UnitTestCase {
 			}
 		);
 
-		$this->reset_adapter();
 		$GLOBALS['wp_rest_server'] = null;
 		rest_get_server();
-	}
-
-	/**
-	 * The adapter initializes once per process, but the WordPress test suite restores hooks after every test;
-	 * resetting it makes each test start like a fresh request.
-	 */
-	private function reset_adapter(): void {
-		$class = new ReflectionClass( \WP\MCP\Core\McpAdapter::class );
-
-		$initialized = $class->getProperty( 'initialized' );
-		$initialized->setAccessible( true );
-		$initialized->setValue( null, false );
-
-		$servers = $class->getProperty( 'servers' );
-		$servers->setAccessible( true );
-		$servers->setValue( \WP\MCP\Core\McpAdapter::instance(), array() );
 	}
 
 	/**
@@ -91,17 +74,16 @@ final class AbilitiesTest extends WP_UnitTestCase {
 	/**
 	 * Sends a JSON-RPC request to the plugin's MCP endpoint.
 	 *
-	 * @param string              $method  JSON-RPC method.
-	 * @param array<string,mixed> $params  Params.
-	 * @param string|null         $session Session id for requests after initialize.
+	 * @param string               $method  JSON-RPC method.
+	 * @param array<string,mixed>  $params  Params.
+	 * @param array<string,string> $headers Extra headers.
 	 * @return WP_REST_Response
 	 */
-	private function mcp( string $method, array $params = array(), ?string $session = null ) {
+	private function mcp( string $method, array $params = array(), array $headers = array() ) {
 		$request = new WP_REST_Request( 'POST', '/' . Abilities::REST_NAMESPACE . '/' . Abilities::REST_ROUTE );
 		$request->set_header( 'Content-Type', 'application/json' );
-		if ( null !== $session ) {
-			$request->set_header( 'Mcp-Session-Id', $session );
-			$request->set_header( 'MCP-Protocol-Version', '2025-06-18' );
+		foreach ( $headers as $name => $value ) {
+			$request->set_header( $name, $value );
 		}
 		$request->set_body(
 			(string) wp_json_encode(
@@ -128,30 +110,7 @@ final class AbilitiesTest extends WP_UnitTestCase {
 	}
 
 	/**
-	 * Initializes an MCP session and returns its id.
-	 */
-	private function start_session(): string {
-		$response = $this->mcp(
-			'initialize',
-			array(
-				'protocolVersion' => '2025-06-18',
-				'capabilities'    => (object) array(),
-				'clientInfo'      => array(
-					'name'    => 'phpunit',
-					'version' => '1',
-				),
-			)
-		);
-		$headers  = array_change_key_case( $response->get_headers(), CASE_LOWER );
-
-		$this->assertSame( 200, $response->get_status(), (string) wp_json_encode( $response->get_data() ) );
-		$this->assertArrayHasKey( 'mcp-session-id', $headers, 'initialize must return a session id' );
-
-		return (string) $headers['mcp-session-id'];
-	}
-
-	/**
-	 * Exactly the fixed list of abilities is registered, all read-only and flagged for MCP.
+	 * Exactly the fixed list of abilities is registered, all read-only and not offered to other MCP servers.
 	 */
 	public function test_fixed_ability_list(): void {
 		$names = array();
@@ -162,7 +121,7 @@ final class AbilitiesTest extends WP_UnitTestCase {
 
 				$this->assertTrue( $meta['annotations']['readonly'], $ability->get_name() );
 				$this->assertFalse( $meta['annotations']['destructive'], $ability->get_name() );
-				$this->assertTrue( $meta['mcp']['public'], $ability->get_name() );
+				$this->assertFalse( $meta['mcp']['public'], $ability->get_name() );
 				$this->assertNotEmpty( $ability->get_description() );
 			}
 		}
@@ -212,7 +171,7 @@ final class AbilitiesTest extends WP_UnitTestCase {
 	public function test_mcp_tool_list_is_exact(): void {
 		$this->sign_in();
 
-		$response = $this->mcp( 'tools/list', array(), $this->start_session() );
+		$response = $this->mcp( 'tools/list' );
 		$data     = $this->body( $response );
 
 		$this->assertSame( 200, $response->get_status(), (string) wp_json_encode( $data ) );
@@ -246,25 +205,117 @@ final class AbilitiesTest extends WP_UnitTestCase {
 			array(
 				'name'      => 'wp-audit-reader-environment',
 				'arguments' => (object) array(),
-			),
-			$this->start_session()
+			)
 		);
 		$data     = $this->body( $response );
 
 		$this->assertSame( 200, $response->get_status(), (string) wp_json_encode( $data ) );
 		$this->assertArrayHasKey( 'result', $data, (string) wp_json_encode( $data ) );
-		$payload = $data['result']['structuredContent'] ?? json_decode( (string) ( $data['result']['content'][0]['text'] ?? '' ), true );
+		$payload = $data['result']['structuredContent'];
 
-		$this->assertIsArray( $payload, (string) wp_json_encode( $data ) );
+		$this->assertFalse( $data['result']['isError'] );
+		$this->assertSame( $payload, json_decode( $data['result']['content'][0]['text'], true ) );
 		$this->assert_matches_schema( $payload );
 	}
 
 	/**
-	 * The default adapter server is off, so no generic discovery or execution tool is offered.
+	 * A client opens with initialize and gets no session, because the server keeps none.
 	 */
-	public function test_default_server_is_disabled(): void {
-		$this->assertFalse( apply_filters( 'mcp_adapter_create_default_server', true ) );
-		$this->assertNull( \WP\MCP\Core\McpAdapter::instance()->get_server( 'mcp-adapter-default-server' ) );
+	public function test_mcp_initialize(): void {
+		$this->sign_in();
+
+		$response = $this->mcp( 'initialize', array( 'protocolVersion' => '2025-06-18' ) );
+		$data     = $this->body( $response );
+
+		$this->assertSame( 200, $response->get_status(), (string) wp_json_encode( $data ) );
+		$this->assertSame( '2025-06-18', $data['result']['protocolVersion'] );
+		$this->assertSame( WPAR_VERSION, $data['result']['serverInfo']['version'] );
+		$this->assertArrayNotHasKey( 'mcp-session-id', array_change_key_case( $response->get_headers(), CASE_LOWER ) );
+	}
+
+	/**
+	 * A client of the stateless revision calls a tool without any handshake.
+	 */
+	public function test_mcp_stateless_tool_call(): void {
+		$this->sign_in();
+
+		$response = $this->mcp(
+			'tools/call',
+			array(
+				'name'  => 'wp-audit-reader-cron',
+				'_meta' => array(
+					'io.modelcontextprotocol/protocolVersion'    => '2026-07-28',
+					'io.modelcontextprotocol/clientCapabilities' => (object) array(),
+				),
+			),
+			array(
+				'MCP-Protocol-Version' => '2026-07-28',
+				'Mcp-Method'           => 'tools/call',
+				'Mcp-Name'             => 'wp-audit-reader-cron',
+			)
+		);
+		$data     = $this->body( $response );
+
+		$this->assertSame( 200, $response->get_status(), (string) wp_json_encode( $data ) );
+		$this->assertSame( 'complete', $data['result']['resultType'] );
+		$this->assert_matches_schema( $data['result']['structuredContent'] );
+	}
+
+	/**
+	 * Input outside the schema is refused before the service runs, and only the listed tools can be called.
+	 */
+	public function test_mcp_refuses_bad_calls(): void {
+		$this->sign_in();
+
+		$data = $this->body(
+			$this->mcp(
+				'tools/call',
+				array(
+					'name'      => 'wp-audit-reader-cron',
+					'arguments' => array( 'limit' => 0 ),
+				)
+			)
+		);
+		$this->assertTrue( $data['result']['isError'] );
+		$this->assertArrayNotHasKey( 'structuredContent', $data['result'] );
+
+		foreach ( array( 'wp-audit-reader/cron', 'wp-audit-reader-nothing', 'mcp-adapter-execute-ability' ) as $name ) {
+			$data = $this->body( $this->mcp( 'tools/call', array( 'name' => $name ) ) );
+			$this->assertSame( -32602, $data['error']['code'], $name );
+		}
+	}
+
+	/**
+	 * Every method but POST answers 405, after the access guard.
+	 */
+	public function test_only_post_is_served(): void {
+		foreach ( array( 'GET', 'DELETE', 'PUT', 'PATCH' ) as $method ) {
+			AccessGuard::reset();
+			wp_set_current_user( 0 );
+			$request = new WP_REST_Request( $method, '/audit-reader/mcp' );
+			$this->assertSame( 401, rest_do_request( $request )->get_status(), $method );
+
+			AccessGuard::reset();
+			$this->sign_in();
+			$request  = new WP_REST_Request( $method, '/audit-reader/mcp' );
+			$response = rest_do_request( $request );
+			$this->assertSame( 405, $response->get_status(), $method );
+
+			$response = apply_filters( 'rest_post_dispatch', $response, rest_get_server(), $request ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WordPress core hook.
+			$this->assertSame( 'POST', $response->get_headers()['Allow'], $method );
+		}
+	}
+
+	/**
+	 * A page of a foreign origin is refused even with valid credentials; the site itself and local tools are not.
+	 */
+	public function test_foreign_origin_is_refused(): void {
+		$this->sign_in();
+
+		$this->assertSame( 403, $this->mcp( 'ping', array(), array( 'Origin' => 'https://evil.example' ) )->get_status() );
+		$this->assertSame( 403, $this->mcp( 'ping', array(), array( 'Origin' => 'null' ) )->get_status() );
+		$this->assertSame( 200, $this->mcp( 'ping', array(), array( 'Origin' => home_url() ) )->get_status() );
+		$this->assertSame( 200, $this->mcp( 'ping', array(), array( 'Origin' => 'http://localhost:6274' ) )->get_status() );
 	}
 
 	/**

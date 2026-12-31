@@ -4,6 +4,18 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-31
+
+### Changed
+- The plugin no longer needs the MCP Adapter plugin: it has its own MCP server at the same address (`/wp-json/audit-reader/mcp`) with the same tool names, so connected clients keep working. After updating, the MCP Adapter can be removed unless something else on the site uses it.
+- The default server of an installed MCP Adapter is no longer switched off, and the audit abilities are not offered through it (`mcp_public` in `self-check` is now `false`).
+- The server keeps no sessions and writes nothing for a connection.
+
+### Added
+- Support for the stateless protocol revision 2026-07-28 next to the older ones with `initialize`.
+- **Settings** link in the list of plugins.
+- Requests from a foreign browser origin are refused.
+
 ## [0.1.0] - 2026-12-31
 
 First public version. Requires WordPress 6.9 or newer, PHP 7.4 or newer and the [MCP Adapter](https://github.com/WordPress/mcp-adapter/releases) plugin. Access is off after installation until an administrator enables it.

@@ -295,7 +295,7 @@ final class RestRoutesTest extends WP_UnitTestCase {
 			$request = new WP_REST_Request( 'POST', '/audit-reader/mcp' );
 
 			for ( $call = 0; $call < 4; $call++ ) {
-				$this->assertSame( $expected, Abilities::transport_permission( $request ) );
+				$this->assertSame( $expected, ! is_wp_error( \WpAuditReader\Mcp\Endpoint::permit( $request ) ) );
 			}
 		}
 	}

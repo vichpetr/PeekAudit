@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: WP Audit Reader 0.1.0\n"
+"Project-Id-Version: WP Audit Reader 0.2.0\n"
 "Report-Msgid-Bugs-To: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -25,8 +25,4 @@ msgstr ""
 
 #: src/Plugin.php
 msgid "WP Audit Reader is inactive: the WordPress Abilities API is not available."
-msgstr ""
-
-#: src/Plugin.php
-msgid "WP Audit Reader is inactive: the MCP Adapter plugin is not active."
 msgstr ""

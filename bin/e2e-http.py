@@ -3,7 +3,7 @@
 
 Usage: bin/e2e-http.py <user> <application-password> [base-url] [tree-hash]
 
-Initializes an MCP session, checks that exactly the expected tools are listed and read-only, then calls every tool
+Initializes as an MCP client, checks that exactly the expected tools are listed and read-only, then calls every tool
 (following next_cursor to the end) and fails on any HTTP or tool error. Critical findings are printed, not failed on:
 a development installation may legitimately differ from WordPress.org checksums. With a tree-hash (dist/tree-hash.txt),
 self-check must report the same value, so the installed files are exactly those of the package.
@@ -39,10 +39,9 @@ auth = 'Basic ' + base64.b64encode(f'{user}:{password}'.encode()).decode()
 failures = []
 
 
-def call(method, params, session=None, rid=1):
+def call(method, params, rid=1):
     headers = {'Content-Type': 'application/json', 'Authorization': auth}
-    if session:
-        headers['Mcp-Session-Id'] = session
+    if method != 'initialize':
         headers['MCP-Protocol-Version'] = '2025-06-18'
     body = json.dumps({'jsonrpc': '2.0', 'id': rid, 'method': method, 'params': params}).encode()
     try:
@@ -52,12 +51,11 @@ def call(method, params, session=None, rid=1):
         return error.code, dict(error.headers), json.loads(error.read() or b'{}')
 
 
-status, headers, body = call('initialize', {'protocolVersion': '2025-06-18', 'capabilities': {}, 'clientInfo': {'name': 'e2e', 'version': '1'}})
+status, _, body = call('initialize', {'protocolVersion': '2025-06-18', 'capabilities': {}, 'clientInfo': {'name': 'e2e', 'version': '1'}})
 if status != 200:
     sys.exit(f'initialize failed: {status} {json.dumps(body)[:200]}')
-session = {key.lower(): value for key, value in headers.items()}['mcp-session-id']
 
-status, _, listing = call('tools/list', {}, session, 2)
+status, _, listing = call('tools/list', {}, 2)
 tools = listing['result']['tools']
 names = {tool['name'] for tool in tools}
 if names != EXPECTED:
@@ -76,7 +74,7 @@ for index, name in enumerate(sorted(names)):
         arguments = {'batch': 200} if short in BATCHED else {}
         if cursor:
             arguments['cursor'] = cursor
-        status, _, response = call('tools/call', {'name': name, 'arguments': arguments}, session, 10 + index * 1000 + calls)
+        status, _, response = call('tools/call', {'name': name, 'arguments': arguments}, 10 + index * 1000 + calls)
         result = response.get('result')
         if status != 200 or result is None:
             failures.append(f'{name}: HTTP {status} {json.dumps(response)[:200]}')

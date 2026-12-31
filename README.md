@@ -31,11 +31,10 @@ For scripts and CI that do not speak MCP, **Tools → Audit Reader → Also offe
 
 ## Install
 
-1. Install and activate the **MCP Adapter** plugin (a release ZIP from https://github.com/WordPress/mcp-adapter) on WordPress 6.9 or newer.
-2. Upload the `wp-audit-reader-<version>.zip` of a GitHub Release (Plugins → Add New → Upload) and activate it. Compare the SHA-256 with the `.zip.sha256` of the release.
-3. Tools → Audit Reader → **Enable access** (it is off by default).
-4. Create the audit user and an Application Password, see [docs/audit-reader-user.md](https://github.com/vichpetr/wp-audit-reader/blob/main/docs/audit-reader-user.md).
-5. Connect a client, see [docs/connecting.md](https://github.com/vichpetr/wp-audit-reader/blob/main/docs/connecting.md).
+1. On WordPress 6.9 or newer, upload the `wp-audit-reader-<version>.zip` of a GitHub Release (Plugins → Add New → Upload) and activate it. No other plugin is needed. Compare the SHA-256 with the `.zip.sha256` of the release.
+2. Tools → Audit Reader (also **Settings** in the list of plugins) → **Enable access** (it is off by default).
+3. Create the audit user and an Application Password, see [docs/audit-reader-user.md](https://github.com/vichpetr/wp-audit-reader/blob/main/docs/audit-reader-user.md).
+4. Connect a client, see [docs/connecting.md](https://github.com/vichpetr/wp-audit-reader/blob/main/docs/connecting.md).
 
 ### Updates from GitHub (GitHub build only)
 
@@ -59,7 +58,7 @@ composer check
 
 | Command | Purpose |
 |---------|---------|
-| `npx @wordpress/env@12.2.0 start` / `stop` | Local WordPress (http://localhost:8888) with the plugin and MCP Adapter, PHP 8.2 |
+| `npx @wordpress/env@12.2.0 start` / `stop` | Local WordPress (http://localhost:8888) with the plugin, and the MCP Adapter to test that both can be active, PHP 8.2 |
 | `composer lint` | PHPCS (WordPress Coding Standards) |
 | `composer stan` | PHPStan level 8 |
 | `composer test` | PHPUnit unit suite |
