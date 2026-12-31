@@ -80,6 +80,10 @@ jobs:
           password=$(npx --yes @wordpress/env@12.2.0 run cli wp user application-password create audit-agent audit-reader --porcelain | grep -E '^[A-Za-z0-9]{24}$')
           python3 bin/e2e-http.py audit-agent "$password"
           python3 bin/e2e-oauth.py admin password audit-agent
+      - name: WordPress loads the shipped translations
+        run: |
+          npx --yes @wordpress/env@12.2.0 run cli wp eval 'unload_textdomain( "wp-audit-reader", true ); add_filter( "determine_locale", function () { return "cs_CZ"; } ); echo __( "Settings saved.", "wp-audit-reader" );' | tee /tmp/translated.txt
+          grep -q 'Nastavení bylo uloženo.' /tmp/translated.txt
       - name: The MCP Adapter installed next to the plugin keeps its own server
         run: |
           curl -s http://localhost:8888/wp-json/ | jq -e '.routes | has("/audit-reader/mcp") and has("/mcp/mcp-adapter-default-server")'
