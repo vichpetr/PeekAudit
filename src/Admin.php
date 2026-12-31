@@ -24,6 +24,7 @@ final class Admin {
 	 */
 	public static function hooks(): void {
 		add_action( 'admin_menu', array( self::class, 'menu' ) );
+		add_filter( 'plugin_action_links_' . plugin_basename( WPAR_FILE ), array( self::class, 'action_links' ) );
 		add_action( 'admin_post_' . self::ACTION_SAVE, array( self::class, 'handle_save' ) );
 		add_action( 'admin_post_' . self::ACTION_TOGGLE, array( self::class, 'handle_toggle' ) );
 		add_action( 'admin_post_' . self::ACTION_REVOKE, array( self::class, 'handle_revoke' ) );
@@ -61,6 +62,22 @@ final class Admin {
 		$ok       = is_array( $body ) && ( $body['issuer'] ?? null ) === OAuth\Metadata::issuer();
 
 		self::back( $ok ? 'discovery_ok' : 'discovery_failed' );
+	}
+
+	/**
+	 * Adds a link to the settings to the plugin's row in the list of plugins.
+	 *
+	 * @param string[]|mixed $links Links of the row.
+	 * @return string[]
+	 */
+	public static function action_links( $links ): array {
+		$links = is_array( $links ) ? $links : array();
+
+		if ( current_user_can( 'manage_options' ) ) {
+			array_unshift( $links, sprintf( '<a href="%s">%s</a>', esc_url( admin_url( 'tools.php?page=' . self::SLUG ) ), esc_html__( 'Settings', 'wp-audit-reader' ) ) );
+		}
+
+		return $links;
 	}
 
 	/**

@@ -16,10 +16,6 @@ if ( $wpar_tests_dir && file_exists( $wpar_tests_dir . '/includes/functions.php'
 	tests_add_filter(
 		'muplugins_loaded',
 		static function () {
-			$adapter = WP_PLUGIN_DIR . '/mcp-adapter/mcp-adapter.php';
-			if ( file_exists( $adapter ) ) {
-				require $adapter;
-			}
 			require dirname( __DIR__ ) . '/wp-audit-reader.php';
 		}
 	);

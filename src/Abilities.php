@@ -1,6 +1,6 @@
 <?php
 /**
- * Registration of audit services as abilities and of the dedicated MCP server.
+ * Registration of audit services as abilities.
  *
  * @package WpAuditReader
  */
@@ -28,7 +28,6 @@ final class Abilities {
 
 	public const NAMESPACE_SLUG = 'wp-audit-reader';
 	public const CATEGORY       = 'wp-audit-reader';
-	public const SERVER_ID      = 'wp-audit-reader';
 	public const REST_NAMESPACE = 'audit-reader';
 	public const REST_ROUTE     = 'mcp';
 
@@ -69,14 +68,11 @@ final class Abilities {
 	}
 
 	/**
-	 * Registers the hooks. Called only when the Abilities API and the MCP Adapter are present.
+	 * Registers the hooks. Called only when the Abilities API is present.
 	 */
 	public static function hooks(): void {
 		add_action( 'wp_abilities_api_categories_init', array( self::class, 'register_category' ) );
 		add_action( 'wp_abilities_api_init', array( self::class, 'register_abilities' ) );
-		add_action( 'mcp_adapter_init', array( self::class, 'register_server' ) );
-		add_filter( 'mcp_adapter_create_default_server', '__return_false' );
-		add_filter( 'rest_request_after_callbacks', array( self::class, 'restore_denial_status' ), 10, 3 );
 	}
 
 	/**
@@ -93,14 +89,15 @@ final class Abilities {
 	}
 
 	/**
-	 * Registers one ability per service.
+	 * Registers one ability per service. They are not offered to other MCP servers on the site; the plugin serves
+	 * them itself, behind its own access guard.
 	 */
 	public static function register_abilities(): void {
 		foreach ( self::services() as $service ) {
 			wp_register_ability(
 				strtolower( self::NAMESPACE_SLUG . '/' . $service->name() ),
 				array(
-					'label'               => ucwords( str_replace( '-', ' ', $service->name() ) ),
+					'label'               => self::label( $service ),
 					'description'         => $service->description(),
 					'category'            => self::CATEGORY,
 					'input_schema'        => $service->input_schema(),
@@ -113,7 +110,7 @@ final class Abilities {
 					},
 					'meta'                => array(
 						'show_in_rest' => false,
-						'mcp'          => array( 'public' => true ),
+						'mcp'          => array( 'public' => false ),
 						'annotations'  => array(
 							'readonly'    => true,
 							'destructive' => false,
@@ -126,66 +123,12 @@ final class Abilities {
 	}
 
 	/**
-	 * Creates the dedicated MCP server with exactly the fixed list of abilities.
+	 * Human readable name of a service.
 	 *
-	 * @param object $adapter The MCP Adapter instance.
+	 * @param Service $service Service.
 	 */
-	public static function register_server( $adapter ): void {
-		if ( ! is_object( $adapter ) || ! method_exists( $adapter, 'create_server' ) ) {
-			return;
-		}
-
-		$adapter->create_server(
-			self::SERVER_ID,
-			self::REST_NAMESPACE,
-			self::REST_ROUTE,
-			'WP Audit Reader',
-			'Read-only audit of this WordPress site.',
-			defined( 'WPAR_VERSION' ) ? WPAR_VERSION : '0',
-			array( '\\WP\\MCP\\Transport\\HttpTransport' ),
-			'\\WP\\MCP\\Infrastructure\\ErrorHandling\\ErrorLogMcpErrorHandler',
-			null,
-			self::ability_names(),
-			array(),
-			array(),
-			array( self::class, 'transport_permission' )
-		);
-	}
-
-	/**
-	 * Transport-level permission: the full access guard, counted and logged once per HTTP request.
-	 *
-	 * @param \WP_REST_Request $request Request.
-	 * @return bool
-	 */
-	public static function transport_permission( \WP_REST_Request $request ): bool {
-		$repeated = AccessGuard::was_checked( $request );
-		$result   = ( new AccessGuard() )->check_request( $request );
-
-		if ( true !== $result && ! $repeated ) {
-			QueryLog::record( 'mcp', 'denied:' . $result->get_error_code(), 0 );
-		}
-
-		return true === $result;
-	}
-
-	/**
-	 * Gives denied MCP requests the real status (401, 403, 429) instead of the adapter's generic refusal.
-	 *
-	 * @param \WP_REST_Response|\WP_HTTP_Response|\WP_Error|mixed $response Response or error so far.
-	 * @param mixed                                               $handler  Route handler.
-	 * @param \WP_REST_Request                                    $request  Request.
-	 * @return mixed
-	 */
-	public static function restore_denial_status( $response, $handler, $request ) {
-		unset( $handler );
-		$error = AccessGuard::last_error();
-
-		if ( null === $error || ! is_wp_error( $response ) || ! $request instanceof \WP_REST_Request || '/' . self::REST_NAMESPACE . '/' . self::REST_ROUTE !== $request->get_route() ) {
-			return $response;
-		}
-
-		return $error;
+	public static function label( Service $service ): string {
+		return ucwords( str_replace( '-', ' ', $service->name() ) );
 	}
 
 	/**

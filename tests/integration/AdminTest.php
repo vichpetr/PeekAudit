@@ -186,4 +186,17 @@ final class AdminTest extends WP_UnitTestCase {
 		$this->assertSame( 'environment', $entries[0]['ability'] );
 		$this->assertSame( 'ok', $entries[0]['result'] );
 	}
+
+	/**
+	 * The plugin's row links to the settings, for administrators only.
+	 */
+	public function test_settings_link_in_the_plugin_list(): void {
+		$this->admin();
+		$links = Admin::action_links( array( 'deactivate' => 'x' ) );
+		$this->assertStringContainsString( 'tools.php?page=wp-audit-reader', $links[0] );
+		$this->assertSame( 'x', $links['deactivate'] );
+
+		wp_set_current_user( 0 );
+		$this->assertSame( array(), Admin::action_links( array() ) );
+	}
 }

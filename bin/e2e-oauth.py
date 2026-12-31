@@ -58,10 +58,9 @@ def expect(condition, message):
     print('ok:', message)
 
 
-def mcp(method, params, token, session=None, rid=1):
+def mcp(method, params, token, rid=1):
     headers = {'Authorization': 'Bearer ' + token}
-    if session:
-        headers['Mcp-Session-Id'] = session
+    if method != 'initialize':
         headers['MCP-Protocol-Version'] = '2025-06-18'
     status, response_headers, body = fetch(MCP, {'jsonrpc': '2.0', 'id': rid, 'method': method, 'params': params}, headers)
     return status, {k.lower(): v for k, v in response_headers.items()}, json.loads(body or b'{}')
@@ -149,11 +148,10 @@ expect(tokens['token_type'] == 'Bearer' and tokens['expires_in'] == 3600, 'a bea
 # 7. The access token opens the MCP endpoint.
 status, headers, body = mcp('initialize', {'protocolVersion': '2025-06-18', 'capabilities': {}, 'clientInfo': {'name': 'e2e', 'version': '1'}}, tokens['access_token'])
 expect(status == 200, 'MCP initialize works with the access token')
-session = headers['mcp-session-id']
-status, _, body = mcp('tools/list', {}, tokens['access_token'], session, 2)
+status, _, body = mcp('tools/list', {}, tokens['access_token'], 2)
 names = {tool['name'] for tool in body['result']['tools']}
 expect('wp-audit-reader-self-check' in names and all(t.get('annotations', {}).get('readOnlyHint') for t in body['result']['tools']), 'the read-only tools are listed')
-status, _, body = mcp('tools/call', {'name': 'wp-audit-reader-self-check', 'arguments': {}}, tokens['access_token'], session, 3)
+status, _, body = mcp('tools/call', {'name': 'wp-audit-reader-self-check', 'arguments': {}}, tokens['access_token'], 3)
 expect(status == 200 and body['result'].get('isError') is not True, 'a tool call succeeds')
 
 # 8. Rotation and reuse detection.

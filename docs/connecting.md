@@ -1,6 +1,6 @@
 # Connecting an MCP client
 
-The plugin serves its own MCP server at `https://<site>/wp-json/audit-reader/mcp` (HTTP transport). It lists exactly these read-only tools:
+The plugin serves its own MCP server at `https://<site>/wp-json/audit-reader/mcp` (Streamable HTTP transport, answers as plain JSON, no sessions). The server is part of the plugin; no other plugin is needed. It lists exactly these read-only tools:
 
 | Tool | Purpose |
 |------|---------|
@@ -17,11 +17,11 @@ The plugin serves its own MCP server at `https://<site>/wp-json/audit-reader/mcp
 | `wp-audit-reader-database` | table sizes, foreign tables, revisions, transients, autoload size (names and sizes only) |
 | `wp-audit-reader-debug-log` | existence, size and last lines of `debug.log`, redacted |
 
-Every tool is annotated read-only and non-destructive. The adapter's default server (`mcp-adapter-default-server`, with its generic discover and execute tools) is switched off by this plugin.
+Every tool is annotated read-only and non-destructive. If the MCP Adapter plugin is installed for another purpose, both work side by side: its servers do not offer these tools, and this plugin does not touch them.
 
 ## Prerequisites
 
-1. WordPress 6.9 or newer with the MCP Adapter plugin active.
+1. WordPress 6.9 or newer.
 2. Access enabled by an administrator (it is off by default).
 3. A user with the `audit_reader` role and an Application Password, see `audit-reader-user.md`.
 
@@ -55,4 +55,5 @@ Tools that report `truncated: true` return a `next_cursor`. Call the same tool a
 
 - Only HTTPS is accepted (HTTP only when `WP_ENVIRONMENT_TYPE` is `local`).
 - Denials keep their status: 401 unauthenticated, 403 refused (disabled, wrong user, cookie session, address), 429 rate limited.
-- The MCP Adapter keeps session records for the connected user; this is the adapter's behaviour, not a feature of this plugin.
+- Protocol revisions 2024-11-05 to 2025-11-25 (with `initialize`) and 2026-07-28 (stateless) are supported. Batches and event streams are not; `GET` and `DELETE` answer 405.
+- A browser page may connect only from the site itself, a loopback address or the hosts allowed for OAuth; any other `Origin` gets 403.

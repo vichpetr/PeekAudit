@@ -80,6 +80,9 @@ jobs:
           password=$(npx --yes @wordpress/env@12.2.0 run cli wp user application-password create audit-agent audit-reader --porcelain | grep -E '^[A-Za-z0-9]{24}$')
           python3 bin/e2e-http.py audit-agent "$password"
           python3 bin/e2e-oauth.py admin password audit-agent
+      - name: The MCP Adapter installed next to the plugin keeps its own server
+        run: |
+          curl -s http://localhost:8888/wp-json/ | jq -e '.routes | has("/audit-reader/mcp") and has("/mcp/mcp-adapter-default-server")'
 
   plugin-check:
     name: WordPress Plugin Check
@@ -122,7 +125,6 @@ jobs:
           {
             "core": null,
             "phpVersion": "8.3",
-            "plugins": ["https://github.com/WordPress/mcp-adapter/releases/latest/download/mcp-adapter.zip"],
             "mappings": {"wp-content/wpar-release": "$PWD/dist"}
           }
           JSON

@@ -92,7 +92,7 @@ jobs:
       - run: composer install --no-interaction --prefer-dist
       - run: composer audit --locked
       - name: MCP Adapter release in use
-        run: echo "Testing against MCP Adapter ${{ needs.versions.outputs.adapter }} (the latest release is installed by .wp-env.json)"
+        run: echo "Installed next to MCP Adapter ${{ needs.versions.outputs.adapter }} (the latest release, from .wp-env.json) to prove that both can be active"
 
   report:
     name: Open issue on failure
