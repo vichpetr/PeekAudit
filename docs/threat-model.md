@@ -31,6 +31,7 @@ PHP running on a compromised site can bypass or lie to this plugin. Results from
 
 - Detection is pattern based; a clever attacker avoids the patterns.
 - The client address is `REMOTE_ADDR`, or the address from `X-Forwarded-For` when the connection comes from a configured trusted proxy. The rate limiter is best effort: counters are not atomic, so concurrent bursts may be undercounted.
+- `core-integrity` does not compare translations in `wp-content/languages/`, because they update on their own; `suspicious-files` still scans them, and leaves out only the long-line pattern for `*.l10n.php` files that hold nothing but literal data.
 - The rate limiter, the request log and, when OAuth is on, the OAuth clients, codes and token hashes are the only things the plugin writes besides its settings (own transients and options, no site data).
 - The OAuth endpoints (registration, token) are reachable without signing in; they are rate limited per address and answer every refusal the same way.
 - WordPress core allows anonymous listing of authors at `/wp/v2/users`; `users-access` reports it.

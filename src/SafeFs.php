@@ -406,10 +406,16 @@ final class SafeFs {
 			return false;
 		}
 
-		$allowed = array( T_OPEN_TAG, T_WHITESPACE, T_COMMENT, T_DOC_COMMENT, T_RETURN, T_ARRAY, T_DOUBLE_ARROW, T_CONSTANT_ENCAPSED_STRING, T_LNUMBER );
+		$allowed = array( T_OPEN_TAG, T_WHITESPACE, T_COMMENT, T_DOC_COMMENT, T_RETURN, T_ARRAY, T_DOUBLE_ARROW, T_CONSTANT_ENCAPSED_STRING, T_LNUMBER, '[', ']', ')', ',', '.', ';' );
+		$before  = null;
 		foreach ( token_get_all( $file['text'] ) as $token ) {
-			if ( is_array( $token ) ? ! in_array( $token[0], $allowed, true ) : ! in_array( $token, array( '[', ']', '(', ')', ',', '.', ';' ), true ) ) {
+			$kind = is_array( $token ) ? $token[0] : $token;
+			// A parenthesis only opens array(): after a string or an array it would be a call.
+			if ( '(' === $kind ? T_ARRAY !== $before : ! in_array( $kind, $allowed, true ) ) {
 				return false;
+			}
+			if ( ! in_array( $kind, array( T_WHITESPACE, T_COMMENT, T_DOC_COMMENT ), true ) ) {
+				$before = $kind;
 			}
 		}
 
