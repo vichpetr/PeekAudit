@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       WP Audit Reader
  * Description:       Read-only MCP audit of a WordPress site. Exposes no write capability.
- * Version:           0.2.0
+ * Version:           0.3.0
  * Requires at least: 6.9
  * Requires PHP:      7.4
  * Author:            Petr Vích
@@ -16,7 +16,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'WPAR_VERSION', '0.2.0' );
+define( 'WPAR_VERSION', '0.3.0' );
 define( 'WPAR_FILE', __FILE__ );
 define( 'WPAR_DIR', __DIR__ );
 
