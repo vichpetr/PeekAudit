@@ -4,7 +4,7 @@ Tags: security, audit, mcp, malware, monitoring
 Requires at least: 6.9
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.3.0
+Stable tag: 0.3.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -83,6 +83,10 @@ Used when a connected client runs the integrity and inventory tools, to get offi
 Optional and off by default. The [WPScan](https://wpscan.com/) API is used to look up known vulnerabilities only after an administrator enters their own WPScan API key. It sends the key and the slugs of installed plugins and themes. [Terms of service](https://wpscan.com/terms), [privacy policy](https://automattic.com/privacy/).
 
 == Changelog ==
+
+= 0.3.1 =
+* Fewer false findings: translation files of WordPress, and `preg_replace` calls that do not use the e modifier.
+* Package for the WordPress.org directory.
 
 = 0.3.0 =
 * Setting for other applications allowed to sign in with OAuth.
