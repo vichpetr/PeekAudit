@@ -15,6 +15,8 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 - Support for the stateless protocol revision 2026-07-28 next to the older ones with `initialize`.
 - **Settings** link in the list of plugins.
 - Requests from a foreign browser origin are refused.
+- The administration page, the OAuth approval page and the messages in Czech, Slovak, German, Polish, Spanish, French, Italian, Brazilian Portuguese and Dutch, by the language of the signed-in user. Results for the agent stay in English.
+- A short description of each tool in the administration instead of the long one meant for the agent.
 
 ## [0.1.0] - 2026-12-31
 

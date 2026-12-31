@@ -1,0 +1,434 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: WP Audit Reader\n"
+"Report-Msgid-Bugs-To: https://github.com/vichpetr/wp-audit-reader/issues\n"
+"Language: nl_NL\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: wp-audit-reader\n"
+
+#. Plugin Name of the plugin
+#: wp-audit-reader.php:3
+msgid "WP Audit Reader"
+msgstr "WP Audit Reader"
+
+#. Description of the plugin
+#: wp-audit-reader.php:4
+msgid "Read-only MCP audit of a WordPress site. Exposes no write capability."
+msgstr "Alleen-lezen MCP-audit van een WordPress-site. Biedt geen enkele schrijfmogelijkheid."
+
+#. Author of the plugin
+#: wp-audit-reader.php:8
+msgid "Petr Vích"
+msgstr "Petr Vích"
+
+#: src/Abilities.php:85
+msgid "Site audit (read-only)"
+msgstr "Site-audit (alleen-lezen)"
+
+#: src/Abilities.php:86
+msgid "Read-only audit of the WordPress installation."
+msgstr "Alleen-lezen audit van de WordPress-installatie."
+
+#: src/Abilities.php:153
+#: src/Mcp/Endpoint.php:199
+msgid "The audit service failed."
+msgstr "De auditservice is mislukt."
+
+#: src/AccessGuard.php:230
+msgid "Audit access is disabled."
+msgstr "Toegang tot de audit is uitgeschakeld."
+
+#: src/AccessGuard.php:234
+msgid "HTTPS is required."
+msgstr "HTTPS is vereist."
+
+#: src/AccessGuard.php:240
+msgid "This address is not allowed."
+msgstr "Dit adres is niet toegestaan."
+
+#: src/AccessGuard.php:244
+#: src/AccessGuard.php:262
+msgid "Too many requests."
+msgstr "Te veel aanvragen."
+
+#: src/AccessGuard.php:250
+msgid "Authentication is required."
+msgstr "Authenticatie is vereist."
+
+#: src/AccessGuard.php:254
+msgid "Only an Application Password or an OAuth access token is accepted."
+msgstr "Alleen een applicatiewachtwoord of een OAuth-toegangstoken wordt geaccepteerd."
+
+#: src/AccessGuard.php:258
+msgid "This user may not read audit data."
+msgstr "Deze gebruiker mag geen auditgegevens lezen."
+
+#: src/Admin.php:77
+#: src/Admin.php:161
+msgid "Settings"
+msgstr "Instellingen"
+
+#: src/Admin.php:87
+#: src/Admin.php:132
+#: src/Role.php:25
+msgid "Audit Reader"
+msgstr "Audit Reader"
+
+#: src/Admin.php:124
+msgid "You do not have permission to view this page."
+msgstr "Je hebt geen toestemming om deze pagina te bekijken."
+
+#: src/Admin.php:135
+msgid "Status"
+msgstr "Status"
+
+#: src/Admin.php:137
+msgid "Access is ON"
+msgstr "Toegang is AAN"
+
+#: src/Admin.php:137
+msgid "Access is OFF"
+msgstr "Toegang is UIT"
+
+#: src/Admin.php:138
+msgid "the audit_reader role is missing or has extra capabilities; deactivate and activate the plugin to reset it."
+msgstr "de rol audit_reader ontbreekt of heeft extra rechten; deactiveer en activeer de plugin om deze te herstellen."
+
+#: src/Admin.php:144
+msgid "Disable access"
+msgstr "Toegang uitschakelen"
+
+#: src/Admin.php:144
+msgid "Enable access"
+msgstr "Toegang inschakelen"
+
+#: src/Admin.php:147
+msgid "Audit Reader users"
+msgstr "Gebruikers met de rol Audit Reader"
+
+#: src/Admin.php:148
+msgid "Create an Application Password (on the user's profile)"
+msgstr "Een applicatiewachtwoord aanmaken (in het profiel van de gebruiker)"
+
+#: src/Admin.php:151
+msgid "What is exposed"
+msgstr "Wat beschikbaar wordt gesteld"
+
+#: src/Admin.php:166
+#: src/OAuth/Consent.php:188
+msgid "Allow access"
+msgstr "Toegang toestaan"
+
+#: src/Admin.php:167
+msgid "Also offer the tools as read-only REST routes (GET /wp-json/audit-reader/v1/&lt;tool&gt;, Application Password only)"
+msgstr "De tools ook aanbieden als alleen-lezen REST-routes (GET /wp-json/audit-reader/v1/&lt;tool&gt;, alleen met een applicatiewachtwoord)"
+
+#: src/Admin.php:168
+msgid "Allow AI connectors to sign in with OAuth (for example ChatGPT)"
+msgstr "AI-connectors laten inloggen met OAuth (bijvoorbeeld ChatGPT)"
+
+#: src/Admin.php:169
+msgid "Show user e-mail addresses in the users audit"
+msgstr "E-mailadressen tonen in de gebruikersaudit"
+
+#: src/Admin.php:171
+msgid "Requests per minute"
+msgstr "Aanvragen per minuut"
+
+#: src/Admin.php:174
+msgid "Trusted proxies (addresses or ranges of reverse proxies whose X-Forwarded-For header may be believed; empty = none)"
+msgstr "Vertrouwde proxy's (adressen of bereiken van reverse proxy's waarvan de X-Forwarded-For-header wordt vertrouwd; leeg = geen)"
+
+#: src/Admin.php:175
+msgid "Allowed IP addresses or ranges (one per line, empty = any)"
+msgstr "Toegestane IP-adressen of bereiken (één per regel, leeg = alle)"
+
+#: src/Admin.php:176
+msgid "Extra suspicious words"
+msgstr "Extra verdachte woorden"
+
+#: src/Admin.php:177
+msgid "Allowed external domains"
+msgstr "Toegestane externe domeinen"
+
+#: src/Admin.php:181
+msgid "Offer updates from GitHub Releases (checked against a signed manifest; never installed automatically)"
+msgstr "Updates van GitHub Releases aanbieden (gecontroleerd met een ondertekend manifest; nooit automatisch geïnstalleerd)"
+
+#: src/Admin.php:184
+msgid "Extra redaction patterns (regular expressions with delimiters)"
+msgstr "Extra patronen om gegevens te verbergen (reguliere expressies met scheidingstekens)"
+
+#: src/Admin.php:193
+msgid "Recent requests"
+msgstr "Recente aanvragen"
+
+#: src/Admin.php:194
+msgid "The last 200 requests of the past 30 days: time, ability, result and duration. No data and no addresses are logged."
+msgstr "De laatste 200 aanvragen van de afgelopen 30 dagen: tijd, tool, resultaat en duur. Gegevens en adressen worden niet vastgelegd."
+
+#: src/Admin.php:196
+msgid "Time (UTC)"
+msgstr "Tijd (UTC)"
+
+#: src/Admin.php:196
+msgid "Ability"
+msgstr "Tool"
+
+#: src/Admin.php:196
+msgid "Result"
+msgstr "Resultaat"
+
+#: src/Admin.php:196
+msgid "ms"
+msgstr "ms"
+
+#: src/Admin.php:219
+msgid "Plugin version, hash of its files and state of the audit role"
+msgstr "Pluginversie, hash van de bestanden en status van de auditrol"
+
+#: src/Admin.php:220
+msgid "WordPress, PHP and server versions and basic security settings"
+msgstr "Versies van WordPress, PHP en de server en basisinstellingen voor beveiliging"
+
+#: src/Admin.php:221
+msgid "Installed plugins and themes, their versions and updates"
+msgstr "Geïnstalleerde plugins en thema's, hun versies en updates"
+
+#: src/Admin.php:222
+msgid "WordPress core files compared with the official checksums"
+msgstr "WordPress-corebestanden vergeleken met de officiële controlesommen"
+
+#: src/Admin.php:223
+msgid "Files of WordPress.org plugins compared with the official checksums"
+msgstr "Bestanden van WordPress.org-plugins vergeleken met de officiële controlesommen"
+
+#: src/Admin.php:224
+msgid "Suspicious files and code patterns; only the path, line and pattern name, never the code"
+msgstr "Verdachte bestanden en codepatronen; alleen het pad, de regel en de naam van het patroon, nooit de code"
+
+#: src/Admin.php:225
+msgid "Hidden links, foreign scripts and spam words in the content"
+msgstr "Verborgen links, externe scripts en spamwoorden in de inhoud"
+
+#: src/Admin.php:226
+msgid "Accounts, roles and Application Passwords (never the passwords themselves)"
+msgstr "Accounts, rollen en applicatiewachtwoorden (nooit de wachtwoorden zelf)"
+
+#: src/Admin.php:227
+msgid "Redacted .htaccess and robots.txt, permissions of wp-config.php, publicly readable files and Site Health results"
+msgstr "Geschoonde .htaccess en robots.txt, rechten van wp-config.php, openbaar leesbare bestanden en resultaten van Sitediagnose"
+
+#: src/Admin.php:228
+msgid "Scheduled tasks"
+msgstr "Geplande taken"
+
+#: src/Admin.php:229
+msgid "Table sizes, revisions and autoloaded options, never their content"
+msgstr "Tabelgroottes, revisies en automatisch geladen opties, nooit de inhoud ervan"
+
+#: src/Admin.php:230
+msgid "Errors from the debug log, with addresses and secrets removed"
+msgstr "Fouten uit het debuglogboek, zonder adressen en geheimen"
+
+#: src/Admin.php:241
+msgid "Settings saved."
+msgstr "Instellingen opgeslagen."
+
+#: src/Admin.php:242
+msgid "Access is on."
+msgstr "Toegang is ingeschakeld."
+
+#: src/Admin.php:243
+msgid "Access is off."
+msgstr "Toegang is uitgeschakeld."
+
+#: src/Admin.php:244
+msgid "The authorization was revoked."
+msgstr "De autorisatie is ingetrokken."
+
+#: src/Admin.php:245
+msgid "All authorizations were revoked."
+msgstr "Alle autorisaties zijn ingetrokken."
+
+#: src/Admin.php:246
+msgid "The discovery document is reachable."
+msgstr "Het discovery-document is bereikbaar."
+
+#: src/Admin.php:247
+msgid "The discovery document is not reachable. AI services fetch it from the root of the site (/.well-known/); check the web server rules and redirects for that path."
+msgstr "Het discovery-document is niet bereikbaar. AI-diensten halen het op uit de hoofdmap van de site (/.well-known/); controleer de regels van de webserver en omleidingen voor dat pad."
+
+#: src/Admin.php:266
+msgid "AI connectors (OAuth)"
+msgstr "AI-connectors (OAuth)"
+
+#: src/Admin.php:267
+msgid "Give this address to the AI service as the server URL. The service registers itself and sends you here to approve it; no password is copied."
+msgstr "Geef dit adres op bij de AI-dienst als server-URL. De dienst registreert zichzelf en stuurt je hierheen om toegang goed te keuren; er wordt geen wachtwoord gekopieerd."
+
+#: src/Admin.php:272
+msgid "Check that the discovery document is reachable"
+msgstr "Controleren of het discovery-document bereikbaar is"
+
+#: src/Admin.php:275
+msgid "Active authorizations"
+msgstr "Actieve autorisaties"
+
+#: src/Admin.php:277
+msgid "Application"
+msgstr "Applicatie"
+
+#: src/Admin.php:277
+msgid "Acts as"
+msgstr "Handelt als"
+
+#: src/Admin.php:277
+msgid "Approved (UTC)"
+msgstr "Goedgekeurd (UTC)"
+
+#: src/Admin.php:280
+msgid "None."
+msgstr "Geen."
+
+#: src/Admin.php:288
+msgid "Unknown application"
+msgstr "Onbekende applicatie"
+
+#: src/Admin.php:296
+msgid "Revoke"
+msgstr "Intrekken"
+
+#: src/Admin.php:307
+msgid "Revoke all"
+msgstr "Alles intrekken"
+
+#: src/Admin.php:337
+msgid "WPScan API key (known vulnerabilities of plugins and themes; only the plugin slug and version are sent to wpscan.com)"
+msgstr "WPScan API-sleutel (bekende kwetsbaarheden van plugins en thema's; alleen de slug en versie worden naar wpscan.com gestuurd)"
+
+#: src/Admin.php:340
+msgid "The key is set by the WPAR_WPSCAN_API_KEY constant in wp-config.php."
+msgstr "De sleutel is ingesteld met de constante WPAR_WPSCAN_API_KEY in wp-config.php."
+
+#: src/Admin.php:342
+msgid "A key is stored; leave empty to keep it"
+msgstr "Er is een sleutel opgeslagen; laat leeg om deze te behouden"
+
+#: src/Admin.php:344
+msgid "Remove the stored key"
+msgstr "De opgeslagen sleutel verwijderen"
+
+#: src/Admin.php:375
+msgid "You do not have permission to do this."
+msgstr "Je hebt geen toestemming om dit te doen."
+
+#: src/OAuth/Consent.php:39
+#: src/OAuth/Consent.php:224
+msgid "Not available."
+msgstr "Niet beschikbaar."
+
+#: src/OAuth/Consent.php:86
+msgid "You may not approve access."
+msgstr "Je mag geen toegang goedkeuren."
+
+#: src/OAuth/Consent.php:90
+msgid "The form has expired. Start the connection again."
+msgstr "Het formulier is verlopen. Start de verbinding opnieuw."
+
+#: src/OAuth/Consent.php:122
+msgid "Choose an account with the audit reader role."
+msgstr "Kies een account met de rol Audit Reader."
+
+#: src/OAuth/Consent.php:153
+msgid "An application"
+msgstr "Een applicatie"
+
+#: src/OAuth/Consent.php:167
+msgid "Allow read-only access to this site?"
+msgstr "Alleen-lezen toegang tot deze site toestaan?"
+
+#. translators: 1: client name, 2: host it returns to.
+#: src/OAuth/Consent.php:170
+#, php-format
+msgid "%1$s (returns to %2$s) asks to read audit data of this site. It will not be able to change anything."
+msgstr "%1$s (keert terug naar %2$s) vraagt om auditgegevens van deze site te lezen. Er kan niets worden gewijzigd."
+
+#: src/OAuth/Consent.php:175
+msgid "The name is chosen by the application and is not verified. Continue only if you started this connection yourself."
+msgstr "De naam is gekozen door de applicatie en is niet geverifieerd. Ga alleen verder als je deze verbinding zelf hebt gestart."
+
+#: src/OAuth/Consent.php:178
+msgid "There is no account with the audit reader role yet. Create one under Users, then start the connection again."
+msgstr "Er is nog geen account met de rol Audit Reader. Maak er een aan onder Gebruikers en start de verbinding daarna opnieuw."
+
+#: src/OAuth/Consent.php:182
+msgid "Act as account"
+msgstr "Account gebruiken"
+
+#: src/OAuth/Consent.php:183
+msgid "Allow"
+msgstr "Toestaan"
+
+#: src/OAuth/Consent.php:184
+msgid "Deny"
+msgstr "Weigeren"
+
+#: src/OAuth/Consent.php:228
+msgid "Only an administrator may approve access."
+msgstr "Alleen een beheerder mag toegang goedkeuren."
+
+#: src/Plugin.php:30
+msgid "WP Audit Reader cannot be activated"
+msgstr "WP Audit Reader kan niet worden geactiveerd"
+
+#. translators: %s: minimum PHP version.
+#: src/Plugin.php:95
+#, php-format
+msgid "WP Audit Reader requires PHP %s or newer."
+msgstr "WP Audit Reader vereist PHP %s of nieuwer."
+
+#. translators: %s: minimum WordPress version.
+#: src/Plugin.php:98
+#, php-format
+msgid "WP Audit Reader requires WordPress %s or newer."
+msgstr "WP Audit Reader vereist WordPress %s of nieuwer."
+
+#: src/Plugin.php:100
+msgid "WP Audit Reader is inactive: the WordPress Abilities API is not available."
+msgstr "WP Audit Reader is niet actief: de WordPress Abilities API is niet beschikbaar."
+
+#: src/RestRoutes.php:62
+msgid "Only GET is allowed."
+msgstr "Alleen GET is toegestaan."
+
+#: src/Role.php:67
+msgid "This account can only be used with an Application Password."
+msgstr "Dit account kan alleen worden gebruikt met een applicatiewachtwoord."
+
+#: src/Role.php:94
+msgid "This account may only use the audit endpoint."
+msgstr "Dit account mag alleen het audit-endpoint gebruiken."
+
+#: src/Role.php:105
+msgid "This account has no access to the administration."
+msgstr "Dit account heeft geen toegang tot het beheer."
+
+#: src/Updater/Module.php:123
+msgid "Updates from GitHub are switched off or cannot be verified on this server."
+msgstr "Updates van GitHub zijn uitgeschakeld of kunnen op deze server niet worden geverifieerd."
+
+#: src/Updater/Module.php:129
+msgid "The release manifest is missing or its signature is not valid. The update was not installed."
+msgstr "Het releasemanifest ontbreekt of de handtekening is niet geldig. De update is niet geïnstalleerd."
+
+#: src/Updater/Module.php:178
+msgid "Release notes on GitHub"
+msgstr "Release-opmerkingen op GitHub"
+
+#: src/Updater/Module.php:228
+msgid "The downloaded package does not match the signed checksum. The update was not installed."
+msgstr "Het gedownloade pakket komt niet overeen met de ondertekende controlesom. De update is niet geïnstalleerd."
