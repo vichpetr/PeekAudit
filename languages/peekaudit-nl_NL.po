@@ -9,22 +9,24 @@ msgstr ""
 "PO-Revision-Date: 2026-12-31T17:10:23+00:00\n"
 "POT-Creation-Date: 2026-12-31T17:10:23+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"Project-Id-Version: WP Audit Reader\n"
-"Report-Msgid-Bugs-To: https://github.com/vichpetr/wp-audit-reader/issues\n"
-"X-Domain: wp-audit-reader\n"
+"Project-Id-Version: PeekAudit\n"
+"Report-Msgid-Bugs-To: https://github.com/vichpetr/peekaudit/issues\n"
+"X-Domain: peekaudit\n"
 
 #. Plugin Name of the plugin
-#: wp-audit-reader.php:3
-msgid "WP Audit Reader"
-msgstr "WP Audit Reader"
+#: peekaudit.php:3
+#: src/Admin.php:87
+#: src/Admin.php:129
+msgid "PeekAudit"
+msgstr "PeekAudit"
 
 #. Description of the plugin
-#: wp-audit-reader.php:4
+#: peekaudit.php:4
 msgid "Read-only MCP audit of a WordPress site. Exposes no write capability."
 msgstr "Alleen-lezen MCP-audit van een WordPress-site. Biedt geen enkele schrijfmogelijkheid."
 
 #. Author of the plugin
-#: wp-audit-reader.php:8
+#: peekaudit.php:8
 msgid "Petr Vích"
 msgstr "Petr Vích"
 
@@ -75,8 +77,6 @@ msgstr "Deze gebruiker mag geen auditgegevens lezen."
 msgid "Settings"
 msgstr "Instellingen"
 
-#: src/Admin.php:87
-#: src/Admin.php:132
 #: src/Role.php:25
 msgid "Audit Reader"
 msgstr "Audit Reader"
@@ -314,22 +314,6 @@ msgstr "Intrekken"
 msgid "Revoke all"
 msgstr "Alles intrekken"
 
-#: src/Admin.php:338
-msgid "WPScan API key (known vulnerabilities of plugins and themes; only the plugin slug and version are sent to wpscan.com)"
-msgstr "WPScan API-sleutel (bekende kwetsbaarheden van plugins en thema's; alleen de slug en versie worden naar wpscan.com gestuurd)"
-
-#: src/Admin.php:341
-msgid "The key is set by the WPAR_WPSCAN_API_KEY constant in wp-config.php."
-msgstr "De sleutel is ingesteld met de constante WPAR_WPSCAN_API_KEY in wp-config.php."
-
-#: src/Admin.php:343
-msgid "A key is stored; leave empty to keep it"
-msgstr "Er is een sleutel opgeslagen; laat leeg om deze te behouden"
-
-#: src/Admin.php:345
-msgid "Remove the stored key"
-msgstr "De opgeslagen sleutel verwijderen"
-
 #: src/Admin.php:376
 msgid "You do not have permission to do this."
 msgstr "Je hebt geen toestemming om dit te doen."
@@ -390,24 +374,24 @@ msgid "Only an administrator may approve access."
 msgstr "Alleen een beheerder mag toegang goedkeuren."
 
 #: src/Plugin.php:30
-msgid "WP Audit Reader cannot be activated"
-msgstr "WP Audit Reader kan niet worden geactiveerd"
+msgid "PeekAudit cannot be activated"
+msgstr "PeekAudit kan niet worden geactiveerd"
 
 #. translators: %s: minimum PHP version.
 #: src/Plugin.php:95
 #, php-format
-msgid "WP Audit Reader requires PHP %s or newer."
-msgstr "WP Audit Reader vereist PHP %s of nieuwer."
+msgid "PeekAudit requires PHP %s or newer."
+msgstr "PeekAudit vereist PHP %s of nieuwer."
 
 #. translators: %s: minimum WordPress version.
 #: src/Plugin.php:98
 #, php-format
-msgid "WP Audit Reader requires WordPress %s or newer."
-msgstr "WP Audit Reader vereist WordPress %s of nieuwer."
+msgid "PeekAudit requires WordPress %s or newer."
+msgstr "PeekAudit vereist WordPress %s of nieuwer."
 
 #: src/Plugin.php:100
-msgid "WP Audit Reader is inactive: the WordPress Abilities API is not available."
-msgstr "WP Audit Reader is niet actief: de WordPress Abilities API is niet beschikbaar."
+msgid "PeekAudit is inactive: the WordPress Abilities API is not available."
+msgstr "PeekAudit is niet actief: de WordPress Abilities API is niet beschikbaar."
 
 #: src/RestRoutes.php:62
 msgid "Only GET is allowed."

@@ -27,7 +27,7 @@ final class Plugin {
 
 		wp_die(
 			esc_html( implode( ' ', array_map( array( self::class, 'message' ), $problems ) ) ),
-			esc_html__( 'WP Audit Reader cannot be activated', 'wp-audit-reader' ),
+			esc_html__( 'PeekAudit cannot be activated', 'peekaudit' ),
 			array( 'back_link' => true )
 		);
 	}
@@ -92,12 +92,12 @@ final class Plugin {
 		switch ( $code ) {
 			case Requirements::PHP_TOO_OLD:
 				/* translators: %s: minimum PHP version. */
-				return sprintf( __( 'WP Audit Reader requires PHP %s or newer.', 'wp-audit-reader' ), Requirements::MIN_PHP );
+				return sprintf( __( 'PeekAudit requires PHP %s or newer.', 'peekaudit' ), Requirements::MIN_PHP );
 			case Requirements::WP_TOO_OLD:
 				/* translators: %s: minimum WordPress version. */
-				return sprintf( __( 'WP Audit Reader requires WordPress %s or newer.', 'wp-audit-reader' ), Requirements::MIN_WP );
+				return sprintf( __( 'PeekAudit requires WordPress %s or newer.', 'peekaudit' ), Requirements::MIN_WP );
 			case Requirements::NO_ABILITIES:
-				return __( 'WP Audit Reader is inactive: the WordPress Abilities API is not available.', 'wp-audit-reader' );
+				return __( 'PeekAudit is inactive: the WordPress Abilities API is not available.', 'peekaudit' );
 			default:
 				return '';
 		}

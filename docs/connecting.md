@@ -4,18 +4,18 @@ The plugin serves its own MCP server at `https://<site>/wp-json/audit-reader/mcp
 
 | Tool | Purpose |
 |------|---------|
-| `wp-audit-reader-self-check` | plugin version, tree hash of its files, role, abilities, settings change (call first; compare `tree_hash` with the release) |
-| `wp-audit-reader-environment` | versions, PHP directives, security constants, pending core updates |
-| `wp-audit-reader-plugins-themes` | inventory of plugins, mu-plugins, drop-ins and themes with WordPress.org status and risk flags (batched) |
-| `wp-audit-reader-core-integrity` | core files against official checksums (batched) |
-| `wp-audit-reader-plugin-integrity` | plugins against WordPress.org checksums, hashes for the rest (batched) |
-| `wp-audit-reader-suspicious-files` | PHP in uploads, double extensions, hidden files, code patterns (batched) |
-| `wp-audit-reader-content-scan` | injected links, embeds and hidden spam in content (batched) |
-| `wp-audit-reader-configuration` | .htaccess and robots.txt (redacted), permissions, exposed leftovers, REST/XML-RPC, Site Health, consent managers |
-| `wp-audit-reader-users-access` | users, roles, last logins, sessions, access risks (no hashes, e-mail only if enabled) |
-| `wp-audit-reader-cron` | WP-Cron events: orphaned hooks, very short intervals, overdue events (no arguments) |
-| `wp-audit-reader-database` | table sizes, foreign tables, revisions, transients, autoload size (names and sizes only) |
-| `wp-audit-reader-debug-log` | existence, size and last lines of `debug.log`, redacted |
+| `peekaudit-self-check` | plugin version, tree hash of its files, role, abilities, settings change (call first; compare `tree_hash` with the release) |
+| `peekaudit-environment` | versions, PHP directives, security constants, pending core updates |
+| `peekaudit-plugins-themes` | inventory of plugins, mu-plugins, drop-ins and themes with WordPress.org status and risk flags (batched) |
+| `peekaudit-core-integrity` | core files against official checksums (batched) |
+| `peekaudit-plugin-integrity` | plugins against WordPress.org checksums, hashes for the rest (batched) |
+| `peekaudit-suspicious-files` | PHP in uploads, double extensions, hidden files, code patterns (batched) |
+| `peekaudit-content-scan` | injected links, embeds and hidden spam in content (batched) |
+| `peekaudit-configuration` | .htaccess and robots.txt (redacted), permissions, exposed leftovers, REST/XML-RPC, Site Health, consent managers |
+| `peekaudit-users-access` | users, roles, last logins, sessions, access risks (no hashes, e-mail only if enabled) |
+| `peekaudit-cron` | WP-Cron events: orphaned hooks, very short intervals, overdue events (no arguments) |
+| `peekaudit-database` | table sizes, foreign tables, revisions, transients, autoload size (names and sizes only) |
+| `peekaudit-debug-log` | existence, size and last lines of `debug.log`, redacted |
 
 Every tool is annotated read-only and non-destructive. If the MCP Adapter plugin is installed for another purpose, both work side by side: its servers do not offer these tools, and this plugin does not touch them.
 
@@ -28,14 +28,14 @@ Every tool is annotated read-only and non-destructive. If the MCP Adapter plugin
 ## Claude Code
 
 ```bash
-claude mcp add --transport http wp-audit-reader https://example.org/wp-json/audit-reader/mcp --header "Authorization: Basic $(printf '%s' 'audit-agent:APPLICATION PASSWORD' | base64)"
+claude mcp add --transport http peekaudit https://example.org/wp-json/audit-reader/mcp --header "Authorization: Basic $(printf '%s' 'audit-agent:APPLICATION PASSWORD' | base64)"
 ```
 
 ## ChatGPT and other connectors that need OAuth
 
 Some AI services (ChatGPT) cannot send a fixed Authorization header and sign in with OAuth instead. This is off by default.
 
-1. In Tools, Audit Reader, tick **Allow AI connectors to sign in with OAuth** and save. Access must be on too.
+1. In Tools, PeekAudit, tick **Allow AI connectors to sign in with OAuth** and save. Access must be on too.
 2. Click **Check that the discovery document is reachable**. AI services fetch `/.well-known/oauth-authorization-server` from the root of the site; a web server rule or redirect for `/.well-known/` can block it. WordPress installed in a subdirectory cannot serve it.
 3. Create a user with the `audit_reader` role (no Application Password is needed for this route).
 4. In the AI service, add a custom connector with the server URL shown on the page (`https://example.org/wp-json/audit-reader/mcp`) and choose OAuth. The service registers itself and opens a WordPress screen; sign in as an administrator, choose the audit reader account and press Allow.

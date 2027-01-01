@@ -280,4 +280,43 @@ final class McpProtocolTest extends TestCase {
 		$this->assertSame( Protocol::UNSUPPORTED_VERSION, $answer['body']['error']['code'] );
 		$this->assertSame( array( '2026-07-28' ), $answer['body']['error']['data']['supported'] );
 	}
+
+	/**
+	 * A client set up before the plugin was renamed calls a tool by its former name.
+	 */
+	public function test_former_tool_name_runs_the_renamed_tool(): void {
+		$calls    = array();
+		$protocol = new Protocol(
+			array(
+				'name'    => 'test',
+				'version' => '1',
+			),
+			'Hint.',
+			array( array( 'name' => 'peekaudit-cron' ) ),
+			static function ( string $name ) use ( &$calls ): array {
+				$calls[] = $name;
+
+				return array( 'content' => array() );
+			}
+		);
+
+		foreach ( array( 'wp-audit-reader-cron', 'wp-audit-reader-write', 'wp-audit-reader-' ) as $name ) {
+			$answers[] = $protocol->handle(
+				(string) json_encode( // phpcs:ignore WordPress.WP.AlternativeFunctions.json_encode_json_encode -- unit tests run without WordPress.
+					array(
+						'jsonrpc' => '2.0',
+						'id'      => 1,
+						'method'  => 'tools/call',
+						'params'  => array( 'name' => $name ),
+					)
+				),
+				array()
+			)['body'];
+		}
+
+		$this->assertSame( array( 'peekaudit-cron' ), $calls );
+		$this->assertArrayHasKey( 'result', $answers[0] );
+		$this->assertSame( Protocol::INVALID_PARAMS, $answers[1]['error']['code'] );
+		$this->assertSame( Protocol::INVALID_PARAMS, $answers[2]['error']['code'] );
+	}
 }

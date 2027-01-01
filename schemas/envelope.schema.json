@@ -1,7 +1,7 @@
 {
 	"$schema": "http://json-schema.org/draft-07/schema#",
-	"$id": "https://github.com/vichpetr/wp-audit-reader/schemas/envelope.schema.json",
-	"title": "WP Audit Reader response envelope",
+	"$id": "https://github.com/vichpetr/peekaudit/schemas/envelope.schema.json",
+	"title": "PeekAudit response envelope",
 	"type": "object",
 	"required": [ "schema_version", "generated_at", "site", "data", "findings", "warnings", "truncated", "next_cursor" ],
 	"additionalProperties": false,

@@ -26,8 +26,8 @@ use WpAuditReader\Services\UsersAccessService;
  */
 final class Abilities {
 
-	public const NAMESPACE_SLUG = 'wp-audit-reader';
-	public const CATEGORY       = 'wp-audit-reader';
+	public const NAMESPACE_SLUG = 'peekaudit';
+	public const CATEGORY       = 'peekaudit';
 	public const REST_NAMESPACE = 'audit-reader';
 	public const REST_ROUTE     = 'mcp';
 
@@ -82,8 +82,8 @@ final class Abilities {
 		wp_register_ability_category(
 			self::CATEGORY,
 			array(
-				'label'       => __( 'Site audit (read-only)', 'wp-audit-reader' ),
-				'description' => __( 'Read-only audit of the WordPress installation.', 'wp-audit-reader' ),
+				'label'       => __( 'Site audit (read-only)', 'peekaudit' ),
+				'description' => __( 'Read-only audit of the WordPress installation.', 'peekaudit' ),
 			)
 		);
 	}
@@ -150,7 +150,7 @@ final class Abilities {
 		} catch ( \Throwable $e ) {
 			QueryLog::record( $service->name(), 'service_failed', (int) round( ( microtime( true ) - $started ) * 1000 ) );
 
-			return new \WP_Error( 'audit_reader_service_failed', __( 'The audit service failed.', 'wp-audit-reader' ), array( 'status' => 500 ) );
+			return new \WP_Error( 'audit_reader_service_failed', __( 'The audit service failed.', 'peekaudit' ), array( 'status' => 500 ) );
 		}
 	}
 }

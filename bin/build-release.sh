@@ -5,9 +5,9 @@
 #   With a version (release): it must equal the plugin header, WPAR_VERSION and a CHANGELOG section.
 #   Without (CI packaging check): the header version is used and the CHANGELOG is not required.
 #
-# Output in dist/: wp-audit-reader-<version>.zip, .zip.sha256, checksums.txt (one "sha256  path" line per file,
+# Output in dist/: peekaudit-<version>.zip, .zip.sha256, checksums.txt (one "sha256  path" line per file,
 # sorted bytewise) and tree-hash.txt (sha256 of checksums.txt, the value self_check reports from the live site).
-# dist/wporg/wp-audit-reader.zip and tree-hash-wporg.txt are the same for the WordPress.org directory.
+# dist/wporg/peekaudit.zip and tree-hash-wporg.txt are the same for the WordPress.org directory.
 set -euo pipefail
 
 cd "$(git rev-parse --show-toplevel)"
@@ -16,8 +16,8 @@ sha256() {
 	if command -v sha256sum >/dev/null 2>&1; then sha256sum "$1" | cut -d' ' -f1; else shasum -a 256 "$1" | cut -d' ' -f1; fi
 }
 
-HEADER_VERSION=$(sed -n 's/^ \* Version: *//p' wp-audit-reader.php | head -1)
-CONST_VERSION=$(sed -n "s/^define( 'WPAR_VERSION', '\(.*\)' );/\1/p" wp-audit-reader.php | head -1)
+HEADER_VERSION=$(sed -n 's/^ \* Version: *//p' peekaudit.php | head -1)
+CONST_VERSION=$(sed -n "s/^define( 'WPAR_VERSION', '\(.*\)' );/\1/p" peekaudit.php | head -1)
 VERSION="${1:-$HEADER_VERSION}"
 
 [ "$HEADER_VERSION" = "$VERSION" ] || { echo "Plugin header version '$HEADER_VERSION' != '$VERSION'" >&2; exit 1; }
@@ -28,7 +28,7 @@ fi
 
 rm -rf dist
 mkdir -p dist/stage
-git archive --format=tar --prefix=wp-audit-reader/ HEAD | tar -x -C dist/stage
+git archive --format=tar --prefix=peekaudit/ HEAD | tar -x -C dist/stage
 
 # The package must hold no development files, repository metadata or secrets.
 FORBIDDEN=$(cd dist/stage && find . \( -name '.git*' -o -name '.env*' -o -name '*.pem' -o -name '*.key' -o -name 'node_modules' -o -name 'vendor' -o -name 'tests' -o -name '.github' -o -name 'composer.*' -o -name 'CLAUDE.md' -o -name 'AGENTS.md' \) -print)
@@ -43,7 +43,7 @@ if grep -rIlE 'BEGIN [A-Z ]*PRIVATE KEY' dist/stage >/dev/null 2>&1; then
 fi
 
 checksums() {
-	(cd dist/stage/wp-audit-reader && find . -type f | LC_ALL=C sort | sed 's|^\./||' | while IFS= read -r file; do
+	(cd dist/stage/peekaudit && find . -type f | LC_ALL=C sort | sed 's|^\./||' | while IFS= read -r file; do
 		printf '%s  %s\n' "$(sha256 "$file")" "$file"
 	done)
 }
@@ -54,16 +54,16 @@ STABLE_TAG=$(sed -n 's/^Stable tag: *//p' readme.txt)
 checksums > dist/checksums.txt
 sha256 dist/checksums.txt > dist/tree-hash.txt
 
-ZIP="wp-audit-reader-$VERSION.zip"
-(cd dist/stage && zip -X -q -r "../$ZIP" wp-audit-reader)
+ZIP="peekaudit-$VERSION.zip"
+(cd dist/stage && zip -X -q -r "../$ZIP" peekaudit)
 printf '%s  %s\n' "$(sha256 "dist/$ZIP")" "$ZIP" > "dist/$ZIP.sha256"
 
 # The WordPress.org package has no updater of its own; the directory forbids one.
-rm -r dist/stage/wp-audit-reader/src/Updater
+rm -r dist/stage/peekaudit/src/Updater
 mkdir dist/wporg
 checksums > dist/wporg/checksums.txt
 sha256 dist/wporg/checksums.txt > dist/tree-hash-wporg.txt
-(cd dist/stage && zip -X -q -r ../wporg/wp-audit-reader.zip wp-audit-reader)
+(cd dist/stage && zip -X -q -r ../wporg/peekaudit.zip peekaudit)
 rm -rf dist/stage
 
 echo "Built dist/$ZIP"

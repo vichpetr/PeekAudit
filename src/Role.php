@@ -22,7 +22,7 @@ final class Role {
 		$role = get_role( self::NAME );
 
 		if ( null === $role ) {
-			add_role( self::NAME, __( 'Audit Reader', 'wp-audit-reader' ), array( self::CAP => true ) );
+			add_role( self::NAME, __( 'Audit Reader', 'peekaudit' ), array( self::CAP => true ) );
 			return;
 		}
 
@@ -64,7 +64,7 @@ final class Role {
 		if ( $user instanceof \WP_User && self::has_role( $user ) ) {
 			return new \WP_Error(
 				'audit_reader_login_forbidden',
-				__( 'This account can only be used with an Application Password.', 'wp-audit-reader' )
+				__( 'This account can only be used with an Application Password.', 'peekaudit' )
 			);
 		}
 
@@ -91,7 +91,7 @@ final class Role {
 			return $result;
 		}
 
-		return new \WP_Error( 'audit_reader_route_forbidden', __( 'This account may only use the audit endpoint.', 'wp-audit-reader' ), array( 'status' => 403 ) );
+		return new \WP_Error( 'audit_reader_route_forbidden', __( 'This account may only use the audit endpoint.', 'peekaudit' ), array( 'status' => 403 ) );
 	}
 
 	/**
@@ -102,7 +102,7 @@ final class Role {
 
 		if ( $user->exists() && self::has_role( $user ) ) {
 			wp_die(
-				esc_html__( 'This account has no access to the administration.', 'wp-audit-reader' ),
+				esc_html__( 'This account has no access to the administration.', 'peekaudit' ),
 				'',
 				array( 'response' => 403 )
 			);

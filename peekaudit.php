@@ -1,14 +1,14 @@
 <?php
 /**
- * Plugin Name:       WP Audit Reader
+ * Plugin Name:       PeekAudit
  * Description:       Read-only MCP audit of a WordPress site. Exposes no write capability.
- * Version:           0.3.1
+ * Version:           0.4.0
  * Requires at least: 6.9
  * Requires PHP:      7.4
  * Author:            Petr Vích
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       wp-audit-reader
+ * Text Domain:       peekaudit
  * Domain Path:       /languages
  *
  * @package WpAuditReader
@@ -16,7 +16,12 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'WPAR_VERSION', '0.3.1' );
+// The same plugin may still be active under its former name, WP Audit Reader.
+if ( defined( 'WPAR_VERSION' ) ) {
+	return;
+}
+
+define( 'WPAR_VERSION', '0.4.0' );
 define( 'WPAR_FILE', __FILE__ );
 define( 'WPAR_DIR', __DIR__ );
 

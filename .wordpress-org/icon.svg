@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="PeekAudit">
+<rect width="256" height="256" fill="#12312b"/>
+<path d="M163 163 L211 211" stroke="#f2efe4" stroke-width="26" stroke-linecap="round"/>
+<circle cx="112" cy="112" r="70" fill="#1d4a40" stroke="#f2efe4" stroke-width="16"/>
+<g stroke-width="14" stroke-linecap="round"><path d="M82 84h60" stroke="#8fc7b1"/><path d="M73 112h46" stroke="#ffb238"/><path d="M82 140h42" stroke="#8fc7b1"/></g>
+<circle cx="145" cy="112" r="8" fill="#ffb238"/>
+</svg>

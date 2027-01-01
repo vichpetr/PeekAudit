@@ -257,7 +257,7 @@ final class InfectedInstallTest extends WP_UnitTestCase {
 		$user_id = self::factory()->user->create( array( 'role' => Role::NAME ) );
 		wp_set_current_user( $user_id );
 		AccessGuard::remember_app_password_user( get_user_by( 'id', $user_id ) );
-		$ability = wp_get_ability( 'wp-audit-reader/suspicious-files' );
+		$ability = wp_get_ability( 'peekaudit/suspicious-files' );
 		$json    = '';
 		$cursor  = null;
 		$calls   = 0;

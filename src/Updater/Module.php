@@ -15,8 +15,8 @@ use WpAuditReader\Settings;
  */
 final class Module {
 
-	private const REPO      = 'vichpetr/wp-audit-reader';
-	private const DOWNLOADS = 'https://github.com/vichpetr/wp-audit-reader/releases/download/';
+	private const REPO      = 'vichpetr/peekaudit';
+	private const DOWNLOADS = 'https://github.com/vichpetr/peekaudit/releases/download/';
 	private const LATEST    = 'wpar_update_latest';
 	private const CACHE_TTL = 12 * HOUR_IN_SECONDS;
 	private const FAIL_TTL  = HOUR_IN_SECONDS;
@@ -66,7 +66,7 @@ final class Module {
 	 * @param string $version Version without a leading v.
 	 */
 	public static function package_url( string $version ): string {
-		return self::asset_url( $version, 'wp-audit-reader-' . $version . '.zip' );
+		return self::asset_url( $version, 'peekaudit-' . $version . '.zip' );
 	}
 
 	/**
@@ -93,7 +93,7 @@ final class Module {
 
 		$response[ $basename ] = (object) array(
 			'id'          => 'github.com/' . self::REPO,
-			'slug'        => 'wp-audit-reader',
+			'slug'        => 'peekaudit',
 			'plugin'      => $basename,
 			'new_version' => $latest,
 			'url'         => 'https://github.com/' . self::REPO,
@@ -113,20 +113,20 @@ final class Module {
 	 * @return mixed A file path or WP_Error for our package, the earlier reply otherwise.
 	 */
 	public static function download( $reply, $package ) {
-		if ( is_wp_error( $reply ) || ! is_string( $package ) || 1 !== preg_match( '#^' . preg_quote( self::DOWNLOADS, '#' ) . 'v(\d+\.\d+\.\d+)/wp-audit-reader-\1\.zip$#', $package, $found ) ) {
+		if ( is_wp_error( $reply ) || ! is_string( $package ) || 1 !== preg_match( '#^' . preg_quote( self::DOWNLOADS, '#' ) . 'v(\d+\.\d+\.\d+)/peekaudit-\1\.zip$#', $package, $found ) ) {
 			return $reply;
 		}
 
 		$version = $found[1];
 
 		if ( ! self::active() ) {
-			return new \WP_Error( 'wpar_update_disabled', __( 'Updates from GitHub are switched off or cannot be verified on this server.', 'wp-audit-reader' ) );
+			return new \WP_Error( 'wpar_update_disabled', __( 'Updates from GitHub are switched off or cannot be verified on this server.', 'peekaudit' ) );
 		}
 
 		$manifest = self::manifest( $version );
 
 		if ( null === $manifest ) {
-			return new \WP_Error( 'wpar_update_manifest', __( 'The release manifest is missing or its signature is not valid. The update was not installed.', 'wp-audit-reader' ) );
+			return new \WP_Error( 'wpar_update_manifest', __( 'The release manifest is missing or its signature is not valid. The update was not installed.', 'peekaudit' ) );
 		}
 
 		// A path supplied by an earlier filter is installed as it is, so it must pass the same check.
@@ -163,19 +163,19 @@ final class Module {
 	 * @return mixed
 	 */
 	public static function information( $result, $action, $args ) {
-		if ( 'plugin-install.php' !== ( $GLOBALS['pagenow'] ?? '' ) || 'plugin_information' !== $action || ! is_object( $args ) || 'wp-audit-reader' !== ( $args->slug ?? null ) || ! self::active() ) {
+		if ( 'plugin-install.php' !== ( $GLOBALS['pagenow'] ?? '' ) || 'plugin_information' !== $action || ! is_object( $args ) || 'peekaudit' !== ( $args->slug ?? null ) || ! self::active() ) {
 			return $result;
 		}
 
 		$releases = 'https://github.com/' . self::REPO . '/releases';
 
 		return (object) array(
-			'name'     => 'WP Audit Reader',
-			'slug'     => 'wp-audit-reader',
+			'name'     => 'PeekAudit',
+			'slug'     => 'peekaudit',
 			'version'  => self::latest_version() ?? WPAR_VERSION,
 			'homepage' => 'https://github.com/' . self::REPO,
 			'sections' => array(
-				'changelog' => '<p><a href="' . esc_url( $releases ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Release notes on GitHub', 'wp-audit-reader' ) . '</a></p>',
+				'changelog' => '<p><a href="' . esc_url( $releases ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Release notes on GitHub', 'peekaudit' ) . '</a></p>',
 			),
 		);
 	}
@@ -225,7 +225,7 @@ final class Module {
 	 * Refusal of a package that differs from the signed manifest.
 	 */
 	private static function checksum_error(): \WP_Error {
-		return new \WP_Error( 'wpar_update_checksum', __( 'The downloaded package does not match the signed checksum. The update was not installed.', 'wp-audit-reader' ) );
+		return new \WP_Error( 'wpar_update_checksum', __( 'The downloaded package does not match the signed checksum. The update was not installed.', 'peekaudit' ) );
 	}
 
 	/**
@@ -278,7 +278,7 @@ final class Module {
 			array(
 				'timeout'             => 5,
 				'redirection'         => 5,
-				'user-agent'          => 'wp-audit-reader',
+				'user-agent'          => 'peekaudit',
 				'limit_response_size' => $max_bytes,
 			)
 		);

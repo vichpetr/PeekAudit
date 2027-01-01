@@ -19,7 +19,7 @@ final class LanguagesTest extends TestCase {
 	 * Every text in the code is in the template.
 	 */
 	public function test_template_holds_every_text_of_the_code(): void {
-		$template = array_keys( self::entries( 'wp-audit-reader.pot' ) );
+		$template = array_keys( self::entries( 'peekaudit.pot' ) );
 		$texts    = self::texts_in_code();
 
 		$this->assertGreaterThan( 80, count( $texts ) );
@@ -51,8 +51,8 @@ final class LanguagesTest extends TestCase {
 	 * @param string $locale Locale.
 	 */
 	public function test_locale_is_complete( string $locale ): void {
-		$template = array_keys( self::entries( 'wp-audit-reader.pot' ) );
-		$entries  = self::entries( "wp-audit-reader-$locale.po" );
+		$template = array_keys( self::entries( 'peekaudit.pot' ) );
+		$entries  = self::entries( "peekaudit-$locale.po" );
 
 		$this->assertSame( $template, array_keys( $entries ) );
 
@@ -61,7 +61,7 @@ final class LanguagesTest extends TestCase {
 			$this->assertSame( self::placeholders( $source ), self::placeholders( $translation ), $source );
 		}
 
-		$compiled = self::compiled( "wp-audit-reader-$locale.mo" );
+		$compiled = self::compiled( "peekaudit-$locale.mo" );
 		unset( $compiled[''] );
 		ksort( $entries );
 		ksort( $compiled );

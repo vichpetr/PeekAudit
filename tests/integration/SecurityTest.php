@@ -149,7 +149,7 @@ final class SecurityTest extends WP_UnitTestCase {
 	public function test_zero_write(): void {
 		$this->sign_in();
 		self::factory()->post->create_many( 3, array( 'post_content' => '<a href="https://casino-x.example.net/">casino</a>' ) );
-		wp_get_ability( 'wp-audit-reader/environment' );
+		wp_get_ability( 'peekaudit/environment' );
 
 		$before = $this->snapshot();
 		$this->run_everything();
@@ -223,7 +223,7 @@ final class SecurityTest extends WP_UnitTestCase {
 		$this->setExpectedIncorrectUsage( 'WP_Ability::execute' );
 		wp_set_current_user( self::factory()->user->create( array( 'role' => Role::NAME ) ) );
 
-		$this->assertWPError( wp_get_ability( 'wp-audit-reader/environment' )->execute( array() ) );
+		$this->assertWPError( wp_get_ability( 'peekaudit/environment' )->execute( array() ) );
 	}
 
 	/**

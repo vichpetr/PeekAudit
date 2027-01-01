@@ -7,6 +7,8 @@
 
 namespace WpAuditReader\Mcp;
 
+use WpAuditReader\Abilities;
+
 /**
  * Answers one HTTP POST of the Streamable HTTP transport with one JSON object. Keeps no session and no state.
  *
@@ -28,6 +30,11 @@ final class Protocol {
 	public const UNSUPPORTED_VERSION = -32022;
 
 	private const META_PREFIX = 'io.modelcontextprotocol/';
+
+	/**
+	 * Tool names from before the plugin was renamed in 0.4.0; clients set up earlier still call them.
+	 */
+	private const FORMER_PREFIX = 'wp-audit-reader-';
 
 	/**
 	 * Name, title and version of the server.
@@ -263,6 +270,10 @@ final class Protocol {
 	private function call( $id, array $params ): array {
 		$name      = $params['name'] ?? null;
 		$arguments = $params['arguments'] ?? array();
+
+		if ( is_string( $name ) && 0 === strpos( $name, self::FORMER_PREFIX ) ) {
+			$name = Abilities::NAMESPACE_SLUG . '-' . substr( $name, strlen( self::FORMER_PREFIX ) );
+		}
 
 		if ( ! is_string( $name ) || ! in_array( $name, array_column( $this->tools, 'name' ), true ) ) {
 			return self::error( $id, self::INVALID_PARAMS, 'Unknown tool.', 200 );

@@ -4,6 +4,18 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 
 ## [Unreleased]
 
+## [0.4.0] - 2027-01-01
+
+### Changed
+- The plugin is now called **PeekAudit** (formerly WP Audit Reader). Its folder is `peekaudit`, its page is Tools, PeekAudit, and the tools are named `peekaudit-*`. The address `/wp-json/audit-reader/mcp`, the `audit_reader` role and the settings stay. Tools called by their former names `wp-audit-reader-*` keep working.
+- WordPress takes it for a new plugin, so 0.3.1 does not update to it. Delete WP Audit Reader first, then install PeekAudit and set it up again: deleting the old plugin also deletes the settings, the OAuth connections and the role.
+
+### Removed
+- The optional lookup of known vulnerabilities through WPScan. The terms of its API forbid caching the data and limit free keys to non-commercial use. In `plugins-themes` the field `vulnerabilities` stays, with the status `not_configured`.
+
+### Added
+- New versions are published in the WordPress.org directory automatically from the release tag.
+
 ## [0.3.1] - 2027-01-01
 
 ### Fixed
