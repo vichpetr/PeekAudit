@@ -2,193 +2,193 @@ msgid ""
 msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Content-Type: text/plain; charset=UTF-8\n"
-"Language: it_IT\n"
+"Language: sk_SK\n"
 "Language-Team: \n"
 "Last-Translator: \n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: 2026-12-31T17:10:23+00:00\n"
 "POT-Creation-Date: 2026-12-31T17:10:23+00:00\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"Project-Id-Version: WP Audit Reader\n"
-"Report-Msgid-Bugs-To: https://github.com/vichpetr/wp-audit-reader/issues\n"
-"X-Domain: wp-audit-reader\n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
+"Project-Id-Version: PeekAudit\n"
+"Report-Msgid-Bugs-To: https://github.com/vichpetr/peekaudit/issues\n"
+"X-Domain: peekaudit\n"
 
 #. Plugin Name of the plugin
-#: wp-audit-reader.php:3
-msgid "WP Audit Reader"
-msgstr "WP Audit Reader"
+#: peekaudit.php:3
+#: src/Admin.php:87
+#: src/Admin.php:129
+msgid "PeekAudit"
+msgstr "PeekAudit"
 
 #. Description of the plugin
-#: wp-audit-reader.php:4
+#: peekaudit.php:4
 msgid "Read-only MCP audit of a WordPress site. Exposes no write capability."
-msgstr "Audit MCP in sola lettura di un sito WordPress. Non offre alcuna possibilità di scrittura."
+msgstr "Audit webu na WordPresse cez MCP, len na čítanie. Neponúka žiadnu možnosť zápisu."
 
 #. Author of the plugin
-#: wp-audit-reader.php:8
+#: peekaudit.php:8
 msgid "Petr Vích"
 msgstr "Petr Vích"
 
 #: src/Abilities.php:85
 msgid "Site audit (read-only)"
-msgstr "Audit del sito (sola lettura)"
+msgstr "Audit webu (len na čítanie)"
 
 #: src/Abilities.php:86
 msgid "Read-only audit of the WordPress installation."
-msgstr "Audit in sola lettura dell'installazione di WordPress."
+msgstr "Audit inštalácie WordPressu, len na čítanie."
 
 #: src/Abilities.php:153
 #: src/Mcp/Endpoint.php:199
 msgid "The audit service failed."
-msgstr "Il servizio di audit non è riuscito."
+msgstr "Auditná služba zlyhala."
 
 #: src/AccessGuard.php:230
 msgid "Audit access is disabled."
-msgstr "L'accesso all'audit è disattivato."
+msgstr "Prístup k auditu je vypnutý."
 
 #: src/AccessGuard.php:234
 msgid "HTTPS is required."
-msgstr "È richiesto HTTPS."
+msgstr "Vyžaduje sa HTTPS."
 
 #: src/AccessGuard.php:240
 msgid "This address is not allowed."
-msgstr "Questo indirizzo non è consentito."
+msgstr "Táto adresa nemá povolený prístup."
 
 #: src/AccessGuard.php:244
 #: src/AccessGuard.php:262
 msgid "Too many requests."
-msgstr "Troppe richieste."
+msgstr "Príliš veľa požiadaviek."
 
 #: src/AccessGuard.php:250
 msgid "Authentication is required."
-msgstr "È richiesta l'autenticazione."
+msgstr "Vyžaduje sa prihlásenie."
 
 #: src/AccessGuard.php:254
 msgid "Only an Application Password or an OAuth access token is accepted."
-msgstr "È accettata solo una password per le applicazioni o un token di accesso OAuth."
+msgstr "Prijíma sa len heslo aplikácie alebo prístupový token OAuth."
 
 #: src/AccessGuard.php:258
 msgid "This user may not read audit data."
-msgstr "Questo utente non può leggere i dati dell'audit."
+msgstr "Tento používateľ nesmie čítať údaje auditu."
 
 #: src/Admin.php:77
 #: src/Admin.php:161
 msgid "Settings"
-msgstr "Impostazioni"
+msgstr "Nastavenia"
 
-#: src/Admin.php:87
-#: src/Admin.php:132
 #: src/Role.php:25
 msgid "Audit Reader"
 msgstr "Audit Reader"
 
 #: src/Admin.php:124
 msgid "You do not have permission to view this page."
-msgstr "Non hai i permessi per visualizzare questa pagina."
+msgstr "Nemáte oprávnenie zobraziť túto stránku."
 
 #: src/Admin.php:135
 msgid "Status"
-msgstr "Stato"
+msgstr "Stav"
 
 #: src/Admin.php:137
 msgid "Access is ON"
-msgstr "L'accesso è ATTIVO"
+msgstr "Prístup je ZAPNUTÝ"
 
 #: src/Admin.php:137
 msgid "Access is OFF"
-msgstr "L'accesso è DISATTIVATO"
+msgstr "Prístup je VYPNUTÝ"
 
 #: src/Admin.php:138
 msgid "the audit_reader role is missing or has extra capabilities; deactivate and activate the plugin to reset it."
-msgstr "il ruolo audit_reader manca o ha permessi aggiuntivi; disattiva e riattiva il plugin per ripristinarlo."
+msgstr "rola audit_reader chýba alebo má oprávnenia navyše; deaktivujte a znova aktivujte plugin, tým sa obnoví."
 
 #: src/Admin.php:144
 msgid "Disable access"
-msgstr "Disattiva l'accesso"
+msgstr "Vypnúť prístup"
 
 #: src/Admin.php:144
 msgid "Enable access"
-msgstr "Attiva l'accesso"
+msgstr "Zapnúť prístup"
 
 #: src/Admin.php:147
 msgid "Audit Reader users"
-msgstr "Utenti con il ruolo Audit Reader"
+msgstr "Používatelia s rolou Audit Reader"
 
 #: src/Admin.php:148
 msgid "Create an Application Password (on the user's profile)"
-msgstr "Crea una password per le applicazioni (nel profilo dell'utente)"
+msgstr "Vytvoriť heslo aplikácie (v profile používateľa)"
 
 #: src/Admin.php:151
 msgid "What is exposed"
-msgstr "Che cosa viene esposto"
+msgstr "Čo je sprístupnené"
 
 #: src/Admin.php:166
 #: src/OAuth/Consent.php:188
 msgid "Allow access"
-msgstr "Consenti l'accesso"
+msgstr "Povoliť prístup"
 
 #: src/Admin.php:167
 msgid "Also offer the tools as read-only REST routes (GET /wp-json/audit-reader/v1/&lt;tool&gt;, Application Password only)"
-msgstr "Offri gli strumenti anche come route REST in sola lettura (GET /wp-json/audit-reader/v1/&lt;tool&gt;, solo con password per le applicazioni)"
+msgstr "Ponúkať nástroje aj ako adresy REST len na čítanie (GET /wp-json/audit-reader/v1/&lt;tool&gt;, iba s heslom aplikácie)"
 
 #: src/Admin.php:168
 msgid "Allow AI connectors to sign in with OAuth (for example ChatGPT)"
-msgstr "Consenti ai connettori IA di accedere con OAuth (ad esempio ChatGPT)"
+msgstr "Povoliť konektorom AI prihlásenie cez OAuth (napríklad ChatGPT)"
 
 #: src/Admin.php:169
 msgid "Other applications allowed to sign in with OAuth (host names, one per line, for example hub.example.org; the known AI services are always allowed)"
-msgstr "Altre applicazioni autorizzate ad accedere con OAuth (nomi host, uno per riga, ad esempio hub.example.org; i servizi IA noti sono sempre consentiti)"
+msgstr "Ďalšie aplikácie, ktoré sa smú prihlásiť cez OAuth (názvy hostov, na každom riadku jeden, napríklad hub.example.org; známe služby AI sú povolené vždy)"
 
 #: src/Admin.php:170
 msgid "Show user e-mail addresses in the users audit"
-msgstr "Mostra gli indirizzi email nell'audit degli utenti"
+msgstr "Zobrazovať v audite používateľov ich e-mailové adresy"
 
 #: src/Admin.php:172
 msgid "Requests per minute"
-msgstr "Richieste al minuto"
+msgstr "Počet požiadaviek za minútu"
 
 #: src/Admin.php:175
 msgid "Trusted proxies (addresses or ranges of reverse proxies whose X-Forwarded-For header may be believed; empty = none)"
-msgstr "Proxy attendibili (indirizzi o intervalli di reverse proxy il cui header X-Forwarded-For è considerato affidabile; vuoto = nessuno)"
+msgstr "Dôveryhodné proxy (adresy alebo rozsahy reverzných proxy, ktorých hlavičke X-Forwarded-For možno veriť; prázdne = žiadne)"
 
 #: src/Admin.php:176
 msgid "Allowed IP addresses or ranges (one per line, empty = any)"
-msgstr "Indirizzi IP o intervalli consentiti (uno per riga, vuoto = qualsiasi)"
+msgstr "Povolené IP adresy alebo rozsahy (na každom riadku jedna, prázdne = ľubovoľné)"
 
 #: src/Admin.php:177
 msgid "Extra suspicious words"
-msgstr "Altre parole sospette"
+msgstr "Ďalšie podozrivé slová"
 
 #: src/Admin.php:178
 msgid "Allowed external domains"
-msgstr "Domini esterni consentiti"
+msgstr "Povolené cudzie domény"
 
 #: src/Admin.php:182
 msgid "Offer updates from GitHub Releases (checked against a signed manifest; never installed automatically)"
-msgstr "Offri aggiornamenti da GitHub Releases (verificati con un manifesto firmato; mai installati automaticamente)"
+msgstr "Ponúkať aktualizácie z GitHub Releases (overujú sa voči podpísanému manifestu, nikdy sa neinštalujú samy)"
 
 #: src/Admin.php:185
 msgid "Extra redaction patterns (regular expressions with delimiters)"
-msgstr "Altri modelli di oscuramento (espressioni regolari con delimitatori)"
+msgstr "Ďalšie vzory na skrývanie údajov (regulárne výrazy vrátane oddeľovačov)"
 
 #: src/Admin.php:194
 msgid "Recent requests"
-msgstr "Richieste recenti"
+msgstr "Posledné požiadavky"
 
 #: src/Admin.php:195
 msgid "The last 200 requests of the past 30 days: time, ability, result and duration. No data and no addresses are logged."
-msgstr "Le ultime 200 richieste degli ultimi 30 giorni: ora, strumento, risultato e durata. Non vengono registrati dati né indirizzi."
+msgstr "Posledných 200 požiadaviek za uplynulých 30 dní: čas, nástroj, výsledok a trvanie. Údaje ani adresy sa nezaznamenávajú."
 
 #: src/Admin.php:197
 msgid "Time (UTC)"
-msgstr "Ora (UTC)"
+msgstr "Čas (UTC)"
 
 #: src/Admin.php:197
 msgid "Ability"
-msgstr "Strumento"
+msgstr "Nástroj"
 
 #: src/Admin.php:197
 msgid "Result"
-msgstr "Risultato"
+msgstr "Výsledok"
 
 #: src/Admin.php:197
 msgid "ms"
@@ -196,247 +196,231 @@ msgstr "ms"
 
 #: src/Admin.php:220
 msgid "Plugin version, hash of its files and state of the audit role"
-msgstr "Versione del plugin, hash dei suoi file e stato del ruolo di audit"
+msgstr "Verzia pluginu, odtlačok jeho súborov a stav roly na audit"
 
 #: src/Admin.php:221
 msgid "WordPress, PHP and server versions and basic security settings"
-msgstr "Versioni di WordPress, PHP e del server e impostazioni di sicurezza di base"
+msgstr "Verzie WordPressu, PHP a servera a základné nastavenia zabezpečenia"
 
 #: src/Admin.php:222
 msgid "Installed plugins and themes, their versions and updates"
-msgstr "Plugin e temi installati, le loro versioni e gli aggiornamenti"
+msgstr "Nainštalované pluginy a témy, ich verzie a aktualizácie"
 
 #: src/Admin.php:223
 msgid "WordPress core files compared with the official checksums"
-msgstr "File del core di WordPress confrontati con i checksum ufficiali"
+msgstr "Porovnanie súborov jadra WordPressu s oficiálnymi kontrolnými súčtami"
 
 #: src/Admin.php:224
 msgid "Files of WordPress.org plugins compared with the official checksums"
-msgstr "File dei plugin di WordPress.org confrontati con i checksum ufficiali"
+msgstr "Porovnanie súborov pluginov z WordPress.org s oficiálnymi kontrolnými súčtami"
 
 #: src/Admin.php:225
 msgid "Suspicious files and code patterns; only the path, line and pattern name, never the code"
-msgstr "File e modelli di codice sospetti; solo percorso, riga e nome del modello, mai il codice"
+msgstr "Podozrivé súbory a vzory v kóde; vracia len cestu, riadok a názov vzoru, nikdy kód"
 
 #: src/Admin.php:226
 msgid "Hidden links, foreign scripts and spam words in the content"
-msgstr "Link nascosti, script estranei e parole di spam nei contenuti"
+msgstr "Skryté odkazy, cudzie skripty a spamové slová v obsahu"
 
 #: src/Admin.php:227
 msgid "Accounts, roles and Application Passwords (never the passwords themselves)"
-msgstr "Account, ruoli e password per le applicazioni (mai le password stesse)"
+msgstr "Účty, roly a heslá aplikácií (nikdy samotné heslá)"
 
 #: src/Admin.php:228
 msgid "Redacted .htaccess and robots.txt, permissions of wp-config.php, publicly readable files and Site Health results"
-msgstr ".htaccess e robots.txt oscurati, permessi di wp-config.php, file leggibili pubblicamente e risultati di Salute del sito"
+msgstr "Súbory .htaccess a robots.txt so skrytými citlivými údajmi, práva súboru wp-config.php, verejne čitateľné súbory a výsledky Stavu webu"
 
 #: src/Admin.php:229
 msgid "Scheduled tasks"
-msgstr "Attività pianificate"
+msgstr "Naplánované úlohy"
 
 #: src/Admin.php:230
 msgid "Table sizes, revisions and autoloaded options, never their content"
-msgstr "Dimensioni delle tabelle, revisioni e opzioni caricate automaticamente, mai il loro contenuto"
+msgstr "Veľkosti tabuliek, revízie a automaticky načítavané nastavenia, nikdy ich obsah"
 
 #: src/Admin.php:231
 msgid "Errors from the debug log, with addresses and secrets removed"
-msgstr "Errori dal log di debug, senza indirizzi né segreti"
+msgstr "Chyby z ladiaceho logu bez adries a citlivých údajov"
 
 #: src/Admin.php:242
 msgid "Settings saved."
-msgstr "Impostazioni salvate."
+msgstr "Nastavenia boli uložené."
 
 #: src/Admin.php:243
 msgid "Access is on."
-msgstr "L'accesso è attivo."
+msgstr "Prístup je zapnutý."
 
 #: src/Admin.php:244
 msgid "Access is off."
-msgstr "L'accesso è disattivato."
+msgstr "Prístup je vypnutý."
 
 #: src/Admin.php:245
 msgid "The authorization was revoked."
-msgstr "L'autorizzazione è stata revocata."
+msgstr "Oprávnenie bolo zrušené."
 
 #: src/Admin.php:246
 msgid "All authorizations were revoked."
-msgstr "Tutte le autorizzazioni sono state revocate."
+msgstr "Všetky oprávnenia boli zrušené."
 
 #: src/Admin.php:247
 msgid "The discovery document is reachable."
-msgstr "Il documento di discovery è raggiungibile."
+msgstr "Dokument discovery je dostupný."
 
 #: src/Admin.php:248
 msgid "The discovery document is not reachable. AI services fetch it from the root of the site (/.well-known/); check the web server rules and redirects for that path."
-msgstr "Il documento di discovery non è raggiungibile. I servizi IA lo leggono dalla radice del sito (/.well-known/); controlla le regole del server web e i reindirizzamenti per quel percorso."
+msgstr "Dokument discovery nie je dostupný. Služby AI ho načítavajú z koreňa webu (/.well-known/); skontrolujte pre túto cestu pravidlá webového servera a presmerovania."
 
 #: src/Admin.php:267
 msgid "AI connectors (OAuth)"
-msgstr "Connettori IA (OAuth)"
+msgstr "Konektory AI (OAuth)"
 
 #: src/Admin.php:268
 msgid "Give this address to the AI service as the server URL. The service registers itself and sends you here to approve it; no password is copied."
-msgstr "Indica questo indirizzo al servizio IA come URL del server. Il servizio si registra da solo e ti rimanda qui per l'approvazione; nessuna password viene copiata."
+msgstr "Túto adresu zadajte v službe AI ako URL servera. Služba sa sama zaregistruje a pošle vás sem prístup schváliť; žiadne heslo sa nekopíruje."
 
 #: src/Admin.php:273
 msgid "Check that the discovery document is reachable"
-msgstr "Verifica che il documento di discovery sia raggiungibile"
+msgstr "Overiť dostupnosť dokumentu discovery"
 
 #: src/Admin.php:276
 msgid "Active authorizations"
-msgstr "Autorizzazioni attive"
+msgstr "Aktívne oprávnenia"
 
 #: src/Admin.php:278
 msgid "Application"
-msgstr "Applicazione"
+msgstr "Aplikácia"
 
 #: src/Admin.php:278
 msgid "Acts as"
-msgstr "Agisce come"
+msgstr "Vystupuje ako"
 
 #: src/Admin.php:278
 msgid "Approved (UTC)"
-msgstr "Approvata (UTC)"
+msgstr "Schválené (UTC)"
 
 #: src/Admin.php:281
 msgid "None."
-msgstr "Nessuna."
+msgstr "Žiadne."
 
 #: src/Admin.php:289
 msgid "Unknown application"
-msgstr "Applicazione sconosciuta"
+msgstr "Neznáma aplikácia"
 
 #: src/Admin.php:297
 msgid "Revoke"
-msgstr "Revoca"
+msgstr "Zrušiť"
 
 #: src/Admin.php:308
 msgid "Revoke all"
-msgstr "Revoca tutte"
-
-#: src/Admin.php:338
-msgid "WPScan API key (known vulnerabilities of plugins and themes; only the plugin slug and version are sent to wpscan.com)"
-msgstr "Chiave API di WPScan (vulnerabilità note di plugin e temi; a wpscan.com vengono inviati solo lo slug e la versione)"
-
-#: src/Admin.php:341
-msgid "The key is set by the WPAR_WPSCAN_API_KEY constant in wp-config.php."
-msgstr "La chiave è impostata dalla costante WPAR_WPSCAN_API_KEY in wp-config.php."
-
-#: src/Admin.php:343
-msgid "A key is stored; leave empty to keep it"
-msgstr "Una chiave è salvata; lascia vuoto per mantenerla"
-
-#: src/Admin.php:345
-msgid "Remove the stored key"
-msgstr "Rimuovi la chiave salvata"
+msgstr "Zrušiť všetky"
 
 #: src/Admin.php:376
 msgid "You do not have permission to do this."
-msgstr "Non hai i permessi per eseguire questa azione."
+msgstr "Na túto akciu nemáte oprávnenie."
 
 #: src/OAuth/Consent.php:39
 #: src/OAuth/Consent.php:224
 msgid "Not available."
-msgstr "Non disponibile."
+msgstr "Nie je k dispozícii."
 
 #: src/OAuth/Consent.php:86
 msgid "You may not approve access."
-msgstr "Non puoi approvare l'accesso."
+msgstr "Nemôžete schváliť prístup."
 
 #: src/OAuth/Consent.php:90
 msgid "The form has expired. Start the connection again."
-msgstr "Il modulo è scaduto. Avvia di nuovo la connessione."
+msgstr "Platnosť formulára vypršala. Začnite s pripojením znova."
 
 #: src/OAuth/Consent.php:122
 msgid "Choose an account with the audit reader role."
-msgstr "Scegli un account con il ruolo Audit Reader."
+msgstr "Vyberte účet s rolou Audit Reader."
 
 #: src/OAuth/Consent.php:153
 msgid "An application"
-msgstr "Un'applicazione"
+msgstr "Aplikácia"
 
 #: src/OAuth/Consent.php:167
 msgid "Allow read-only access to this site?"
-msgstr "Consentire l'accesso in sola lettura a questo sito?"
+msgstr "Povoliť prístup k tomuto webu len na čítanie?"
 
 #. translators: 1: client name, 2: host it returns to.
 #: src/OAuth/Consent.php:170
 #, php-format
 msgid "%1$s (returns to %2$s) asks to read audit data of this site. It will not be able to change anything."
-msgstr "%1$s (ritorna a %2$s) chiede di leggere i dati di audit di questo sito. Non potrà modificare nulla."
+msgstr "%1$s (vracia sa na %2$s) žiada o čítanie údajov auditu tohto webu. Nebude môcť nič zmeniť."
 
 #: src/OAuth/Consent.php:175
 msgid "The name is chosen by the application and is not verified. Continue only if you started this connection yourself."
-msgstr "Il nome è scelto dall'applicazione e non è verificato. Continua solo se hai avviato tu questa connessione."
+msgstr "Názov si volí sama aplikácia a nie je overený. Pokračujte, len ak ste toto pripojenie začali vy."
 
 #: src/OAuth/Consent.php:178
 msgid "There is no account with the audit reader role yet. Create one under Users, then start the connection again."
-msgstr "Non esiste ancora un account con il ruolo Audit Reader. Creane uno in Utenti, poi avvia di nuovo la connessione."
+msgstr "Zatiaľ neexistuje žiadny účet s rolou Audit Reader. Vytvorte ho v sekcii Používatelia a začnite s pripojením znova."
 
 #: src/OAuth/Consent.php:182
 msgid "Act as account"
-msgstr "Usa l'account"
+msgstr "Použiť účet"
 
 #: src/OAuth/Consent.php:183
 msgid "Allow"
-msgstr "Consenti"
+msgstr "Povoliť"
 
 #: src/OAuth/Consent.php:184
 msgid "Deny"
-msgstr "Nega"
+msgstr "Zamietnuť"
 
 #: src/OAuth/Consent.php:228
 msgid "Only an administrator may approve access."
-msgstr "Solo un amministratore può approvare l'accesso."
+msgstr "Prístup môže schváliť len administrátor."
 
 #: src/Plugin.php:30
-msgid "WP Audit Reader cannot be activated"
-msgstr "WP Audit Reader non può essere attivato"
+msgid "PeekAudit cannot be activated"
+msgstr "PeekAudit sa nedá aktivovať"
 
 #. translators: %s: minimum PHP version.
 #: src/Plugin.php:95
 #, php-format
-msgid "WP Audit Reader requires PHP %s or newer."
-msgstr "WP Audit Reader richiede PHP %s o versioni successive."
+msgid "PeekAudit requires PHP %s or newer."
+msgstr "PeekAudit vyžaduje PHP %s alebo novšie."
 
 #. translators: %s: minimum WordPress version.
 #: src/Plugin.php:98
 #, php-format
-msgid "WP Audit Reader requires WordPress %s or newer."
-msgstr "WP Audit Reader richiede WordPress %s o versioni successive."
+msgid "PeekAudit requires WordPress %s or newer."
+msgstr "PeekAudit vyžaduje WordPress %s alebo novší."
 
 #: src/Plugin.php:100
-msgid "WP Audit Reader is inactive: the WordPress Abilities API is not available."
-msgstr "WP Audit Reader non è attivo: l'API Abilities di WordPress non è disponibile."
+msgid "PeekAudit is inactive: the WordPress Abilities API is not available."
+msgstr "PeekAudit je neaktívny: WordPress Abilities API nie je dostupné."
 
 #: src/RestRoutes.php:62
 msgid "Only GET is allowed."
-msgstr "È consentito solo GET."
+msgstr "Povolená je len metóda GET."
 
 #: src/Role.php:67
 msgid "This account can only be used with an Application Password."
-msgstr "Questo account può essere usato solo con una password per le applicazioni."
+msgstr "Tento účet možno používať len s heslom aplikácie."
 
 #: src/Role.php:94
 msgid "This account may only use the audit endpoint."
-msgstr "Questo account può usare solo l'endpoint di audit."
+msgstr "Tento účet smie používať len adresu na audit."
 
 #: src/Role.php:105
 msgid "This account has no access to the administration."
-msgstr "Questo account non ha accesso alla bacheca."
+msgstr "Tento účet nemá prístup do administrácie."
 
 #: src/Updater/Module.php:123
 msgid "Updates from GitHub are switched off or cannot be verified on this server."
-msgstr "Gli aggiornamenti da GitHub sono disattivati o non possono essere verificati su questo server."
+msgstr "Aktualizácie z GitHubu sú vypnuté alebo ich na tomto serveri nemožno overiť."
 
 #: src/Updater/Module.php:129
 msgid "The release manifest is missing or its signature is not valid. The update was not installed."
-msgstr "Il manifesto della versione manca o la sua firma non è valida. L'aggiornamento non è stato installato."
+msgstr "Manifest vydania chýba alebo jeho podpis nie je platný. Aktualizácia nebola nainštalovaná."
 
 #: src/Updater/Module.php:178
 msgid "Release notes on GitHub"
-msgstr "Note di rilascio su GitHub"
+msgstr "Poznámky k vydaniu na GitHube"
 
 #: src/Updater/Module.php:228
 msgid "The downloaded package does not match the signed checksum. The update was not installed."
-msgstr "Il pacchetto scaricato non corrisponde al checksum firmato. L'aggiornamento non è stato installato."
+msgstr "Stiahnutý balíček nezodpovedá podpísanému kontrolnému súčtu. Aktualizácia nebola nainštalovaná."

@@ -1,4 +1,4 @@
-title = "WP Audit Reader"
+title = "PeekAudit"
 
 [extend]
 useDefault = true

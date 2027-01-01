@@ -82,7 +82,7 @@ jobs:
           python3 bin/e2e-oauth.py admin password audit-agent
       - name: WordPress loads the shipped translations
         run: |
-          npx --yes @wordpress/env@12.2.0 run cli wp eval 'unload_textdomain( "wp-audit-reader", true ); add_filter( "determine_locale", function () { return "cs_CZ"; } ); echo __( "Settings saved.", "wp-audit-reader" );' | tee /tmp/translated.txt
+          npx --yes @wordpress/env@12.2.0 run cli wp eval 'unload_textdomain( "peekaudit", true ); add_filter( "determine_locale", function () { return "cs_CZ"; } ); echo __( "Settings saved.", "peekaudit" );' | tee /tmp/translated.txt
           grep -q 'Nastavení bylo uloženo.' /tmp/translated.txt
       - name: The MCP Adapter installed next to the plugin keeps its own server
         run: |
@@ -97,10 +97,10 @@ jobs:
         run: |
           bin/build-release.sh
           mkdir build
-          unzip -q dist/wporg/wp-audit-reader.zip -d build
+          unzip -q dist/wporg/peekaudit.zip -d build
       - uses: WordPress/plugin-check-action@10857da14b6c2246d15402b3e69f777edcf8c12e # v1.1.9
         with:
-          build-dir: build/wp-audit-reader
+          build-dir: build/peekaudit
           wp-version: latest
           # The workflow token is read-only, so the action cannot comment on the pull request.
           repo-token: ''
@@ -115,10 +115,10 @@ jobs:
       - run: bin/build-release.sh
       - name: Package holds exactly the runtime files
         run: |
-          unzip -l dist/wp-audit-reader-*.zip | tee /tmp/listing.txt
-          grep -q 'wp-audit-reader/wp-audit-reader.php' /tmp/listing.txt
-          grep -q 'wp-audit-reader/schemas/envelope.schema.json' /tmp/listing.txt
-          grep -q 'wp-audit-reader/data/suspicious-patterns.json' /tmp/listing.txt
+          unzip -l dist/peekaudit-*.zip | tee /tmp/listing.txt
+          grep -q 'peekaudit/peekaudit.php' /tmp/listing.txt
+          grep -q 'peekaudit/schemas/envelope.schema.json' /tmp/listing.txt
+          grep -q 'peekaudit/data/suspicious-patterns.json' /tmp/listing.txt
           ! grep -qE 'tests/|vendor/|\.github|composer\.|AGENTS\.md|CLAUDE\.md' /tmp/listing.txt
       - name: Install the ZIP on a clean WordPress and call every tool
         run: |
@@ -135,14 +135,14 @@ jobs:
           cd "$site"
           wpenv() { npx --yes @wordpress/env@12.2.0 "$@"; }
           wpenv start
-          wpenv run cli bash -c 'wp plugin install wp-content/wpar-release/wp-audit-reader-*.zip --activate'
+          wpenv run cli bash -c 'wp plugin install wp-content/wpar-release/peekaudit-*.zip --activate'
           wpenv run cli wp plugin list
           wpenv run cli wp option update wpar_settings '{"enabled":true,"rate_limit":600}' --format=json
           wpenv run cli wp user create audit-agent audit-agent@example.invalid --role=audit_reader --user_pass="$(openssl rand -base64 24)" --porcelain
           password=$(wpenv run cli wp user application-password create audit-agent audit-reader --porcelain | grep -E '^[A-Za-z0-9]{24}$')
           python3 "$e2e" audit-agent "$password" http://localhost:8888 "$tree_hash"
-          wpenv run cli wp plugin deactivate wp-audit-reader
-          wpenv run cli wp plugin uninstall wp-audit-reader
+          wpenv run cli wp plugin deactivate peekaudit
+          wpenv run cli wp plugin uninstall peekaudit
 
   composer-audit:
     name: Composer audit

@@ -16,18 +16,18 @@ import urllib.error
 import urllib.request
 
 EXPECTED = {
-    'wp-audit-reader-self-check',
-    'wp-audit-reader-environment',
-    'wp-audit-reader-plugins-themes',
-    'wp-audit-reader-core-integrity',
-    'wp-audit-reader-plugin-integrity',
-    'wp-audit-reader-suspicious-files',
-    'wp-audit-reader-content-scan',
-    'wp-audit-reader-users-access',
-    'wp-audit-reader-configuration',
-    'wp-audit-reader-cron',
-    'wp-audit-reader-database',
-    'wp-audit-reader-debug-log',
+    'peekaudit-self-check',
+    'peekaudit-environment',
+    'peekaudit-plugins-themes',
+    'peekaudit-core-integrity',
+    'peekaudit-plugin-integrity',
+    'peekaudit-suspicious-files',
+    'peekaudit-content-scan',
+    'peekaudit-users-access',
+    'peekaudit-configuration',
+    'peekaudit-cron',
+    'peekaudit-database',
+    'peekaudit-debug-log',
 }
 BATCHED = ('core-integrity', 'suspicious-files', 'content-scan', 'users-access')
 
@@ -68,7 +68,7 @@ for tool in tools:
 counts = {'info': 0, 'warn': 0, 'critical': 0}
 critical = []
 for index, name in enumerate(sorted(names)):
-    short = name.replace('wp-audit-reader-', '')
+    short = name.replace('peekaudit-', '')
     cursor, calls, started = None, 0, time.time()
     while calls < 300:
         arguments = {'batch': 200} if short in BATCHED else {}

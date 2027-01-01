@@ -1,16 +1,16 @@
-# WP Audit Reader – návod pro správce webu
+# PeekAudit – návod pro správce webu
 
 Plugin dává AI nástroji **pouze čtecí** přístup k informacím o webu (verze, pluginy, integrita souborů, obsah, uživatelé, nastavení). Nic na webu nemění a neukazuje hesla. Přístup jde kdykoli zrušit.
 
 ## Co potřebujete
 
 - WordPress 6.9 nebo novější, přístup do administrace jako Administrátor
-- ZIP **wp-audit-reader-X.Y.Z.zip** a soubor `.zip.sha256` z https://github.com/vichpetr/wp-audit-reader/releases
+- ZIP **peekaudit-X.Y.Z.zip** a soubor `.zip.sha256` z https://github.com/vichpetr/peekaudit/releases
 
 ## Instalace (5 minut)
 
-1. Pluginy → Přidat nový → Nahrát plugin → vyberte ZIP **WP Audit Reader** → Aktivovat. Žádný další plugin není potřeba. Před nahráním můžete ověřit kontrolní součet souboru: `shasum -a 256 wp-audit-reader-X.Y.Z.zip` musí souhlasit s obsahem `.zip.sha256`.
-2. Nástroje → **Audit Reader** (nebo odkaz **Nastavení** u pluginu v seznamu pluginů) → tlačítko **Zapnout přístup**. (Ve výchozím stavu je vypnuto.)
+1. Pluginy → Přidat nový → Nahrát plugin → vyberte ZIP **PeekAudit** → Aktivovat. Žádný další plugin není potřeba. Před nahráním můžete ověřit kontrolní součet souboru: `shasum -a 256 peekaudit-X.Y.Z.zip` musí souhlasit s obsahem `.zip.sha256`.
+2. Nástroje → **PeekAudit** (nebo odkaz **Nastavení** u pluginu v seznamu pluginů) → tlačítko **Zapnout přístup**. (Ve výchozím stavu je vypnuto.)
 
 Přecházíte z verze 0.1.0? Po aktualizaci můžete plugin MCP Adapter odebrat, pokud ho nepoužíváte k něčemu jinému. Účet, heslo aplikace i nastavení klienta zůstávají stejné.
 
@@ -33,13 +33,13 @@ Pošlete uživatelské jméno a heslo aplikace Petrovi přes správce hesel nebo
 
 ## Zrušení přístupu (kdykoli)
 
-- **Hned:** Nástroje → Audit Reader → **Vypnout přístup**.
+- **Hned:** Nástroje → PeekAudit → **Vypnout přístup**.
 - Uživatelé → audit-agent → Hesla aplikací → **Zrušit** (jedním kliknutím).
 - Nebo plugin deaktivujte či smažte (smaže i své nastavení, protokol a roli).
 
 ## Co plugin vidí a co ne
 
-Vidí verze, seznam pluginů a motivů, kontrolní součty souborů, podezřelé vzory v kódu (jen cesta a číslo řádku), odkazy a vložené prvky v obsahu, seznam uživatelů a rolí. Vrací také krátké výňatky z obsahu kolem podezřelých odkazů, obsah `.htaccess` a `robots.txt` a poslední řádky ladicího logu `debug.log`, pokud na webu existuje. Hesla, klíče, e-maily a IP adresy se v logu skrývají, jiné osobní údaje (například jméno, které tam zapsal některý plugin) v něm ale zůstat mohou. Pokud log nepotřebujete, před zapnutím přístupu ho vypněte a smažte. **Nikdy** nevrací hesla, otisky hesel, klíče, obsah `wp-config.php` ani kód souborů. Posledních 200 dotazů vidíte na stránce Nástroje → Audit Reader.
+Vidí verze, seznam pluginů a motivů, kontrolní součty souborů, podezřelé vzory v kódu (jen cesta a číslo řádku), odkazy a vložené prvky v obsahu, seznam uživatelů a rolí. Vrací také krátké výňatky z obsahu kolem podezřelých odkazů, obsah `.htaccess` a `robots.txt` a poslední řádky ladicího logu `debug.log`, pokud na webu existuje. Hesla, klíče, e-maily a IP adresy se v logu skrývají, jiné osobní údaje (například jméno, které tam zapsal některý plugin) v něm ale zůstat mohou. Pokud log nepotřebujete, před zapnutím přístupu ho vypněte a smažte. **Nikdy** nevrací hesla, otisky hesel, klíče, obsah `wp-config.php` ani kód souborů. Posledních 200 dotazů vidíte na stránce Nástroje → PeekAudit.
 
 ## Když něco nesedí
 

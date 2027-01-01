@@ -227,39 +227,39 @@ final class AccessGuard {
 		$settings = Settings::all();
 
 		if ( ! $settings['enabled'] ) {
-			return $this->error( self::DISABLED, 403, __( 'Audit access is disabled.', 'wp-audit-reader' ) );
+			return $this->error( self::DISABLED, 403, __( 'Audit access is disabled.', 'peekaudit' ) );
 		}
 
 		if ( ! is_ssl() && 'local' !== call_user_func( $this->environment_type ) ) {
-			return $this->error( self::HTTPS_REQUIRED, 403, __( 'HTTPS is required.', 'wp-audit-reader' ) );
+			return $this->error( self::HTTPS_REQUIRED, 403, __( 'HTTPS is required.', 'peekaudit' ) );
 		}
 
 		$ip = self::client_ip();
 
 		if ( array() !== $settings['ip_allowlist'] && ! IpMatcher::matches( $ip, $settings['ip_allowlist'] ) ) {
-			return $this->error( self::IP_FORBIDDEN, 403, __( 'This address is not allowed.', 'wp-audit-reader' ) );
+			return $this->error( self::IP_FORBIDDEN, 403, __( 'This address is not allowed.', 'peekaudit' ) );
 		}
 
 		if ( $count_rate_limit && ! $this->limiter->allow( 'ip:' . self::rate_key( $ip ), $settings['rate_limit'] ) ) {
-			return $this->error( self::RATE_LIMITED, 429, __( 'Too many requests.', 'wp-audit-reader' ) );
+			return $this->error( self::RATE_LIMITED, 429, __( 'Too many requests.', 'peekaudit' ) );
 		}
 
 		$user_id = get_current_user_id();
 
 		if ( 0 === $user_id ) {
-			return $this->error( self::UNAUTHENTICATED, 401, __( 'Authentication is required.', 'wp-audit-reader' ) );
+			return $this->error( self::UNAUTHENTICATED, 401, __( 'Authentication is required.', 'peekaudit' ) );
 		}
 
 		if ( self::$app_password_user !== $user_id && self::$oauth_user !== $user_id ) {
-			return $this->error( self::APP_PASSWORD, 403, __( 'Only an Application Password or an OAuth access token is accepted.', 'wp-audit-reader' ) );
+			return $this->error( self::APP_PASSWORD, 403, __( 'Only an Application Password or an OAuth access token is accepted.', 'peekaudit' ) );
 		}
 
 		if ( ! current_user_can( Role::CAP ) ) {
-			return $this->error( self::FORBIDDEN, 403, __( 'This user may not read audit data.', 'wp-audit-reader' ) );
+			return $this->error( self::FORBIDDEN, 403, __( 'This user may not read audit data.', 'peekaudit' ) );
 		}
 
 		if ( $count_rate_limit && ! $this->limiter->allow( 'user:' . $user_id, $settings['rate_limit'] ) ) {
-			return $this->error( self::RATE_LIMITED, 429, __( 'Too many requests.', 'wp-audit-reader' ) );
+			return $this->error( self::RATE_LIMITED, 429, __( 'Too many requests.', 'peekaudit' ) );
 		}
 
 		return true;

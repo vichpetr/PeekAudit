@@ -150,8 +150,8 @@ status, headers, body = mcp('initialize', {'protocolVersion': '2025-06-18', 'cap
 expect(status == 200, 'MCP initialize works with the access token')
 status, _, body = mcp('tools/list', {}, tokens['access_token'], 2)
 names = {tool['name'] for tool in body['result']['tools']}
-expect('wp-audit-reader-self-check' in names and all(t.get('annotations', {}).get('readOnlyHint') for t in body['result']['tools']), 'the read-only tools are listed')
-status, _, body = mcp('tools/call', {'name': 'wp-audit-reader-self-check', 'arguments': {}}, tokens['access_token'], 3)
+expect('peekaudit-self-check' in names and all(t.get('annotations', {}).get('readOnlyHint') for t in body['result']['tools']), 'the read-only tools are listed')
+status, _, body = mcp('tools/call', {'name': 'peekaudit-self-check', 'arguments': {}}, tokens['access_token'], 3)
 expect(status == 200 and body['result'].get('isError') is not True, 'a tool call succeeds')
 
 # 8. Rotation and reuse detection.

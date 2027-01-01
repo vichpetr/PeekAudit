@@ -1,0 +1,52 @@
+name: WordPress.org
+
+# Publishes a release in the WordPress.org directory. Runs by itself with every release tag; start it by hand
+# for a tag made before the plugin was approved, or after a failure. Does nothing until the secrets are set.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag, for example v0.4.0
+        required: true
+
+permissions:
+  contents: read
+
+concurrency: wordpress-org
+
+jobs:
+  deploy:
+    name: Publish in the directory
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ inputs.tag || github.ref_name }}
+      SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+    steps:
+      - name: Secrets are missing
+        if: env.SVN_USERNAME == ''
+        run: echo "::notice::SVN_USERNAME and SVN_PASSWORD are not set; nothing is published on WordPress.org."
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: env.SVN_USERNAME != ''
+        with:
+          ref: refs/tags/${{ env.TAG }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Tag must be on main
+        if: env.SVN_USERNAME != ''
+        run: git merge-base --is-ancestor HEAD origin/main
+
+      - name: Build package
+        if: env.SVN_USERNAME != ''
+        run: bin/build-release.sh "${TAG#v}"
+
+      - name: Publish
+        if: env.SVN_USERNAME != ''
+        env:
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+        run: |
+          command -v svn >/dev/null || { sudo apt-get update -q && sudo apt-get install -yq subversion; }
+          bin/deploy-wporg.sh "${TAG#v}"

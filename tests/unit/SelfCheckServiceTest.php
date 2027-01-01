@@ -107,14 +107,14 @@ final class SelfCheckServiceTest extends TestCase {
 				'changed_at'     => null,
 				'abilities'      => array(
 					array(
-						'name'        => 'wp-audit-reader/a',
+						'name'        => 'peekaudit/a',
 						'readonly'    => true,
 						'destructive' => false,
 						'idempotent'  => true,
 						'mcp_public'  => true,
 					),
 				),
-				'expected_names' => array( 'wp-audit-reader/a' ),
+				'expected_names' => array( 'peekaudit/a' ),
 				'update'         => null,
 			),
 			$override
@@ -159,14 +159,14 @@ final class SelfCheckServiceTest extends TestCase {
 				array(
 					'abilities' => array(
 						array(
-							'name'        => 'wp-audit-reader/a',
+							'name'        => 'peekaudit/a',
 							'readonly'    => true,
 							'destructive' => false,
 							'idempotent'  => true,
 							'mcp_public'  => true,
 						),
 						array(
-							'name'        => 'wp-audit-reader/delete-posts',
+							'name'        => 'peekaudit/delete-posts',
 							'readonly'    => false,
 							'destructive' => true,
 							'idempotent'  => false,
@@ -179,9 +179,9 @@ final class SelfCheckServiceTest extends TestCase {
 		$gone  = $this->findings( $this->facts( array( 'abilities' => array() ) ) );
 
 		$this->assertSame( 'critical', $role['self-check/role-not-minimal'] );
-		$this->assertSame( 'critical', $extra[ 'self-check/unexpected-ability-' . Finding::slug( 'wp-audit-reader/delete-posts' ) ] );
-		$this->assertSame( 'critical', $extra[ 'self-check/ability-not-readonly-' . Finding::slug( 'wp-audit-reader/delete-posts' ) ] );
-		$this->assertSame( 'warn', $gone[ 'self-check/ability-missing-' . Finding::slug( 'wp-audit-reader/a' ) ] );
+		$this->assertSame( 'critical', $extra[ 'self-check/unexpected-ability-' . Finding::slug( 'peekaudit/delete-posts' ) ] );
+		$this->assertSame( 'critical', $extra[ 'self-check/ability-not-readonly-' . Finding::slug( 'peekaudit/delete-posts' ) ] );
+		$this->assertSame( 'warn', $gone[ 'self-check/ability-missing-' . Finding::slug( 'peekaudit/a' ) ] );
 	}
 
 	/**

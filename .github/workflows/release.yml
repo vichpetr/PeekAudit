@@ -30,7 +30,7 @@ jobs:
         run: |
           if [ -n "$RELEASE_SIGNING_KEY" ]; then
             version="${GITHUB_REF_NAME#v}"
-            php bin/sign-release.php "$version" "dist/wp-audit-reader-$version.zip"
+            php bin/sign-release.php "$version" "dist/peekaudit-$version.zip"
           else
             echo "RELEASE_SIGNING_KEY is not set; the release is published without a signed manifest."
           fi

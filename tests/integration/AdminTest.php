@@ -95,7 +95,7 @@ final class AdminTest extends WP_UnitTestCase {
 
 		$this->assertStringContainsString( 'Access is ON', $html );
 		$this->assertStringContainsString( '203.0.113.7', $html );
-		$this->assertStringContainsString( 'wp-audit-reader/environment', $html );
+		$this->assertStringContainsString( 'peekaudit/environment', $html );
 		$this->assertStringContainsString( '_wpnonce', $html );
 	}
 
@@ -193,7 +193,7 @@ final class AdminTest extends WP_UnitTestCase {
 	public function test_settings_link_in_the_plugin_list(): void {
 		$this->admin();
 		$links = Admin::action_links( array( 'deactivate' => 'x' ) );
-		$this->assertStringContainsString( 'tools.php?page=wp-audit-reader', $links[0] );
+		$this->assertStringContainsString( 'tools.php?page=peekaudit', $links[0] );
 		$this->assertSame( 'x', $links['deactivate'] );
 
 		wp_set_current_user( 0 );

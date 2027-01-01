@@ -28,7 +28,7 @@ final class UpdaterModuleTest extends WP_UnitTestCase {
 	 */
 	public function test_package_url_is_built_from_a_fixed_release_address(): void {
 		$this->assertSame(
-			'https://github.com/vichpetr/wp-audit-reader/releases/download/v1.2.3/wp-audit-reader-1.2.3.zip',
+			'https://github.com/vichpetr/peekaudit/releases/download/v1.2.3/peekaudit-1.2.3.zip',
 			Module::package_url( '1.2.3' )
 		);
 	}
@@ -69,7 +69,7 @@ final class UpdaterModuleTest extends WP_UnitTestCase {
 		$earlier = new WP_Error( 'earlier' );
 		$this->assertSame( $earlier, Module::download( $earlier, Module::package_url( '1.2.3' ) ) );
 		$this->assertWPError( Module::download( '/tmp/earlier.zip', Module::package_url( '1.2.3' ) ) );
-		$this->assertFalse( Module::download( false, 'https://github.com/vichpetr/wp-audit-reader/releases/download/v1.2.3/other.zip' ) );
+		$this->assertFalse( Module::download( false, 'https://github.com/vichpetr/peekaudit/releases/download/v1.2.3/other.zip' ) );
 
 		$result = Module::download( false, Module::package_url( '1.2.3' ) );
 
@@ -111,8 +111,8 @@ final class UpdaterModuleTest extends WP_UnitTestCase {
 		$transient = Module::offer( (object) array( 'response' => array() ) );
 
 		$this->assertSame( array(), $transient->response );
-		$this->assertGreaterThan( 20000, $limits['https://api.github.com/repos/vichpetr/wp-audit-reader/releases/latest'] );
-		$this->assertArrayHasKey( 'https://github.com/vichpetr/wp-audit-reader/releases/download/v999.0.0/release.json.sig', $limits );
+		$this->assertGreaterThan( 20000, $limits['https://api.github.com/repos/vichpetr/peekaudit/releases/latest'] );
+		$this->assertArrayHasKey( 'https://github.com/vichpetr/peekaudit/releases/download/v999.0.0/release.json.sig', $limits );
 	}
 
 	/**
@@ -204,20 +204,20 @@ final class UpdaterModuleTest extends WP_UnitTestCase {
 		$previous = $pagenow;
 		$pagenow  = 'plugin-install.php';
 
-		$this->assertFalse( Module::information( false, 'plugin_information', (object) array( 'slug' => 'wp-audit-reader' ) ) );
+		$this->assertFalse( Module::information( false, 'plugin_information', (object) array( 'slug' => 'peekaudit' ) ) );
 
 		update_option( Settings::OPTION, array( 'github_updates' => true ) );
 		set_transient( 'wpar_update_latest', '999.0.0' );
 
 		$this->assertFalse( Module::information( false, 'plugin_information', (object) array( 'slug' => 'akismet' ) ) );
 
-		$details = Module::information( false, 'plugin_information', (object) array( 'slug' => 'wp-audit-reader' ) );
+		$details = Module::information( false, 'plugin_information', (object) array( 'slug' => 'peekaudit' ) );
 
 		$this->assertSame( '999.0.0', $details->version );
-		$this->assertStringContainsString( '/vichpetr/wp-audit-reader/releases', $details->sections['changelog'] );
+		$this->assertStringContainsString( '/vichpetr/peekaudit/releases', $details->sections['changelog'] );
 
 		$pagenow = 'admin-ajax.php';
-		$this->assertFalse( Module::information( false, 'plugin_information', (object) array( 'slug' => 'wp-audit-reader' ) ) );
+		$this->assertFalse( Module::information( false, 'plugin_information', (object) array( 'slug' => 'peekaudit' ) ) );
 
 		$pagenow = $previous;
 	}

@@ -1,442 +1,427 @@
+# Copyright (C) 2026 Petr Vích
+# This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Content-Type: text/plain; charset=UTF-8\n"
-"Language: pl_PL\n"
-"Language-Team: \n"
-"Last-Translator: \n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-31T17:10:23+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "POT-Creation-Date: 2026-12-31T17:10:23+00:00\n"
-"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n%10>=2 && n%10<=4 && (n%100<12 || n%100>14)) ? 1 : 2;\n"
-"Project-Id-Version: WP Audit Reader\n"
-"Report-Msgid-Bugs-To: https://github.com/vichpetr/wp-audit-reader/issues\n"
-"X-Domain: wp-audit-reader\n"
+"Project-Id-Version: PeekAudit 0.4.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/peekaudit\n"
+"X-Domain: peekaudit\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#: wp-audit-reader.php:3
-msgid "WP Audit Reader"
-msgstr "WP Audit Reader"
+#: peekaudit.php:3
+#: src/Admin.php:87
+#: src/Admin.php:129
+msgid "PeekAudit"
+msgstr ""
 
 #. Description of the plugin
-#: wp-audit-reader.php:4
+#: peekaudit.php:4
 msgid "Read-only MCP audit of a WordPress site. Exposes no write capability."
-msgstr "Audyt witryny WordPress przez MCP, tylko do odczytu. Nie udostępnia żadnej możliwości zapisu."
+msgstr ""
 
 #. Author of the plugin
-#: wp-audit-reader.php:8
+#: peekaudit.php:8
 msgid "Petr Vích"
-msgstr "Petr Vích"
+msgstr ""
 
 #: src/Abilities.php:85
 msgid "Site audit (read-only)"
-msgstr "Audyt witryny (tylko do odczytu)"
+msgstr ""
 
 #: src/Abilities.php:86
 msgid "Read-only audit of the WordPress installation."
-msgstr "Audyt instalacji WordPressa, tylko do odczytu."
+msgstr ""
 
 #: src/Abilities.php:153
 #: src/Mcp/Endpoint.php:199
 msgid "The audit service failed."
-msgstr "Usługa audytu nie powiodła się."
+msgstr ""
 
 #: src/AccessGuard.php:230
 msgid "Audit access is disabled."
-msgstr "Dostęp do audytu jest wyłączony."
+msgstr ""
 
 #: src/AccessGuard.php:234
 msgid "HTTPS is required."
-msgstr "Wymagany jest protokół HTTPS."
+msgstr ""
 
 #: src/AccessGuard.php:240
 msgid "This address is not allowed."
-msgstr "Ten adres nie ma dostępu."
+msgstr ""
 
 #: src/AccessGuard.php:244
 #: src/AccessGuard.php:262
 msgid "Too many requests."
-msgstr "Zbyt wiele żądań."
+msgstr ""
 
 #: src/AccessGuard.php:250
 msgid "Authentication is required."
-msgstr "Wymagane jest uwierzytelnienie."
+msgstr ""
 
 #: src/AccessGuard.php:254
 msgid "Only an Application Password or an OAuth access token is accepted."
-msgstr "Akceptowane jest tylko hasło aplikacji lub token dostępu OAuth."
+msgstr ""
 
 #: src/AccessGuard.php:258
 msgid "This user may not read audit data."
-msgstr "Ten użytkownik nie może odczytywać danych audytu."
+msgstr ""
 
 #: src/Admin.php:77
 #: src/Admin.php:161
 msgid "Settings"
-msgstr "Ustawienia"
+msgstr ""
 
-#: src/Admin.php:87
-#: src/Admin.php:132
 #: src/Role.php:25
 msgid "Audit Reader"
-msgstr "Audit Reader"
+msgstr ""
 
 #: src/Admin.php:124
 msgid "You do not have permission to view this page."
-msgstr "Nie masz uprawnień do wyświetlenia tej strony."
+msgstr ""
 
 #: src/Admin.php:135
 msgid "Status"
-msgstr "Stan"
+msgstr ""
 
 #: src/Admin.php:137
 msgid "Access is ON"
-msgstr "Dostęp jest WŁĄCZONY"
+msgstr ""
 
 #: src/Admin.php:137
 msgid "Access is OFF"
-msgstr "Dostęp jest WYŁĄCZONY"
+msgstr ""
 
 #: src/Admin.php:138
 msgid "the audit_reader role is missing or has extra capabilities; deactivate and activate the plugin to reset it."
-msgstr "brakuje roli audit_reader lub ma ona dodatkowe uprawnienia; wyłącz i włącz wtyczkę, aby ją przywrócić."
+msgstr ""
 
 #: src/Admin.php:144
 msgid "Disable access"
-msgstr "Wyłącz dostęp"
+msgstr ""
 
 #: src/Admin.php:144
 msgid "Enable access"
-msgstr "Włącz dostęp"
+msgstr ""
 
 #: src/Admin.php:147
 msgid "Audit Reader users"
-msgstr "Użytkownicy z rolą Audit Reader"
+msgstr ""
 
 #: src/Admin.php:148
 msgid "Create an Application Password (on the user's profile)"
-msgstr "Utwórz hasło aplikacji (w profilu użytkownika)"
+msgstr ""
 
 #: src/Admin.php:151
 msgid "What is exposed"
-msgstr "Co jest udostępniane"
+msgstr ""
 
 #: src/Admin.php:166
 #: src/OAuth/Consent.php:188
 msgid "Allow access"
-msgstr "Zezwól na dostęp"
+msgstr ""
 
 #: src/Admin.php:167
 msgid "Also offer the tools as read-only REST routes (GET /wp-json/audit-reader/v1/&lt;tool&gt;, Application Password only)"
-msgstr "Udostępniaj narzędzia także jako trasy REST tylko do odczytu (GET /wp-json/audit-reader/v1/&lt;tool&gt;, tylko z hasłem aplikacji)"
+msgstr ""
 
 #: src/Admin.php:168
 msgid "Allow AI connectors to sign in with OAuth (for example ChatGPT)"
-msgstr "Zezwól konektorom AI na logowanie przez OAuth (na przykład ChatGPT)"
+msgstr ""
 
 #: src/Admin.php:169
 msgid "Other applications allowed to sign in with OAuth (host names, one per line, for example hub.example.org; the known AI services are always allowed)"
-msgstr "Inne aplikacje, które mogą logować się przez OAuth (nazwy hostów, po jednej w wierszu, na przykład hub.example.org; znane usługi AI są zawsze dozwolone)"
+msgstr ""
 
 #: src/Admin.php:170
 msgid "Show user e-mail addresses in the users audit"
-msgstr "Pokazuj adresy e-mail w audycie użytkowników"
+msgstr ""
 
 #: src/Admin.php:172
 msgid "Requests per minute"
-msgstr "Liczba żądań na minutę"
+msgstr ""
 
 #: src/Admin.php:175
 msgid "Trusted proxies (addresses or ranges of reverse proxies whose X-Forwarded-For header may be believed; empty = none)"
-msgstr "Zaufane serwery proxy (adresy lub zakresy odwrotnych serwerów proxy, których nagłówkowi X-Forwarded-For można ufać; puste = żadne)"
+msgstr ""
 
 #: src/Admin.php:176
 msgid "Allowed IP addresses or ranges (one per line, empty = any)"
-msgstr "Dozwolone adresy IP lub zakresy (po jednym w wierszu, puste = dowolne)"
+msgstr ""
 
 #: src/Admin.php:177
 msgid "Extra suspicious words"
-msgstr "Dodatkowe podejrzane słowa"
+msgstr ""
 
 #: src/Admin.php:178
 msgid "Allowed external domains"
-msgstr "Dozwolone domeny zewnętrzne"
+msgstr ""
 
 #: src/Admin.php:182
 msgid "Offer updates from GitHub Releases (checked against a signed manifest; never installed automatically)"
-msgstr "Oferuj aktualizacje z GitHub Releases (sprawdzane z podpisanym manifestem; nigdy nie są instalowane automatycznie)"
+msgstr ""
 
 #: src/Admin.php:185
 msgid "Extra redaction patterns (regular expressions with delimiters)"
-msgstr "Dodatkowe wzorce ukrywania danych (wyrażenia regularne z ogranicznikami)"
+msgstr ""
 
 #: src/Admin.php:194
 msgid "Recent requests"
-msgstr "Ostatnie żądania"
+msgstr ""
 
 #: src/Admin.php:195
 msgid "The last 200 requests of the past 30 days: time, ability, result and duration. No data and no addresses are logged."
-msgstr "Ostatnie 200 żądań z minionych 30 dni: czas, narzędzie, wynik i czas trwania. Dane ani adresy nie są zapisywane."
+msgstr ""
 
 #: src/Admin.php:197
 msgid "Time (UTC)"
-msgstr "Czas (UTC)"
+msgstr ""
 
 #: src/Admin.php:197
 msgid "Ability"
-msgstr "Narzędzie"
+msgstr ""
 
 #: src/Admin.php:197
 msgid "Result"
-msgstr "Wynik"
+msgstr ""
 
 #: src/Admin.php:197
 msgid "ms"
-msgstr "ms"
+msgstr ""
 
 #: src/Admin.php:220
 msgid "Plugin version, hash of its files and state of the audit role"
-msgstr "Wersja wtyczki, skrót jej plików i stan roli audytu"
+msgstr ""
 
 #: src/Admin.php:221
 msgid "WordPress, PHP and server versions and basic security settings"
-msgstr "Wersje WordPressa, PHP i serwera oraz podstawowe ustawienia bezpieczeństwa"
+msgstr ""
 
 #: src/Admin.php:222
 msgid "Installed plugins and themes, their versions and updates"
-msgstr "Zainstalowane wtyczki i motywy, ich wersje i aktualizacje"
+msgstr ""
 
 #: src/Admin.php:223
 msgid "WordPress core files compared with the official checksums"
-msgstr "Porównanie plików rdzenia WordPressa z oficjalnymi sumami kontrolnymi"
+msgstr ""
 
 #: src/Admin.php:224
 msgid "Files of WordPress.org plugins compared with the official checksums"
-msgstr "Porównanie plików wtyczek z WordPress.org z oficjalnymi sumami kontrolnymi"
+msgstr ""
 
 #: src/Admin.php:225
 msgid "Suspicious files and code patterns; only the path, line and pattern name, never the code"
-msgstr "Podejrzane pliki i wzorce kodu; tylko ścieżka, wiersz i nazwa wzorca, nigdy kod"
+msgstr ""
 
 #: src/Admin.php:226
 msgid "Hidden links, foreign scripts and spam words in the content"
-msgstr "Ukryte odnośniki, obce skrypty i słowa spamowe w treści"
+msgstr ""
 
 #: src/Admin.php:227
 msgid "Accounts, roles and Application Passwords (never the passwords themselves)"
-msgstr "Konta, role i hasła aplikacji (nigdy same hasła)"
+msgstr ""
 
 #: src/Admin.php:228
 msgid "Redacted .htaccess and robots.txt, permissions of wp-config.php, publicly readable files and Site Health results"
-msgstr "Pliki .htaccess i robots.txt z ukrytymi danymi poufnymi, uprawnienia pliku wp-config.php, pliki dostępne publicznie i wyniki stanu witryny"
+msgstr ""
 
 #: src/Admin.php:229
 msgid "Scheduled tasks"
-msgstr "Zaplanowane zadania"
+msgstr ""
 
 #: src/Admin.php:230
 msgid "Table sizes, revisions and autoloaded options, never their content"
-msgstr "Rozmiary tabel, wersje wpisów i automatycznie ładowane opcje, nigdy ich zawartość"
+msgstr ""
 
 #: src/Admin.php:231
 msgid "Errors from the debug log, with addresses and secrets removed"
-msgstr "Błędy z dziennika debugowania bez adresów i danych poufnych"
+msgstr ""
 
 #: src/Admin.php:242
 msgid "Settings saved."
-msgstr "Ustawienia zostały zapisane."
+msgstr ""
 
 #: src/Admin.php:243
 msgid "Access is on."
-msgstr "Dostęp jest włączony."
+msgstr ""
 
 #: src/Admin.php:244
 msgid "Access is off."
-msgstr "Dostęp jest wyłączony."
+msgstr ""
 
 #: src/Admin.php:245
 msgid "The authorization was revoked."
-msgstr "Autoryzacja została cofnięta."
+msgstr ""
 
 #: src/Admin.php:246
 msgid "All authorizations were revoked."
-msgstr "Wszystkie autoryzacje zostały cofnięte."
+msgstr ""
 
 #: src/Admin.php:247
 msgid "The discovery document is reachable."
-msgstr "Dokument discovery jest dostępny."
+msgstr ""
 
 #: src/Admin.php:248
 msgid "The discovery document is not reachable. AI services fetch it from the root of the site (/.well-known/); check the web server rules and redirects for that path."
-msgstr "Dokument discovery nie jest dostępny. Usługi AI pobierają go z katalogu głównego witryny (/.well-known/); sprawdź reguły serwera WWW i przekierowania dla tej ścieżki."
+msgstr ""
 
 #: src/Admin.php:267
 msgid "AI connectors (OAuth)"
-msgstr "Konektory AI (OAuth)"
+msgstr ""
 
 #: src/Admin.php:268
 msgid "Give this address to the AI service as the server URL. The service registers itself and sends you here to approve it; no password is copied."
-msgstr "Podaj ten adres w usłudze AI jako adres URL serwera. Usługa sama się zarejestruje i skieruje cię tutaj, aby zatwierdzić dostęp; żadne hasło nie jest kopiowane."
+msgstr ""
 
 #: src/Admin.php:273
 msgid "Check that the discovery document is reachable"
-msgstr "Sprawdź, czy dokument discovery jest dostępny"
+msgstr ""
 
 #: src/Admin.php:276
 msgid "Active authorizations"
-msgstr "Aktywne autoryzacje"
+msgstr ""
 
 #: src/Admin.php:278
 msgid "Application"
-msgstr "Aplikacja"
+msgstr ""
 
 #: src/Admin.php:278
 msgid "Acts as"
-msgstr "Działa jako"
+msgstr ""
 
 #: src/Admin.php:278
 msgid "Approved (UTC)"
-msgstr "Zatwierdzono (UTC)"
+msgstr ""
 
 #: src/Admin.php:281
 msgid "None."
-msgstr "Brak."
+msgstr ""
 
 #: src/Admin.php:289
 msgid "Unknown application"
-msgstr "Nieznana aplikacja"
+msgstr ""
 
 #: src/Admin.php:297
 msgid "Revoke"
-msgstr "Cofnij"
+msgstr ""
 
 #: src/Admin.php:308
 msgid "Revoke all"
-msgstr "Cofnij wszystkie"
-
-#: src/Admin.php:338
-msgid "WPScan API key (known vulnerabilities of plugins and themes; only the plugin slug and version are sent to wpscan.com)"
-msgstr "Klucz API WPScan (znane luki we wtyczkach i motywach; do wpscan.com wysyłane są tylko uproszczona nazwa i wersja)"
-
-#: src/Admin.php:341
-msgid "The key is set by the WPAR_WPSCAN_API_KEY constant in wp-config.php."
-msgstr "Klucz jest ustawiony przez stałą WPAR_WPSCAN_API_KEY w pliku wp-config.php."
-
-#: src/Admin.php:343
-msgid "A key is stored; leave empty to keep it"
-msgstr "Klucz jest zapisany; pozostaw puste, aby go zachować"
-
-#: src/Admin.php:345
-msgid "Remove the stored key"
-msgstr "Usuń zapisany klucz"
+msgstr ""
 
 #: src/Admin.php:376
 msgid "You do not have permission to do this."
-msgstr "Nie masz uprawnień do wykonania tej czynności."
+msgstr ""
 
 #: src/OAuth/Consent.php:39
 #: src/OAuth/Consent.php:224
 msgid "Not available."
-msgstr "Niedostępne."
+msgstr ""
 
 #: src/OAuth/Consent.php:86
 msgid "You may not approve access."
-msgstr "Nie możesz zatwierdzić dostępu."
+msgstr ""
 
 #: src/OAuth/Consent.php:90
 msgid "The form has expired. Start the connection again."
-msgstr "Formularz wygasł. Rozpocznij połączenie ponownie."
+msgstr ""
 
 #: src/OAuth/Consent.php:122
 msgid "Choose an account with the audit reader role."
-msgstr "Wybierz konto z rolą Audit Reader."
+msgstr ""
 
 #: src/OAuth/Consent.php:153
 msgid "An application"
-msgstr "Aplikacja"
+msgstr ""
 
 #: src/OAuth/Consent.php:167
 msgid "Allow read-only access to this site?"
-msgstr "Zezwolić na dostęp do tej witryny tylko do odczytu?"
+msgstr ""
 
 #. translators: 1: client name, 2: host it returns to.
 #: src/OAuth/Consent.php:170
 #, php-format
 msgid "%1$s (returns to %2$s) asks to read audit data of this site. It will not be able to change anything."
-msgstr "%1$s (powrót do %2$s) prosi o odczyt danych audytu tej witryny. Nie będzie można niczego zmienić."
+msgstr ""
 
 #: src/OAuth/Consent.php:175
 msgid "The name is chosen by the application and is not verified. Continue only if you started this connection yourself."
-msgstr "Nazwę wybiera aplikacja i nie jest ona zweryfikowana. Kontynuuj tylko wtedy, gdy to połączenie zostało rozpoczęte przez ciebie."
+msgstr ""
 
 #: src/OAuth/Consent.php:178
 msgid "There is no account with the audit reader role yet. Create one under Users, then start the connection again."
-msgstr "Nie ma jeszcze konta z rolą Audit Reader. Utwórz je w sekcji Użytkownicy, a następnie rozpocznij połączenie ponownie."
+msgstr ""
 
 #: src/OAuth/Consent.php:182
 msgid "Act as account"
-msgstr "Użyj konta"
+msgstr ""
 
 #: src/OAuth/Consent.php:183
 msgid "Allow"
-msgstr "Zezwól"
+msgstr ""
 
 #: src/OAuth/Consent.php:184
 msgid "Deny"
-msgstr "Odmów"
+msgstr ""
 
 #: src/OAuth/Consent.php:228
 msgid "Only an administrator may approve access."
-msgstr "Dostęp może zatwierdzić tylko administrator."
+msgstr ""
 
 #: src/Plugin.php:30
-msgid "WP Audit Reader cannot be activated"
-msgstr "Nie można włączyć wtyczki WP Audit Reader"
+msgid "PeekAudit cannot be activated"
+msgstr ""
 
 #. translators: %s: minimum PHP version.
 #: src/Plugin.php:95
 #, php-format
-msgid "WP Audit Reader requires PHP %s or newer."
-msgstr "WP Audit Reader wymaga PHP w wersji %s lub nowszej."
+msgid "PeekAudit requires PHP %s or newer."
+msgstr ""
 
 #. translators: %s: minimum WordPress version.
 #: src/Plugin.php:98
 #, php-format
-msgid "WP Audit Reader requires WordPress %s or newer."
-msgstr "WP Audit Reader wymaga WordPressa w wersji %s lub nowszej."
+msgid "PeekAudit requires WordPress %s or newer."
+msgstr ""
 
 #: src/Plugin.php:100
-msgid "WP Audit Reader is inactive: the WordPress Abilities API is not available."
-msgstr "WP Audit Reader jest nieaktywny: WordPress Abilities API nie jest dostępne."
+msgid "PeekAudit is inactive: the WordPress Abilities API is not available."
+msgstr ""
 
 #: src/RestRoutes.php:62
 msgid "Only GET is allowed."
-msgstr "Dozwolona jest tylko metoda GET."
+msgstr ""
 
 #: src/Role.php:67
 msgid "This account can only be used with an Application Password."
-msgstr "Tego konta można używać tylko z hasłem aplikacji."
+msgstr ""
 
 #: src/Role.php:94
 msgid "This account may only use the audit endpoint."
-msgstr "To konto może używać tylko punktu końcowego audytu."
+msgstr ""
 
 #: src/Role.php:105
 msgid "This account has no access to the administration."
-msgstr "To konto nie ma dostępu do kokpitu."
+msgstr ""
 
 #: src/Updater/Module.php:123
 msgid "Updates from GitHub are switched off or cannot be verified on this server."
-msgstr "Aktualizacje z GitHuba są wyłączone lub nie można ich zweryfikować na tym serwerze."
+msgstr ""
 
 #: src/Updater/Module.php:129
 msgid "The release manifest is missing or its signature is not valid. The update was not installed."
-msgstr "Brakuje manifestu wydania lub jego podpis jest nieprawidłowy. Aktualizacja nie została zainstalowana."
+msgstr ""
 
 #: src/Updater/Module.php:178
 msgid "Release notes on GitHub"
-msgstr "Informacje o wydaniu na GitHubie"
+msgstr ""
 
 #: src/Updater/Module.php:228
 msgid "The downloaded package does not match the signed checksum. The update was not installed."
-msgstr "Pobrany pakiet nie zgadza się z podpisaną sumą kontrolną. Aktualizacja nie została zainstalowana."
+msgstr ""

@@ -4,6 +4,7 @@
 .gitkeep        export-ignore
 /.gitleaks.toml export-ignore
 /.github        export-ignore
+/.wordpress-org export-ignore
 /tests          export-ignore
 /docs           export-ignore
 /.editorconfig  export-ignore

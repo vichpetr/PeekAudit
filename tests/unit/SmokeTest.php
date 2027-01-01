@@ -17,8 +17,8 @@ final class SmokeTest extends TestCase {
 	 */
 	public function test_plugin_header_declares_text_domain(): void {
 		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local file.
-		$source = (string) file_get_contents( dirname( __DIR__, 2 ) . '/wp-audit-reader.php' );
+		$source = (string) file_get_contents( dirname( __DIR__, 2 ) . '/peekaudit.php' );
 
-		$this->assertStringContainsString( 'Text Domain:       wp-audit-reader', $source );
+		$this->assertStringContainsString( 'Text Domain:       peekaudit', $source );
 	}
 }

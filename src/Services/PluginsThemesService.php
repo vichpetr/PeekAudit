@@ -10,7 +10,6 @@ namespace WpAuditReader\Services;
 use WpAuditReader\Cursor;
 use WpAuditReader\Finding;
 use WpAuditReader\Vulnerabilities\Source;
-use WpAuditReader\Vulnerabilities\Vulnerabilities;
 
 /**
  * Lists everything installed and, for items on WordPress.org, adds last update, installs and compatibility.
@@ -29,7 +28,7 @@ final class PluginsThemesService implements Service {
 	private $directory;
 
 	/**
-	 * Vulnerability source; null means the configured one, if any.
+	 * Vulnerability source; null means none, and nothing is asked anywhere.
 	 *
 	 * @var Source|null
 	 */
@@ -39,7 +38,7 @@ final class PluginsThemesService implements Service {
 	 * Creates the service.
 	 *
 	 * @param callable|null $directory       Directory lookup (type, slug); defaults to the cached WordPress.org API.
-	 * @param Source|null   $vulnerabilities Vulnerability source; defaults to the configured one.
+	 * @param Source|null   $vulnerabilities Vulnerability source; none by default.
 	 */
 	public function __construct( ?callable $directory = null, ?Source $vulnerabilities = null ) {
 		$this->directory       = $directory;
@@ -57,7 +56,7 @@ final class PluginsThemesService implements Service {
 	 * {@inheritDoc}
 	 */
 	public function description(): string {
-		return 'Inventory of plugins, must-use plugins, drop-ins and themes: version, activation, author, last file change, available update, and for WordPress.org items the last update, active installs and tested-up-to version. With a WPScan key set by the administrator, also known vulnerabilities of the installed version (only slug and version are sent). Findings: known vulnerability, not on WordPress.org, closed or removed, not updated for two years, incompatible with the running WordPress, inactive but installed, update pending with auto-updates off, too many themes. Network errors become "cannot verify". Runs a few items per call: call again with next_cursor while truncated is true.';
+		return 'Inventory of plugins, must-use plugins, drop-ins and themes: version, activation, author, last file change, available update, and for WordPress.org items the last update, active installs and tested-up-to version. It does not look up known vulnerabilities: compare the versions with a vulnerability database yourself. Findings: not on WordPress.org, closed or removed, not updated for two years, incompatible with the running WordPress, inactive but installed, update pending with auto-updates off, too many themes. Network errors become "cannot verify". Runs a few items per call: call again with next_cursor while truncated is true.';
 	}
 
 	/**
@@ -97,7 +96,7 @@ final class PluginsThemesService implements Service {
 
 		$inventory = $this->inventory();
 		$slice     = array_slice( $inventory, $offset, $limit );
-		$source    = $this->vulnerabilities ?? Vulnerabilities::configured();
+		$source    = $this->vulnerabilities;
 
 		foreach ( $slice as $index => $item ) {
 			$listed                             = in_array( $item['type'], array( 'plugin', 'theme' ), true );

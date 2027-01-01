@@ -59,7 +59,7 @@ final class RestRoutes {
 	 */
 	public static function permit( \WP_REST_Request $request ) {
 		if ( ! in_array( $request->get_method(), self::READ_METHODS, true ) ) {
-			return new \WP_Error( 'audit_reader_method_not_allowed', __( 'Only GET is allowed.', 'wp-audit-reader' ), array( 'status' => 405 ) );
+			return new \WP_Error( 'audit_reader_method_not_allowed', __( 'Only GET is allowed.', 'peekaudit' ), array( 'status' => 405 ) );
 		}
 
 		$repeated = AccessGuard::was_checked( $request );

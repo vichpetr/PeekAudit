@@ -36,7 +36,7 @@ final class Consent {
 	 */
 	public static function sign_in_first(): void {
 		if ( ! self::available() ) {
-			wp_die( esc_html__( 'Not available.', 'wp-audit-reader' ), '', array( 'response' => 404 ) );
+			wp_die( esc_html__( 'Not available.', 'peekaudit' ), '', array( 'response' => 404 ) );
 		}
 
 		auth_redirect();
@@ -83,11 +83,11 @@ final class Consent {
 	 */
 	public static function decide( array $form ) {
 		if ( ! self::available() || ! current_user_can( 'manage_options' ) ) {
-			return new \WP_Error( 'forbidden', __( 'You may not approve access.', 'wp-audit-reader' ) );
+			return new \WP_Error( 'forbidden', __( 'You may not approve access.', 'peekaudit' ) );
 		}
 
 		if ( ! isset( $form['_wpnonce'] ) || ! is_string( $form['_wpnonce'] ) || false === wp_verify_nonce( $form['_wpnonce'], self::NONCE ) ) {
-			return new \WP_Error( 'bad_nonce', __( 'The form has expired. Start the connection again.', 'wp-audit-reader' ) );
+			return new \WP_Error( 'bad_nonce', __( 'The form has expired. Start the connection again.', 'peekaudit' ) );
 		}
 
 		$request = AuthorizationRequest::parse( $form, new ClientStore() );
@@ -119,7 +119,7 @@ final class Consent {
 		$user    = $user_id > 0 ? get_userdata( $user_id ) : false;
 
 		if ( ! $user instanceof \WP_User || ! in_array( Role::NAME, $user->roles, true ) ) {
-			return new \WP_Error( 'invalid_user', __( 'Choose an account with the audit reader role.', 'wp-audit-reader' ) );
+			return new \WP_Error( 'invalid_user', __( 'Choose an account with the audit reader role.', 'peekaudit' ) );
 		}
 
 		$code = ( new AuthCodes() )->issue(
@@ -150,7 +150,7 @@ final class Consent {
 	 */
 	public static function render( array $request, array $accounts, array $params ): string {
 		$host = (string) wp_parse_url( $request['redirect_uri'], PHP_URL_HOST );
-		$name = '' !== $request['client']['client_name'] ? $request['client']['client_name'] : __( 'An application', 'wp-audit-reader' );
+		$name = '' !== $request['client']['client_name'] ? $request['client']['client_name'] : __( 'An application', 'peekaudit' );
 
 		$fields = '';
 		foreach ( self::FORWARDED as $key ) {
@@ -164,28 +164,28 @@ final class Consent {
 			$options .= '<option value="' . esc_attr( (string) $account['id'] ) . '">' . esc_html( $account['login'] ) . '</option>';
 		}
 
-		$body  = '<h1>' . esc_html__( 'Allow read-only access to this site?', 'wp-audit-reader' ) . '</h1>';
+		$body  = '<h1>' . esc_html__( 'Allow read-only access to this site?', 'peekaudit' ) . '</h1>';
 		$body .= '<p>' . sprintf(
 			/* translators: 1: client name, 2: host it returns to. */
-			esc_html__( '%1$s (returns to %2$s) asks to read audit data of this site. It will not be able to change anything.', 'wp-audit-reader' ),
+			esc_html__( '%1$s (returns to %2$s) asks to read audit data of this site. It will not be able to change anything.', 'peekaudit' ),
 			'<strong>' . esc_html( $name ) . '</strong>',
 			'<strong>' . esc_html( $host ) . '</strong>'
 		) . '</p>';
 
-		$body .= '<p>' . esc_html__( 'The name is chosen by the application and is not verified. Continue only if you started this connection yourself.', 'wp-audit-reader' ) . '</p>';
+		$body .= '<p>' . esc_html__( 'The name is chosen by the application and is not verified. Continue only if you started this connection yourself.', 'peekaudit' ) . '</p>';
 
 		if ( array() === $accounts ) {
-			$body .= '<p>' . esc_html__( 'There is no account with the audit reader role yet. Create one under Users, then start the connection again.', 'wp-audit-reader' ) . '</p>';
+			$body .= '<p>' . esc_html__( 'There is no account with the audit reader role yet. Create one under Users, then start the connection again.', 'peekaudit' ) . '</p>';
 		} else {
 			$body .= '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
 			$body .= '<input type="hidden" name="action" value="' . esc_attr( self::ACTION_DECIDE ) . '">' . wp_nonce_field( self::NONCE, '_wpnonce', true, false ) . $fields;
-			$body .= '<p><label>' . esc_html__( 'Act as account', 'wp-audit-reader' ) . ' <select name="user_id">' . $options . '</select></label></p>';
-			$body .= '<p><button name="decision" value="allow" class="button button-primary">' . esc_html__( 'Allow', 'wp-audit-reader' ) . '</button> ';
-			$body .= '<button name="decision" value="deny" class="button">' . esc_html__( 'Deny', 'wp-audit-reader' ) . '</button></p></form>';
+			$body .= '<p><label>' . esc_html__( 'Act as account', 'peekaudit' ) . ' <select name="user_id">' . $options . '</select></label></p>';
+			$body .= '<p><button name="decision" value="allow" class="button button-primary">' . esc_html__( 'Allow', 'peekaudit' ) . '</button> ';
+			$body .= '<button name="decision" value="deny" class="button">' . esc_html__( 'Deny', 'peekaudit' ) . '</button></p></form>';
 		}
 
 		return '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>'
-			. esc_html__( 'Allow access', 'wp-audit-reader' ) . '</title><style>body{font:16px/1.5 system-ui,sans-serif;max-width:32rem;margin:10vh auto;padding:0 1rem}button{font:inherit;padding:.4rem 1rem;margin-right:.5rem}</style></head><body>'
+			. esc_html__( 'Allow access', 'peekaudit' ) . '</title><style>body{font:16px/1.5 system-ui,sans-serif;max-width:32rem;margin:10vh auto;padding:0 1rem}button{font:inherit;padding:.4rem 1rem;margin-right:.5rem}</style></head><body>'
 			. $body . '</body></html>';
 	}
 
@@ -221,11 +221,11 @@ final class Consent {
 	 */
 	private static function guard_page(): void {
 		if ( ! self::available() ) {
-			wp_die( esc_html__( 'Not available.', 'wp-audit-reader' ), '', array( 'response' => 404 ) );
+			wp_die( esc_html__( 'Not available.', 'peekaudit' ), '', array( 'response' => 404 ) );
 		}
 
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'Only an administrator may approve access.', 'wp-audit-reader' ), '', array( 'response' => 403 ) );
+			wp_die( esc_html__( 'Only an administrator may approve access.', 'peekaudit' ), '', array( 'response' => 403 ) );
 		}
 	}
 

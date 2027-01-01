@@ -49,7 +49,7 @@ final class SelfCheckIntegrationTest extends WP_UnitTestCase {
 	 * Changing one plugin file changes the tree hash and the per-file hash.
 	 */
 	public function test_modified_plugin_file_is_detected(): void {
-		$file     = WPAR_DIR . '/languages/wp-audit-reader.pot';
+		$file     = WPAR_DIR . '/languages/peekaudit.pot';
 		$original = (string) file_get_contents( $file );
 		$service  = new SelfCheckService();
 

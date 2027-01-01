@@ -156,7 +156,7 @@ final class AbilitiesTest extends WP_UnitTestCase {
 	 */
 	public function test_abilities_refuse_other_users(): void {
 		$this->setExpectedIncorrectUsage( 'WP_Ability::execute' );
-		$ability = wp_get_ability( 'wp-audit-reader/environment' );
+		$ability = wp_get_ability( 'peekaudit/environment' );
 
 		wp_set_current_user( 0 );
 		$this->assertWPError( $ability->execute( array() ) );
@@ -203,7 +203,7 @@ final class AbilitiesTest extends WP_UnitTestCase {
 		$response = $this->mcp(
 			'tools/call',
 			array(
-				'name'      => 'wp-audit-reader-environment',
+				'name'      => 'peekaudit-environment',
 				'arguments' => (object) array(),
 			)
 		);
@@ -242,7 +242,7 @@ final class AbilitiesTest extends WP_UnitTestCase {
 		$response = $this->mcp(
 			'tools/call',
 			array(
-				'name'  => 'wp-audit-reader-cron',
+				'name'  => 'peekaudit-cron',
 				'_meta' => array(
 					'io.modelcontextprotocol/protocolVersion'    => '2026-07-28',
 					'io.modelcontextprotocol/clientCapabilities' => (object) array(),
@@ -251,7 +251,7 @@ final class AbilitiesTest extends WP_UnitTestCase {
 			array(
 				'MCP-Protocol-Version' => '2026-07-28',
 				'Mcp-Method'           => 'tools/call',
-				'Mcp-Name'             => 'wp-audit-reader-cron',
+				'Mcp-Name'             => 'peekaudit-cron',
 			)
 		);
 		$data     = $this->body( $response );
@@ -271,7 +271,7 @@ final class AbilitiesTest extends WP_UnitTestCase {
 			$this->mcp(
 				'tools/call',
 				array(
-					'name'      => 'wp-audit-reader-cron',
+					'name'      => 'peekaudit-cron',
 					'arguments' => array( 'limit' => 0 ),
 				)
 			)
@@ -279,7 +279,7 @@ final class AbilitiesTest extends WP_UnitTestCase {
 		$this->assertTrue( $data['result']['isError'] );
 		$this->assertArrayNotHasKey( 'structuredContent', $data['result'] );
 
-		foreach ( array( 'wp-audit-reader/cron', 'wp-audit-reader-nothing', 'mcp-adapter-execute-ability' ) as $name ) {
+		foreach ( array( 'peekaudit/cron', 'peekaudit-nothing', 'mcp-adapter-execute-ability' ) as $name ) {
 			$data = $this->body( $this->mcp( 'tools/call', array( 'name' => $name ) ) );
 			$this->assertSame( -32602, $data['error']['code'], $name );
 		}

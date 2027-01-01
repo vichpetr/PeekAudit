@@ -9,22 +9,24 @@ msgstr ""
 "PO-Revision-Date: 2026-12-31T17:10:23+00:00\n"
 "POT-Creation-Date: 2026-12-31T17:10:23+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"Project-Id-Version: WP Audit Reader\n"
-"Report-Msgid-Bugs-To: https://github.com/vichpetr/wp-audit-reader/issues\n"
-"X-Domain: wp-audit-reader\n"
+"Project-Id-Version: PeekAudit\n"
+"Report-Msgid-Bugs-To: https://github.com/vichpetr/peekaudit/issues\n"
+"X-Domain: peekaudit\n"
 
 #. Plugin Name of the plugin
-#: wp-audit-reader.php:3
-msgid "WP Audit Reader"
-msgstr "WP Audit Reader"
+#: peekaudit.php:3
+#: src/Admin.php:87
+#: src/Admin.php:129
+msgid "PeekAudit"
+msgstr "PeekAudit"
 
 #. Description of the plugin
-#: wp-audit-reader.php:4
+#: peekaudit.php:4
 msgid "Read-only MCP audit of a WordPress site. Exposes no write capability."
 msgstr "Schreibgeschütztes MCP-Audit einer WordPress-Website. Bietet keinerlei Schreibzugriff."
 
 #. Author of the plugin
-#: wp-audit-reader.php:8
+#: peekaudit.php:8
 msgid "Petr Vích"
 msgstr "Petr Vích"
 
@@ -75,8 +77,6 @@ msgstr "Dieser Benutzer darf keine Audit-Daten lesen."
 msgid "Settings"
 msgstr "Einstellungen"
 
-#: src/Admin.php:87
-#: src/Admin.php:132
 #: src/Role.php:25
 msgid "Audit Reader"
 msgstr "Audit Reader"
@@ -314,22 +314,6 @@ msgstr "Widerrufen"
 msgid "Revoke all"
 msgstr "Alle widerrufen"
 
-#: src/Admin.php:338
-msgid "WPScan API key (known vulnerabilities of plugins and themes; only the plugin slug and version are sent to wpscan.com)"
-msgstr "WPScan-API-Schlüssel (bekannte Sicherheitslücken von Plugins und Themes; nur Kurzname und Version werden an wpscan.com gesendet)"
-
-#: src/Admin.php:341
-msgid "The key is set by the WPAR_WPSCAN_API_KEY constant in wp-config.php."
-msgstr "Der Schlüssel wird durch die Konstante WPAR_WPSCAN_API_KEY in wp-config.php festgelegt."
-
-#: src/Admin.php:343
-msgid "A key is stored; leave empty to keep it"
-msgstr "Ein Schlüssel ist gespeichert; leer lassen, um ihn zu behalten"
-
-#: src/Admin.php:345
-msgid "Remove the stored key"
-msgstr "Gespeicherten Schlüssel entfernen"
-
 #: src/Admin.php:376
 msgid "You do not have permission to do this."
 msgstr "Du bist dazu nicht berechtigt."
@@ -390,24 +374,24 @@ msgid "Only an administrator may approve access."
 msgstr "Nur ein Administrator darf den Zugriff genehmigen."
 
 #: src/Plugin.php:30
-msgid "WP Audit Reader cannot be activated"
-msgstr "WP Audit Reader kann nicht aktiviert werden"
+msgid "PeekAudit cannot be activated"
+msgstr "PeekAudit kann nicht aktiviert werden"
 
 #. translators: %s: minimum PHP version.
 #: src/Plugin.php:95
 #, php-format
-msgid "WP Audit Reader requires PHP %s or newer."
-msgstr "WP Audit Reader erfordert PHP %s oder neuer."
+msgid "PeekAudit requires PHP %s or newer."
+msgstr "PeekAudit erfordert PHP %s oder neuer."
 
 #. translators: %s: minimum WordPress version.
 #: src/Plugin.php:98
 #, php-format
-msgid "WP Audit Reader requires WordPress %s or newer."
-msgstr "WP Audit Reader erfordert WordPress %s oder neuer."
+msgid "PeekAudit requires WordPress %s or newer."
+msgstr "PeekAudit erfordert WordPress %s oder neuer."
 
 #: src/Plugin.php:100
-msgid "WP Audit Reader is inactive: the WordPress Abilities API is not available."
-msgstr "WP Audit Reader ist inaktiv: Die WordPress Abilities API ist nicht verfügbar."
+msgid "PeekAudit is inactive: the WordPress Abilities API is not available."
+msgstr "PeekAudit ist inaktiv: Die WordPress Abilities API ist nicht verfügbar."
 
 #: src/RestRoutes.php:62
 msgid "Only GET is allowed."

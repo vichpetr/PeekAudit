@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
-<ruleset name="WP Audit Reader">
-	<file>wp-audit-reader.php</file>
+<ruleset name="PeekAudit">
+	<file>peekaudit.php</file>
 	<file>uninstall.php</file>
 	<file>src</file>
 	<file>tests</file>
@@ -30,7 +30,7 @@
 	<rule ref="WordPress.WP.I18n">
 		<properties>
 			<property name="text_domain" type="array">
-				<element value="wp-audit-reader"/>
+				<element value="peekaudit"/>
 			</property>
 		</properties>
 	</rule>
