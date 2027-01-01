@@ -337,6 +337,10 @@ final class SuspiciousFilesServiceTest extends TestCase {
 		mkdir( $this->root . '/wp-content/languages' );
 		$this->put( 'wp-content/languages/cs_CZ.l10n.php', "<?php\nreturn ['domain'=>'default','messages'=>['Post' . \"\\0\" . 'x'=>'$long']];" );
 		$this->put( 'wp-content/languages/evil.l10n.php', "<?php\nreturn ['messages'=>[\$f('$long')]];" );
+		$this->put( 'wp-content/languages/call.l10n.php', "<?php\nreturn ['messages'=>[('sys' . 'tem')('$long')]];" );
+		$this->put( 'wp-content/languages/plain.l10n.php', "<?php\nreturn ['messages'=>'system'('$long')];" );
+		$this->put( 'wp-content/languages/method.l10n.php', "<?php\nreturn array('Cls', 'run') /* x */ ('$long');" );
+		$this->put( 'wp-content/languages/old.l10n.php', "<?php\nreturn array ('messages'=>array('x'=>'$long'));" );
 		$this->put( 'wp-content/languages/tail.l10n.php', "<?php\nreturn ['$long'];?><b>x</b>" );
 		$this->put( 'wp-content/languages/data.php', "<?php\nreturn ['$long'];" );
 
@@ -346,7 +350,7 @@ final class SuspiciousFilesServiceTest extends TestCase {
 			static function ( string $file ): string {
 				return 'files/obfuscated-line-' . Finding::slug( "wp-content/languages/$file" ) . '-l2';
 			},
-			array( 'data.php', 'evil.l10n.php', 'tail.l10n.php' )
+			array( 'call.l10n.php', 'data.php', 'evil.l10n.php', 'method.l10n.php', 'plain.l10n.php', 'tail.l10n.php' )
 		);
 		sort( $expected );
 
